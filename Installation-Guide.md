@@ -1,43 +1,69 @@
 # Руководство по установке BSDM-Proxy
 
+**Версия:** `0.2.3-test` · [Release notes](Release-0.2.3-test)
+
+---
+
 ## Системные требования
 
 **Минимальные:**
 - CPU: 2 ядра
 - RAM: 4 GB
-- Диск: 10 GB свободного места
+- Диск: 10 GB
 - OS: Linux (Ubuntu 20.04+), macOS 11+, Windows 10/11 + WSL2
 
-**Рекомендуемые для production:**
+**Рекомендуемые (production):**
 - CPU: 4+ ядра
-- RAM: 8+ GB
-- Диск: 50+ GB (SSD)
+- RAM: 8+ GB (16+ GB при Redis L2 + OpenSearch на том же хосте)
+- Диск: 50+ GB SSD
 - Network: 1 Gbps+
 
-## Установка зависимостей
+---
 
-### Docker
+## Способ 1: Release-пакет (рекомендуется для Linux)
 
-```bash
-# Ubuntu/Debian
-curl -fsSL https://get.docker.com -o get-docker.sh
-sudo sh get-docker.sh
-sudo usermod -aG docker $USER
+### Скачать
 
-# macOS
-brew install --cask docker
-```
-
-### Rust (опционально, для локальной сборки)
+[GitHub Releases → v0.2.3-test](https://github.com/onixus/bsdm-proxy/releases/tag/v0.2.3-test)
 
 ```bash
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-source $HOME/.cargo/env
+wget https://github.com/onixus/bsdm-proxy/releases/download/v0.2.3-test/bsdm-proxy-0.2.3test-linux-x86_64.tar.gz
+tar xzf bsdm-proxy-0.2.3test-linux-x86_64.tar.gz
+cd bsdm-proxy-0.2.3test-linux-x86_64
+cat VERSION   # 0.2.3-test
 ```
 
-Требуется Rust 1.83+ (см. `Dockerfile`). Для сборки с rdkafka нужны системные пакеты: `cmake`, `libssl-dev`, `pkg-config`, `librdkafka-dev`, `libclang-dev`.
+### Установка
 
-## Быстрый старт
+```bash
+sudo ./install.sh --create-user --systemd
+sudo cp /path/to/ca.key /path/to/ca.crt /certs/
+sudo chown bsdm-proxy:bsdm-proxy /certs/ca.*
+sudo chmod 600 /certs/ca.key
+sudo systemctl start bsdm-proxy
+```
+
+### Проверка
+
+```bash
+curl http://127.0.0.1:9090/health
+curl http://127.0.0.1:9090/metrics | head
+journalctl -u bsdm-proxy -f
+```
+
+### Сборка пакета из исходников
+
+```bash
+git clone https://github.com/onixus/bsdm-proxy.git
+cd bsdm-proxy
+sudo apt-get install -y libssl-dev pkg-config cmake librdkafka-dev libclang-dev
+./scripts/build-package.sh
+# → dist/bsdm-proxy-0.2.3test-linux-<arch>.tar.gz
+```
+
+---
+
+## Способ 2: Docker Compose
 
 ### 1. Клонирование
 
@@ -46,7 +72,7 @@ git clone https://github.com/onixus/bsdm-proxy.git
 cd bsdm-proxy
 ```
 
-### 2. Генерация сертификатов
+### 2. Генерация CA для MITM
 
 ```bash
 mkdir -p certs && cd certs
@@ -63,7 +89,17 @@ docker compose up -d
 docker compose ps
 ```
 
-### 4. Установка CA
+**Дополнительные стеки:**
+
+```bash
+# Redis L2 demo (2 proxy + Redis)
+docker compose -f docker-compose.redis-l2.yml up -d --build
+
+# Hierarchy E2E
+docker compose -f docker-compose.hierarchy.yml up -d --build
+```
+
+### 4. Установка CA на клиенте
 
 ```bash
 # Linux
@@ -73,87 +109,89 @@ sudo update-ca-certificates
 # macOS
 sudo security add-trusted-cert -d -r trustRoot \
   -k /Library/Keychains/System.keychain certs/ca.crt
-
-# Windows: certmgr.msc → Доверенные корневые ЦС → Импорт certs/ca.crt
 ```
 
 ### 5. Проверка
 
 ```bash
-# Тест proxy (порт 1488 — HTTP forward proxy, не HTTPS)
 curl -x http://localhost:1488 https://httpbin.org/get
-
-# Метрики и health
 curl http://localhost:9090/health
 curl http://localhost:9090/metrics | grep bsdm_proxy
-
-# OpenSearch
-curl http://localhost:9200/_cluster/health?pretty
-curl http://localhost:9200/http-cache/_count?pretty
-
-# Мониторинг
-open http://localhost:9091   # Prometheus
-open http://localhost:3000   # Grafana (admin/admin)
-open http://localhost:5601   # OpenSearch Dashboards
+curl http://localhost:9200/_cluster/health?pretty   # если OpenSearch в стеке
 ```
 
-## Версии инфраструктуры
+---
 
-| Компонент | Версия |
-|-----------|--------|
-| Kafka / Zookeeper | 7.9.8 |
-| OpenSearch | 3.7.0 |
-| OpenSearch Dashboards | 3.7.0 |
-| Prometheus | v3.12.0 |
-| Grafana | 12.3.8 |
+## Способ 3: Сборка из исходников (dev)
 
-## Переменные окружения proxy
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+source $HOME/.cargo/env
 
-| Переменная | По умолчанию | Описание |
-|-----------|-------------|----------|
+sudo apt-get install -y libssl-dev pkg-config cmake librdkafka-dev libclang-dev
+
+git clone https://github.com/onixus/bsdm-proxy.git
+cd bsdm-proxy
+cargo build --release -p bsdm-proxy --bin proxy -p cache-indexer --bin cache-indexer
+```
+
+Бинарники: `target/release/proxy`, `target/release/cache-indexer`
+
+Требуется **Rust 1.85+**.
+
+---
+
+## Основные переменные окружения
+
+Полный список: [Configuration](Configuration) · [bsdm-proxy.env.example](https://github.com/onixus/bsdm-proxy/blob/main/packaging/config/bsdm-proxy.env.example)
+
+| Переменная | Default | Описание |
+|-----------|---------|----------|
 | `HTTP_PORT` | `1488` | Порт proxy |
-| `METRICS_PORT` | `9090` | Порт метрик |
-| `KAFKA_BROKERS` | `kafka:9092` | Kafka брокеры |
-| `CACHE_CAPACITY` | `10000` | Размер L1 кеша |
-| `CACHE_TTL_SECONDS` | `3600` | TTL кеша (сек) |
-| `MAX_CACHE_BODY_SIZE` | `10485760` | Макс. размер body (bytes) |
-| `RUST_LOG` | `info` | Уровень логов |
+| `METRICS_PORT` | `9090` | Health / metrics |
+| `MITM_ENABLED` | `true` | MITM для 443/8443 |
+| `CACHE_CAPACITY` | `10000` | L1 entries |
+| `CACHE_TTL_SECONDS` | `3600` | TTL кеша |
+| `REDIS_L2_ENABLED` | `false` | Redis L2 |
+| `UPSTREAM_HTTP2_ENABLED` | `false` | HTTP/2 ALPN upstream |
+| `CACHE_COMPRESSION` | `off` | `zstd` / `brotli` / `off` |
+| `HIERARCHY_ENABLED` | `false` | ICP + peer fetch |
+| `RATE_LIMIT_ENABLED` | `false` | Rate limiting |
+| `RUST_LOG` | `info,bsdm_proxy=info` | Логирование |
+
+---
 
 ## Troubleshooting
 
 | Проблема | Решение |
 |---------|----------|
-| Docker не запускается | `docker compose down -v && docker compose up -d` |
-| OpenSearch OOM | Увеличьте `OPENSEARCH_JAVA_OPTS=-Xms1g -Xmx1g` |
-| OpenSearch не стартует после обновления | `docker compose down -v` (удалит данные) и перезапуск |
+| Docker не стартует | `docker compose down -v && docker compose up -d` |
+| OpenSearch OOM | `OPENSEARCH_JAVA_OPTS=-Xms1g -Xmx1g` |
 | Kafka timeout | `docker compose restart kafka` |
-| Сертификаты | `rm -rf certs/*` и повторите шаг 2 |
-| Proxy не отвечает | Проверьте `curl http://localhost:9090/health` |
+| Proxy unhealthy | `curl http://localhost:9090/health` · `journalctl -u bsdm-proxy` |
+| MITM ошибки TLS | Проверьте CA в `/certs/` и доверие на клиенте |
+| L2 не работает | `REDIS_L2_ENABLED=true`, Redis доступен по `REDIS_URL` |
+| `x-cache-status: L2-HIT` не появляется | Перезапуск proxy сбрасыает L1; проверьте Redis ключи |
 
-## Примеры
+---
+
+## Примеры клиентов
 
 ### Python
 
 ```python
 import requests
 
-proxies = {'http': 'http://localhost:1488', 'https': 'http://localhost:1488'}
-requests.get('https://example.com', proxies=proxies, verify='certs/ca.crt')
+proxies = {"http": "http://localhost:1488", "https": "http://localhost:1488"}
+requests.get("https://example.com", proxies=proxies, verify="certs/ca.crt")
 ```
 
-### Node.js
+### curl с Basic Auth
 
-```javascript
-const https = require('https');
-const fs = require('fs');
-
-const agent = new https.Agent({
-  host: 'localhost',
-  port: 1488,
-  ca: fs.readFileSync('certs/ca.crt'),
-});
+```bash
+curl -x http://localhost:1488 -U user:pass https://example.com/
 ```
 
 ---
 
-[← Home](Home) | [Полный README](https://github.com/onixus/bsdm-proxy#readme)
+[← Home](Home) · [Configuration](Configuration) · [Release 0.2.3-test](Release-0.2.3-test)
