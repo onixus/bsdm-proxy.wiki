@@ -16,6 +16,7 @@
 | [Installation Guide](Installation-Guide) | Docker, native package, CA, проверка |
 | [Configuration](Configuration) | Переменные окружения (L1/L2, M2) |
 | [ТТХ / Specifications](Specifications) | Технические характеристики (порты, кеш, лимиты) |
+| [Capacity Planning](Capacity-Planning) | **Планирование ёмкости (корп. сценарии)** |
 | [Roadmap & Milestones](Roadmap) | M1 ✅ · M2 ~45% · M3–M5 |
 | [Release 0.2.3-test](Release-0.2.3-test) | Changelog тестового релиза |
 

@@ -45,6 +45,8 @@ CA для MITM: `/certs/ca.key`, `/certs/ca.crt` (или `./certs/`).
 
 Демо: `docker compose -f docker-compose.redis-l2.yml up -d --build`
 
+Корпоративные лимиты (5k users, 300 servers): [Capacity Planning](Capacity-Planning).
+
 ---
 
 ## At-rest compression (M2)

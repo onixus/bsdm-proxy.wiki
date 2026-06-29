@@ -100,11 +100,41 @@ At-rest compression (`CACHE_COMPRESSION=zstd`) снижает RAM/Redis при �
 
 **Порядок lookup:** L1 → L2 → hierarchy (ICP → parent) → origin.
 
-**Cacheable:** методы `GET`, `HEAD`; статусы 200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501.  
-**Макс. body:** `MAX_CACHE_BODY_SIZE` = 10 485 760 байт (10 MiB).  
-**L1 ёмкость:** `CACHE_CAPACITY` = 10 000 записей.
+**Cacheable:** методы `GET`, `HEAD`; статусы 200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501.
 
 **Заголовки:** `x-cache-status`: `HIT`, `L2-HIT`, `MISS`, `BYPASS`.
+
+### Defaults в коде (lab / dev)
+
+| Параметр | Default |
+|----------|---------|
+| `CACHE_CAPACITY` | 10 000 записей |
+| `CACHE_TTL_SECONDS` | 3600 |
+| `MAX_CACHE_BODY_SIZE` | 10 485 760 (10 MiB) |
+| `CACHE_COMPRESSION` | off |
+
+Теор. max L1 RAM: `CACHE_CAPACITY × MAX_CACHE_BODY_SIZE` (до **~100 GB** при defaults — задайте лимиты осознанно).
+
+### Рекомендуемые лимиты кеша
+
+| Профиль | `CACHE_CAPACITY` | `MAX_CACHE_BODY_SIZE` | `CACHE_TTL` | `CACHE_COMPRESSION` | `REDIS_L2` |
+|---------|------------------|----------------------|-------------|---------------------|------------|
+| **Lab / dev** | 10 000 | 10 MB | 3600 | off | off |
+| **Малый prod** (≤500 users) | 50 000 | 4 MB | 3600 | zstd | опционально |
+| **Corporate medium** (5k users, 300 servers) | **100 000** | **2 MB** | **7200** | **zstd** | **on** |
+| **Экономия RAM** | 5 000 | 512 KB | 600 | off | off |
+
+Corporate medium — полный расчёт: [Capacity Planning](Capacity-Planning).
+
+```bash
+# Corporate medium (фрагмент env)
+CACHE_CAPACITY=100000
+MAX_CACHE_BODY_SIZE=2097152
+CACHE_TTL_SECONDS=7200
+CACHE_COMPRESSION=zstd
+CACHE_COMPRESS_MIN_BYTES=8192
+REDIS_L2_ENABLED=true
+```
 
 ---
 
