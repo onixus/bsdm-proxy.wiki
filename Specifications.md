@@ -15,18 +15,41 @@
 | Бинарники | `proxy`, `cache-indexer` |
 | Release-пакет | `bsdm-proxy-0.2.3test-linux-<arch>.tar.gz` (сейчас: x86_64) |
 
+**Сборка из исходников (Debian/Ubuntu):** `libssl-dev`, `pkg-config`, `cmake`, `librdkafka-dev`, `libclang-dev`  
+Для at-rest compression (zstd): `zstd-sys` (нужен `cmake`).
+
 ---
 
 ## Системные требования
 
-| Профиль | CPU | RAM | Диск | Сеть |
-|---------|-----|-----|------|------|
-| Минимум | 2 ядра | 4 GB | 10 GB | — |
-| Production | 4+ ядра | 8+ GB | 50+ GB SSD | 1 Gbps+ |
-| + Redis L2 + OpenSearch на хосте | 4+ ядра | 16+ GB | 100+ GB SSD | 1 Gbps+ |
+Требования **зависят от сценария**. Не путайте «только proxy» и полный `docker compose.yml` (OpenSearch 1 GB heap + Kafka + мониторинг).
 
-**Сборка из исходников (Debian/Ubuntu):** `libssl-dev`, `pkg-config`, `cmake`, `librdkafka-dev`, `libclang-dev`  
-Для at-rest compression (zstd): нативная либа подтягивается через `zstd-sys` (нужен `cmake`).
+| Профиль | CPU | RAM | Диск | Примечание |
+|---------|-----|-----|------|------------|
+| **Proxy only** (systemd / release-пакет, defaults) | 1–2 ядра | **2 GB** | 5 GB | `CACHE_CAPACITY=10000`, типичные API-ответы |
+| **Proxy only** (production, высокая нагрузка) | 4+ ядра | **4–8 GB** | 20+ GB SSD | Зависит от `CACHE_CAPACITY` × `MAX_CACHE_BODY_SIZE` |
+| **Proxy only** (экономия RAM) | 1 ядро | **≥1 GB** | 5 GB | `CACHE_CAPACITY=5000`, `MAX_CACHE_BODY_SIZE=524288` — см. OPTIMIZATIONS |
+| **Docker full stack** (`docker-compose.yml`) | 4 ядра | **8 GB** (мин.), **16 GB** рек. | **30+ GB** SSD | OpenSearch `-Xms1g -Xmx1g` + Kafka + ZK + Grafana |
+| **Proxy + OpenSearch + Redis L2** на одном хосте | 4+ ядра | **16+ GB** | **100+ GB** SSD | Индекс OpenSearch растёт с трафиком |
+| **Redis L2 demo** (`docker-compose.redis-l2.yml`) | 2 ядра | **4 GB** | 10 GB | 2 proxy + Redis + httpbin, без OpenSearch |
+
+**Сеть (production):** 1 Gbps+ на прокси-инстанс при MITM TLS и сотнях+ одновременных сессий.
+
+### Оценка RAM кеша L1 (ориентир)
+
+При мелких ответах (web-config): `10 000` entries ≈ **1.2 MB**, `100 000` ≈ **12 MB**.  
+Верхняя граница теоретическая: `CACHE_CAPACITY × MAX_CACHE_BODY_SIZE` (по умолчанию до **~100 GB** при полном заполнении 10 MB-объектами — на практике редко; для production задайте лимиты осознанно).
+
+At-rest compression (`CACHE_COMPRESSION=zstd`) снижает RAM/Redis при крупных телах.
+
+### Диск
+
+| Компонент | Ориентир |
+|-----------|----------|
+| Бинарники + конфиг | < 100 MB |
+| Docker-образы (full stack) | ~5–8 GB |
+| OpenSearch data | растёт с объёмом Kafka-событий; закладывайте **десятки GB+** |
+| SSD | рекомендуется для OpenSearch/Kafka; для proxy-only допустим HDD при низкой нагрузке |
 
 ---
 

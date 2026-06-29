@@ -6,17 +6,34 @@
 
 ## Системные требования
 
-**Минимальные:**
-- CPU: 2 ядра
-- RAM: 4 GB
-- Диск: 10 GB
-- OS: Linux (Ubuntu 20.04+), macOS 11+, Windows 10/11 + WSL2
+> Полная таблица по сценариям: [ТТХ / Specifications](Specifications#системные-требования)
 
-**Рекомендуемые (production):**
-- CPU: 4+ ядра
-- RAM: 8+ GB (16+ GB при Redis L2 + OpenSearch на том же хосте)
-- Диск: 50+ GB SSD
-- Network: 1 Gbps+
+### Proxy only (release-пакет / systemd)
+
+| | Минимум | Production |
+|---|---------|------------|
+| **CPU** | 1–2 ядра | 4+ ядра |
+| **RAM** | 2 GB | 4–8 GB |
+| **Диск** | 5 GB | 20+ GB SSD |
+| **OS** | Linux (Ubuntu 20.04+), macOS 11+, WSL2 | — |
+
+Экономия RAM (менее 1 GB): `CACHE_CAPACITY=5000`, `MAX_CACHE_BODY_SIZE=524288`
+
+### Docker Compose full stack (`docker-compose.yml`)
+
+| | Минимум | Рекомендуется |
+|---|---------|---------------|
+| **CPU** | 4 ядра | 4–8 ядер |
+| **RAM** | **8 GB** | **16 GB** |
+| **Диск** | **30 GB** SSD | 50+ GB SSD |
+
+OpenSearch в compose выделен **1 GB heap** (`OPENSEARCH_JAVA_OPTS=-Xms1g -Xmx1g`); 4 GB RAM на весь хост **недостаточно**.
+
+### Proxy + OpenSearch + Redis L2 на одном хосте
+
+- **RAM:** 16+ GB  
+- **Диск:** 100+ GB SSD (рост индекса `http-cache`)  
+- **Сеть:** 1 Gbps+
 
 ---
 
