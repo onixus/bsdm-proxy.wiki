@@ -3,7 +3,7 @@
 Высокопроизводительный кеширующий HTTPS-прокси на **Hyper** + **quick_cache** с MITM TLS, ACL, аутентификацией и интеграцией Kafka → OpenSearch, Prometheus, Grafana.
 
 > **Текущая версия:** [`0.2.3-test`](https://github.com/onixus/bsdm-proxy/releases/tag/v0.2.3-test) (тестовый pre-release)  
-> **Лицензия:** MIT · **Rust:** 1.85+
+> **Лицензия:** MIT · **Rust (сборка):** 1.83+ (рекомендуется 1.85)
 
 ⚠️ MITM-прокси — только в корпоративной среде с согласия пользователей.
 
@@ -15,6 +15,7 @@
 |----------|----------|
 | [Installation Guide](Installation-Guide) | Docker, native package, CA, проверка |
 | [Configuration](Configuration) | Переменные окружения (L1/L2, M2) |
+| [ТТХ / Specifications](Specifications) | Технические характеристики (порты, кеш, лимиты) |
 | [Roadmap & Milestones](Roadmap) | M1 ✅ · M2 ~45% · M3–M5 |
 | [Release 0.2.3-test](Release-0.2.3-test) | Changelog тестового релиза |
 
@@ -62,7 +63,7 @@
                               ↓
                          Kafka → cache-indexer → OpenSearch
                               ↓
-                    Prometheus / Grafana (:9090 /metrics)
+              proxy :9090/metrics → Prometheus :9091 → Grafana :3000
 ```
 
 Порядок lookup: **L1 → L2 → hierarchy → origin**.
@@ -79,8 +80,10 @@
 | **cache-indexer** | — | Kafka → OpenSearch |
 | **Kafka** | 9092 | Очередь событий кеша |
 | **OpenSearch** | 9200 | Поиск и аналитика |
-| **Prometheus** | 9091 | Сбор метрик |
+| **OpenSearch Dashboards** | 5601 | UI OpenSearch (в полном compose) |
+| **Prometheus** | 9091 | Сбор метрик (host; в контейнере :9090) |
 | **Grafana** | 3000 | Дашборды (`admin` / `admin`) |
+| **Redis** | 6379 | L2 cache (`docker-compose.redis-l2.yml`) |
 
 ---
 
@@ -102,6 +105,7 @@
 | Kafka | `confluentinc/cp-kafka:7.9.8` |
 | Zookeeper | `confluentinc/cp-zookeeper:7.9.8` |
 | OpenSearch | `opensearchproject/opensearch:3.7.0` |
+| OpenSearch Dashboards | `opensearchproject/opensearch-dashboards:3.7.0` |
 | Prometheus | `prom/prometheus:v3.12.0` |
 | Grafana | `grafana/grafana:12.3.8` |
 

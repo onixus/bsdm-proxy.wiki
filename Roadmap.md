@@ -48,9 +48,8 @@
 
 ## M3 — Retro-search
 
-- Расширить схему событий (`categories` в indexer)
-- OpenSearch Dashboards в стеке
-- Search API / saved searches
+- Расширить схему событий (`categories` в indexer — B11)
+- Saved searches, search API, дашборды под HTTP-трафик (контейнер Dashboards в compose уже есть)
 
 ---
 

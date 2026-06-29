@@ -1,0 +1,159 @@
+# ТТХ (технические характеристики)
+
+**Версия:** `0.2.3-test` · **Дата:** 2026-06-29
+
+---
+
+## Общие сведения
+
+| Параметр | Значение |
+|----------|----------|
+| Назначение | Корпоративный HTTPS forward proxy с кешированием, MITM TLS, ACL |
+| Язык / runtime | Rust (edition 2021), Tokio async |
+| Мин. Rust (сборка) | **1.83+** (`proxy/Dockerfile`); CI / root `Dockerfile`: **1.85** |
+| Лицензия | MIT |
+| Бинарники | `proxy`, `cache-indexer` |
+| Release-пакет | `bsdm-proxy-0.2.3test-linux-<arch>.tar.gz` (сейчас: x86_64) |
+
+---
+
+## Системные требования
+
+| Профиль | CPU | RAM | Диск | Сеть |
+|---------|-----|-----|------|------|
+| Минимум | 2 ядра | 4 GB | 10 GB | — |
+| Production | 4+ ядра | 8+ GB | 50+ GB SSD | 1 Gbps+ |
+| + Redis L2 + OpenSearch на хосте | 4+ ядра | 16+ GB | 100+ GB SSD | 1 Gbps+ |
+
+**Сборка из исходников (Debian/Ubuntu):** `libssl-dev`, `pkg-config`, `cmake`, `librdkafka-dev`, `libclang-dev`  
+Для at-rest compression (zstd): нативная либа подтягивается через `zstd-sys` (нужен `cmake`).
+
+---
+
+## Сетевые порты
+
+### Proxy (на инстанс)
+
+| Порт | Протокол | Сервис | Env |
+|------|----------|--------|-----|
+| **1488** | TCP HTTP | Forward proxy (в т.ч. CONNECT) | `HTTP_PORT` |
+| **9090** | TCP HTTP | `/health`, `/ready`, `/metrics` | `METRICS_PORT` |
+| **3130** | UDP | ICP server (если иерархия) | `ICP_BIND` |
+
+### Инфраструктура (`docker-compose.yml`)
+
+| Порт (host) | Сервис |
+|-------------|--------|
+| 9092 | Kafka |
+| 9200 | OpenSearch |
+| 5601 | OpenSearch Dashboards |
+| 9091 | Prometheus (внутри контейнера 9090) |
+| 3000 | Grafana |
+| 6379 | Redis (только `docker-compose.redis-l2.yml`) |
+
+---
+
+## Протоколы и трафик
+
+| Возможность | Статус |
+|-------------|--------|
+| HTTP forward proxy | ✅ |
+| HTTPS через proxy (`CONNECT`) | ✅ |
+| MITM TLS (порты upstream **443**, **8443**) | ✅ (`MITM_ENABLED`) |
+| Upstream HTTP/1.1 | ✅ (default) |
+| Upstream HTTP/2 (ALPN h2) | ✅ (`UPSTREAM_HTTP2_ENABLED=false` по умолчанию) |
+| Сжатие ответов клиенту (`Accept-Encoding`) | ❌ |
+| At-rest сжатие в кеше (zstd/brotli) | ✅ (`CACHE_COMPRESSION=off` по умолчанию) |
+
+---
+
+## Кеширование
+
+| Уровень | Технология | Ключ | TTL |
+|---------|------------|------|-----|
+| **L1** | `quick_cache` in-memory | `SHA256(method:url)` | `CACHE_TTL_SECONDS` (3600) |
+| **L2** | Redis (`REDIS_L2_ENABLED`) | `REDIS_KEY_PREFIX` + тот же hash | остаток TTL записи |
+| **Hierarchy** | ICP + HTTP peer fetch | L1 lookup по URL | — |
+
+**Порядок lookup:** L1 → L2 → hierarchy (ICP → parent) → origin.
+
+**Cacheable:** методы `GET`, `HEAD`; статусы 200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501.  
+**Макс. body:** `MAX_CACHE_BODY_SIZE` = 10 485 760 байт (10 MiB).  
+**L1 ёмкость:** `CACHE_CAPACITY` = 10 000 записей.
+
+**Заголовки:** `x-cache-status`: `HIT`, `L2-HIT`, `MISS`, `BYPASS`.
+
+---
+
+## Безопасность и политики
+
+| Компонент | Реализация | Примечание |
+|-----------|------------|------------|
+| Proxy auth Basic | ✅ | `AUTH_ENABLED`, `AUTH_BACKEND=basic` |
+| Proxy auth LDAP | ✅ | Сборка `--features auth-ldap` |
+| NTLM | ❌ | `AUTH_BACKEND=ntlm` — warn, не реализован |
+| ACL | ✅ | domain, URL, regex, category, IP, user, **TimeWindow**, **group** |
+| URL categorization | ✅ | Shallalist, URLhaus, PhishTank, custom DB |
+| Rate limiting | ✅ | Token bucket per IP / user (`RATE_LIMIT_*`) |
+| REST ACL API | ❌ | `/api/acl/*` не реализован |
+
+---
+
+## Наблюдаемость
+
+| Endpoint | Ответ |
+|----------|-------|
+| `GET /health` | `{"status":"ok"}` |
+| `GET /ready` | `ready` / `draining` |
+| `GET /metrics` | Prometheus text format |
+
+**Метрики:** 30+ серий (request, cache L1/L2, upstream, Kafka, ACL, rate limit, hierarchy `bsdm_proxy_hierarchy_*`).
+
+---
+
+## Переменные окружения (сводка defaults)
+
+См. [Configuration](Configuration). Критичные defaults:
+
+| Переменная | Default |
+|-----------|---------|
+| `HTTP_PORT` | 1488 |
+| `METRICS_PORT` | 9090 |
+| `MITM_ENABLED` | true |
+| `CACHE_CAPACITY` | 10000 |
+| `CACHE_TTL_SECONDS` | 3600 |
+| `REDIS_L2_ENABLED` | false |
+| `UPSTREAM_HTTP2_ENABLED` | false |
+| `CACHE_COMPRESSION` | off |
+| `HIERARCHY_ENABLED` | false |
+| `RATE_LIMIT_ENABLED` | false |
+| `AUTH_ENABLED` | false |
+| `RUST_LOG` (env.example) | `info,bsdm_proxy=info` |
+
+---
+
+## Docker-образы (инфраструктура)
+
+| Компонент | Образ |
+|-----------|-------|
+| Kafka | `confluentinc/cp-kafka:7.9.8` |
+| Zookeeper | `confluentinc/cp-zookeeper:7.9.8` |
+| OpenSearch | `opensearchproject/opensearch:3.7.0` |
+| OpenSearch Dashboards | `opensearchproject/opensearch-dashboards:3.7.0` |
+| Prometheus | `prom/prometheus:v3.12.0` |
+| Grafana | `grafana/grafana:12.3.8` |
+
+Proxy/cache-indexer в compose собираются из локального `Dockerfile` / `proxy/Dockerfile`.
+
+---
+
+## Ограничения текущей версии
+
+- Нет negative caching / Squid-style refresh (B22)
+- Нет Hierarchy Phase 4 (discovery, cache digest, HTCP)
+- `categories` не индексируются в cache-indexer (B11, M3)
+- OpenSearch Dashboards в compose есть, saved searches / search API — нет (M3)
+
+---
+
+[← Home](Home) · [Configuration](Configuration)

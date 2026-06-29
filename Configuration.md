@@ -78,7 +78,11 @@ CA для MITM: `/certs/ca.key`, `/certs/ca.crt` (или `./certs/`).
 | `CACHE_SIBLINGS` | — | `host:port[:weight][:icp_port]` |
 | `CACHE_SELECTION_STRATEGY` | `round-robin` | `round-robin`, `weighted`, `closest`, `hash` |
 | `ICP_BIND` | `0.0.0.0:3130` | UDP bind ICP server |
-| `ICP_TIMEOUT_MS` | `100` | Таймаут ICP |
+| `ICP_CLIENT_BIND` | `0.0.0.0:0` | Bind ICP-клиента |
+| `ICP_PEER_PORT` | `3130` | ICP-порт siblings по умолчанию |
+| `ICP_TIMEOUT_MS` | `100` | Таймаут ICP (мс) |
+| `ICP_SERVER_ENABLED` | `true` | Запускать локальный ICP server |
+| `ICP_MAX_SIBLING_QUERIES` | `10` | Макс. параллельных ICP-запросов |
 | `PARENT_TIMEOUT_SECONDS` | `5` | HTTP timeout к peer |
 
 → [hierarchical-caching.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/hierarchical-caching.md)
@@ -90,7 +94,7 @@ CA для MITM: `/certs/ca.key`, `/certs/ca.crt` (или `./certs/`).
 | Переменная | Default | Описание |
 |-----------|---------|----------|
 | `AUTH_ENABLED` | `false` | Включить proxy auth |
-| `AUTH_BACKEND` | `basic` | `basic`, `ldap` (feature). **`ntlm` не реализован** |
+| `AUTH_BACKEND` | `basic` | `basic`, `ldap` (**сборка** `--features auth-ldap`). **`ntlm` не реализован** |
 | `AUTH_REALM` | `BSDM-Proxy` | Realm |
 | `AUTH_CACHE_TTL` | `300` | TTL сессий (сек) |
 
@@ -135,4 +139,4 @@ CA для MITM: `/certs/ca.key`, `/certs/ca.crt` (или `./certs/`).
 
 ---
 
-[← Home](Home) · [Installation Guide](Installation-Guide)
+[← Home](Home) · [Installation Guide](Installation-Guide) · [ТТХ](Specifications)

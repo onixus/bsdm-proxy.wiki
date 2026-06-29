@@ -57,6 +57,7 @@ journalctl -u bsdm-proxy -f
 git clone https://github.com/onixus/bsdm-proxy.git
 cd bsdm-proxy
 sudo apt-get install -y libssl-dev pkg-config cmake librdkafka-dev libclang-dev
+# zstd (для CACHE_COMPRESSION) — через crate zstd-sys, нужен cmake
 ./scripts/build-package.sh
 # → dist/bsdm-proxy-0.2.3test-linux-<arch>.tar.gz
 ```
@@ -117,7 +118,7 @@ sudo security add-trusted-cert -d -r trustRoot \
 curl -x http://localhost:1488 https://httpbin.org/get
 curl http://localhost:9090/health
 curl http://localhost:9090/metrics | grep bsdm_proxy
-curl http://localhost:9200/_cluster/health?pretty   # если OpenSearch в стеке
+curl http://localhost:5601/api/status   # OpenSearch Dashboards (полный стек)
 ```
 
 ---
@@ -129,6 +130,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 source $HOME/.cargo/env
 
 sudo apt-get install -y libssl-dev pkg-config cmake librdkafka-dev libclang-dev
+# zstd (для CACHE_COMPRESSION) — через crate zstd-sys, нужен cmake
 
 git clone https://github.com/onixus/bsdm-proxy.git
 cd bsdm-proxy
@@ -137,7 +139,7 @@ cargo build --release -p bsdm-proxy --bin proxy -p cache-indexer --bin cache-ind
 
 Бинарники: `target/release/proxy`, `target/release/cache-indexer`
 
-Требуется **Rust 1.85+**.
+Требуется **Rust 1.83+** (рекомендуется 1.85, см. root `Dockerfile`).
 
 ---
 
@@ -194,4 +196,4 @@ curl -x http://localhost:1488 -U user:pass https://example.com/
 
 ---
 
-[← Home](Home) · [Configuration](Configuration) · [Release 0.2.3-test](Release-0.2.3-test)
+[← Home](Home) · [Configuration](Configuration) · [ТТХ](Specifications) · [Release 0.2.3-test](Release-0.2.3-test)
