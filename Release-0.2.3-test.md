@@ -1,5 +1,7 @@
 # Release 0.2.3-test
 
+> **Superseded by [Release 0.3.0](Release-0.3.0)** — используйте v0.3.0 для новых развёртываний.
+
 **Тип:** тестовый pre-release  
 **Дата:** 2026-06-29  
 **Скачать:** [v0.2.3-test](https://github.com/onixus/bsdm-proxy/releases/tag/v0.2.3-test)

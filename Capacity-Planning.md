@@ -2,7 +2,7 @@
 
 Планирование ёмкости для корпоративного развёртывания BSDM-Proxy: кеш HTTP, pipeline логов (Kafka → OpenSearch), ресурсы кластера.
 
-**Версия:** `0.2.3-test` · см. также [ТТХ / Specifications](Specifications)
+**Версия:** `0.3.0` · см. также [ТТХ / Specifications](Specifications)
 
 ---
 

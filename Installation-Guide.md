@@ -1,6 +1,6 @@
 # Руководство по установке BSDM-Proxy
 
-**Версия:** `0.2.3-test` · [Release notes](Release-0.2.3-test)
+**Версия:** `0.3.0` · [Release notes](Release-0.3.0)
 
 ---
 
@@ -41,14 +41,16 @@ OpenSearch в compose выделен **1 GB heap** (`OPENSEARCH_JAVA_OPTS=-Xms1g
 
 ### Скачать
 
-[GitHub Releases → v0.2.3-test](https://github.com/onixus/bsdm-proxy/releases/tag/v0.2.3-test)
+[GitHub Releases → v0.3.0](https://github.com/onixus/bsdm-proxy/releases/tag/v0.3.0)
 
 ```bash
-wget https://github.com/onixus/bsdm-proxy/releases/download/v0.2.3-test/bsdm-proxy-0.2.3test-linux-x86_64.tar.gz
-tar xzf bsdm-proxy-0.2.3test-linux-x86_64.tar.gz
-cd bsdm-proxy-0.2.3test-linux-x86_64
-cat VERSION   # 0.2.3-test
+wget https://github.com/onixus/bsdm-proxy/releases/download/v0.3.0/bsdm-proxy-0.3.0-linux-x86_64.tar.gz
+tar xzf bsdm-proxy-0.3.0-linux-x86_64.tar.gz
+cd bsdm-proxy-0.3.0-linux-x86_64
+cat VERSION   # 0.3.0
 ```
+
+Архитектура **aarch64** (если опубликован CI): `bsdm-proxy-0.3.0-linux-aarch64.tar.gz`
 
 ### Установка
 
@@ -76,7 +78,7 @@ cd bsdm-proxy
 sudo apt-get install -y libssl-dev pkg-config cmake librdkafka-dev libclang-dev
 # zstd (для CACHE_COMPRESSION) — через crate zstd-sys, нужен cmake
 ./scripts/build-package.sh
-# → dist/bsdm-proxy-0.2.3test-linux-<arch>.tar.gz
+# → dist/bsdm-proxy-0.3.0-linux-<arch>.tar.gz
 ```
 
 ---
@@ -152,6 +154,9 @@ sudo apt-get install -y libssl-dev pkg-config cmake librdkafka-dev libclang-dev
 git clone https://github.com/onixus/bsdm-proxy.git
 cd bsdm-proxy
 cargo build --release -p bsdm-proxy --bin proxy -p cache-indexer --bin cache-indexer
+
+# NTLM / Kerberos / LDAP groups (SSO)
+cargo build --release -p bsdm-proxy --bin proxy --features auth-all
 ```
 
 Бинарники: `target/release/proxy`, `target/release/cache-indexer`
@@ -175,6 +180,11 @@ cargo build --release -p bsdm-proxy --bin proxy -p cache-indexer --bin cache-ind
 | `UPSTREAM_HTTP2_ENABLED` | `false` | HTTP/2 ALPN upstream |
 | `CACHE_COMPRESSION` | `off` | `zstd` / `brotli` / `off` |
 | `HIERARCHY_ENABLED` | `false` | ICP + peer fetch |
+| `PEER_DISCOVERY_ENABLED` | `false` | Multicast discovery siblings |
+| `HIERARCHY_USE_HTCP` | `false` | HTCP вместо ICP |
+| `NEGATIVE_CACHE_ENABLED` | `false` | Кеш 403/404 |
+| `AUTH_ENABLED` | `false` | Proxy auth (Basic/LDAP/NTLM/Kerberos) |
+| `ACL_API_TOKEN` | — | Bearer для `/api/acl/*` |
 | `RATE_LIMIT_ENABLED` | `false` | Rate limiting |
 | `RUST_LOG` | `info,bsdm_proxy=info` | Логирование |
 
@@ -213,4 +223,4 @@ curl -x http://localhost:1488 -U user:pass https://example.com/
 
 ---
 
-[← Home](Home) · [Configuration](Configuration) · [ТТХ](Specifications) · [Release 0.2.3-test](Release-0.2.3-test)
+[← Home](Home) · [Configuration](Configuration) · [ТТХ](Specifications) · [Release 0.3.0](Release-0.3.0)

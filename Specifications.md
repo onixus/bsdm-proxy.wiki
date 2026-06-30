@@ -1,6 +1,6 @@
 # ТТХ (технические характеристики)
 
-**Версия:** `0.2.3-test` · **Дата:** 2026-06-29
+**Версия:** `0.3.0` · **Дата:** 2026-06-30
 
 ---
 
@@ -13,7 +13,7 @@
 | Мин. Rust (сборка) | **1.83+** (`proxy/Dockerfile`); CI / root `Dockerfile`: **1.85** |
 | Лицензия | MIT |
 | Бинарники | `proxy`, `cache-indexer` |
-| Release-пакет | `bsdm-proxy-0.2.3test-linux-<arch>.tar.gz` (сейчас: x86_64) |
+| Release-пакет | `bsdm-proxy-0.3.0-linux-<arch>.tar.gz` (x86_64, aarch64) |
 
 **Сборка из исходников (Debian/Ubuntu):** `libssl-dev`, `pkg-config`, `cmake`, `librdkafka-dev`, `libclang-dev`  
 Для at-rest compression (zstd): `zstd-sys` (нужен `cmake`).
@@ -62,6 +62,8 @@ At-rest compression (`CACHE_COMPRESSION=zstd`) снижает RAM/Redis при �
 | **1488** | TCP HTTP | Forward proxy (в т.ч. CONNECT) | `HTTP_PORT` |
 | **9090** | TCP HTTP | `/health`, `/ready`, `/metrics` | `METRICS_PORT` |
 | **3130** | UDP | ICP server (если иерархия) | `ICP_BIND` |
+| **4827** | UDP | HTCP server (если `HIERARCHY_USE_HTCP`) | `HTCP_BIND` |
+| **3131** | UDP multicast | Peer discovery beacons | `PEER_DISCOVERY_MULTICAST` |
 
 ### Инфраструктура (`docker-compose.yml`)
 
@@ -96,13 +98,15 @@ At-rest compression (`CACHE_COMPRESSION=zstd`) снижает RAM/Redis при �
 |---------|------------|------|-----|
 | **L1** | `quick_cache` in-memory | `SHA256(method:url)` | `CACHE_TTL_SECONDS` (3600) |
 | **L2** | Redis (`REDIS_L2_ENABLED`) | `REDIS_KEY_PREFIX` + тот же hash | остаток TTL записи |
-| **Hierarchy** | ICP + HTTP peer fetch | L1 lookup по URL | — |
+| **Hierarchy** | ICP / HTCP + HTTP peer fetch | L1 lookup по URL | — |
+| **Cache digest** | Bloom filter | Фильтрация ICP/HTCP запросов | `HIERARCHY_DIGEST_*` |
+| **Negative cache** | In-memory | 403/404 upstream | `NEGATIVE_CACHE_TTL_SECONDS` |
 
-**Порядок lookup:** L1 → L2 → hierarchy (ICP → parent) → origin.
+**Порядок lookup:** L1 → L2 → hierarchy (digest → ICP/HTCP → parent) → origin (с revalidation).
 
 **Cacheable:** методы `GET`, `HEAD`; статусы 200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501.
 
-**Заголовки:** `x-cache-status`: `HIT`, `L2-HIT`, `MISS`, `BYPASS`.
+**Заголовки:** `x-cache-status`: `HIT`, `L2-HIT`, `MISS`, `BYPASS`, `REVALIDATED`.
 
 ### Defaults в коде (lab / dev)
 
@@ -143,12 +147,15 @@ REDIS_L2_ENABLED=true
 | Компонент | Реализация | Примечание |
 |-----------|------------|------------|
 | Proxy auth Basic | ✅ | `AUTH_ENABLED`, `AUTH_BACKEND=basic` |
-| Proxy auth LDAP | ✅ | Сборка `--features auth-ldap` |
-| NTLM | ❌ | `AUTH_BACKEND=ntlm` — warn, не реализован |
+| Proxy auth LDAP | ✅ | `--features auth-ldap` |
+| NTLM | ✅ | `--features auth-ntlm`, `NTLM_AUTH_HELPER` (рекомендуется) |
+| Kerberos / SPNEGO | ✅ | `--features auth-kerberos`, `KRB5_KEYTAB` |
+| LDAP groups после SSO | ✅ | `--features auth-all`, `LDAP_GROUP_ENRICHMENT` |
 | ACL | ✅ | domain, URL, regex, category, IP, user, **TimeWindow**, **group** |
 | URL categorization | ✅ | Shallalist, URLhaus, PhishTank, custom DB |
 | Rate limiting | ✅ | Token bucket per IP / user (`RATE_LIMIT_*`) |
-| REST ACL API | ❌ | `/api/acl/*` не реализован |
+| REST ACL API | ✅ | `ACL_API_TOKEN`, `/api/acl/*` на `METRICS_PORT` |
+| Negative cache + revalidation | ✅ | `NEGATIVE_CACHE_*`, ETag / `304` |
 
 ---
 
@@ -159,8 +166,9 @@ REDIS_L2_ENABLED=true
 | `GET /health` | `{"status":"ok"}` |
 | `GET /ready` | `ready` / `draining` |
 | `GET /metrics` | Prometheus text format |
+| `/api/acl/*` | REST ACL CRUD (Bearer `ACL_API_TOKEN`) |
 
-**Метрики:** 30+ серий (request, cache L1/L2, upstream, Kafka, ACL, rate limit, hierarchy `bsdm_proxy_hierarchy_*`).
+**Метрики:** 30+ серий (request, cache L1/L2, upstream, Kafka, ACL, rate limit, hierarchy `bsdm_proxy_hierarchy_*`, negative cache).
 
 ---
 
@@ -202,11 +210,13 @@ Proxy/cache-indexer в compose собираются из локального `D
 
 ## Ограничения текущей версии
 
-- Нет negative caching / Squid-style refresh (B22)
-- Нет Hierarchy Phase 4 (discovery, cache digest, HTCP)
+- NTLM против AD: рекомендуется `NTLM_AUTH_HELPER` (Samba `ntlm_auth`)
+- Kerberos: корректный keytab и SPN (`HTTP/hostname@REALM`)
+- HTCP — упрощённый wire format (не полный RFC 2756)
+- Peer discovery без аутентификации multicast (lab / доверенная сеть)
 - `categories` не индексируются в cache-indexer (B11, M3)
 - OpenSearch Dashboards в compose есть, saved searches / search API — нет (M3)
 
 ---
 
-[← Home](Home) · [Configuration](Configuration)
+[← Home](Home) · [Configuration](Configuration) · [Release 0.3.0](Release-0.3.0)
