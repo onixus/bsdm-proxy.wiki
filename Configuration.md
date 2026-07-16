@@ -1,6 +1,6 @@
 # Конфигурация BSDM-Proxy
 
-**Версия:** `0.3.0` · Шаблон: [bsdm-proxy.env.example](https://github.com/onixus/bsdm-proxy/blob/main/packaging/config/bsdm-proxy.env.example)
+**Версия:** `0.5.0` · Шаблон: [bsdm-proxy.env.example](https://github.com/onixus/bsdm-proxy/blob/main/packaging/config/bsdm-proxy.env.example) · Alerts: [alerting.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/alerting.md)
 
 ---
 
@@ -171,6 +171,20 @@ CA для MITM: `/certs/ca.key`, `/certs/ca.crt` (или `./certs/`).
 | `RATE_LIMIT_ENABLED` | `false` | Token bucket |
 | `RATE_LIMIT_IP_RPS` | `100` | RPS на IP |
 | `RATE_LIMIT_USER_RPS` | `50` | RPS на user |
+
+---
+
+## Alerting (M4)
+
+| Переменная | Default | Описание |
+|-----------|---------|----------|
+| `ALERT_WEBHOOK_URL` | — | SIEM webhook (alert-worker + Alertmanager) |
+| `ALERT_RULES` | all five | `blocked_burst,domain_burst,…` |
+| `ALERT_SHANNON_MIN_BITS` | `3.5` | Shannon threshold |
+| `ALERT_HIGH_ENTROPY_MODE` | `either` | `shannon` \| `legacy` \| `either` |
+| `PHISHTANK_API_KEY` | — | PhishTank `app_key` |
+
+Полный список: [docs/alerting.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/alerting.md) · [alert-worker.env.example](https://github.com/onixus/bsdm-proxy/blob/main/packaging/config/alert-worker.env.example)
 
 ---
 

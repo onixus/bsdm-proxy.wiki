@@ -1,5 +1,7 @@
 # Release 0.3.0
 
+> **Superseded by [Release 0.5.0](Release-0.5.0)** — используйте v0.5.0 для новых развёртываний.
+
 **Тип:** stable release (Milestone M2 — Squid parity)  
 **Дата:** 2026-06-30  
 **Скачать:** [v0.3.0](https://github.com/onixus/bsdm-proxy/releases/tag/v0.3.0)

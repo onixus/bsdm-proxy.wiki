@@ -1,6 +1,6 @@
 # Release 0.2.3-test
 
-> **Superseded by [Release 0.3.0](Release-0.3.0)** — используйте v0.3.0 для новых развёртываний.
+> **Superseded by [Release 0.5.0](Release-0.5.0)** — используйте v0.5.0 для новых развёртываний (ранее supersede: 0.3.0).
 
 **Тип:** тестовый pre-release  
 **Дата:** 2026-06-29  

@@ -1,12 +1,12 @@
 # Руководство по установке BSDM-Proxy
 
-**Версия:** `0.3.0` · [Release notes](Release-0.3.0)
+**Версия:** `0.5.0` · [Release notes](Release-0.5.0)
 
 ---
 
 ## Системные требования
 
-> Полная таблица по сценариям: [ТТХ / Specifications](Specifications#системные-требования)
+> Полная таблица по сценариям: [ТТХ / Specifications](Specifications#системные-требования) · [Capacity Planning](Capacity-Planning)
 
 ### Proxy only (release-пакет / systemd)
 
@@ -27,12 +27,12 @@
 | **RAM** | **8 GB** | **16 GB** |
 | **Диск** | **30 GB** SSD | 50+ GB SSD |
 
-OpenSearch в compose выделен **1 GB heap** (`OPENSEARCH_JAVA_OPTS=-Xms1g -Xmx1g`); 4 GB RAM на весь хост **недостаточно**.
+Стек включает Kafka, ClickHouse, Prometheus, Alertmanager, Grafana. Lite-вариант без analytics: `docker-compose.lite.yml`.
 
-### Proxy + OpenSearch + Redis L2 на одном хосте
+### Proxy + ClickHouse + Redis L2 на одном хосте
 
 - **RAM:** 16+ GB  
-- **Диск:** 100+ GB SSD (рост индекса `http-cache`)  
+- **Диск:** 100+ GB SSD (рост `bsdm.http_cache`)  
 - **Сеть:** 1 Gbps+
 
 ---
@@ -41,16 +41,16 @@ OpenSearch в compose выделен **1 GB heap** (`OPENSEARCH_JAVA_OPTS=-Xms1g
 
 ### Скачать
 
-[GitHub Releases → v0.3.0](https://github.com/onixus/bsdm-proxy/releases/tag/v0.3.0)
+[GitHub Releases → v0.5.0](https://github.com/onixus/bsdm-proxy/releases/tag/v0.5.0)
 
 ```bash
-wget https://github.com/onixus/bsdm-proxy/releases/download/v0.3.0/bsdm-proxy-0.3.0-linux-x86_64.tar.gz
-tar xzf bsdm-proxy-0.3.0-linux-x86_64.tar.gz
-cd bsdm-proxy-0.3.0-linux-x86_64
-cat VERSION   # 0.3.0
+wget https://github.com/onixus/bsdm-proxy/releases/download/v0.5.0/bsdm-proxy-0.5.0-linux-x86_64.tar.gz
+tar xzf bsdm-proxy-0.5.0-linux-x86_64.tar.gz
+cd bsdm-proxy-0.5.0-linux-x86_64
+cat VERSION   # 0.5.0
 ```
 
-Архитектура **aarch64** (если опубликован CI): `bsdm-proxy-0.3.0-linux-aarch64.tar.gz`
+Архитектура **aarch64** (если опубликован CI): `bsdm-proxy-0.5.0-linux-aarch64.tar.gz`
 
 ### Установка
 
@@ -60,6 +60,7 @@ sudo cp /path/to/ca.key /path/to/ca.crt /certs/
 sudo chown bsdm-proxy:bsdm-proxy /certs/ca.*
 sudo chmod 600 /certs/ca.key
 sudo systemctl start bsdm-proxy
+# optional: bsdm-cache-indexer, bsdm-alert-worker
 ```
 
 ### Проверка
@@ -76,9 +77,8 @@ journalctl -u bsdm-proxy -f
 git clone https://github.com/onixus/bsdm-proxy.git
 cd bsdm-proxy
 sudo apt-get install -y libssl-dev pkg-config cmake librdkafka-dev libclang-dev
-# zstd (для CACHE_COMPRESSION) — через crate zstd-sys, нужен cmake
 ./scripts/build-package.sh
-# → dist/bsdm-proxy-0.3.0-linux-<arch>.tar.gz
+# → dist/bsdm-proxy-0.5.0-linux-<arch>.tar.gz
 ```
 
 ---
@@ -95,6 +95,8 @@ cd bsdm-proxy
 ### 2. Генерация CA для MITM
 
 ```bash
+./scripts/gen-ca.sh
+# или вручную:
 mkdir -p certs && cd certs
 openssl genrsa -out ca.key 4096
 openssl req -new -x509 -days 3650 -key ca.key -out ca.crt \
@@ -105,17 +107,20 @@ cd ..
 ### 3. Запуск
 
 ```bash
-docker compose up -d
-docker compose ps
+# Полный стек (ClickHouse + Grafana + Alertmanager)
+ALERT_WEBHOOK_URL=https://siem.example/hooks/bsdm docker compose up -d --build
+
+# SIEM alert-worker
+docker compose --profile alerts up -d --build alert-worker
+
+# Lite (без Kafka/CH)
+docker compose -f docker-compose.lite.yml up -d --build
 ```
 
 **Дополнительные стеки:**
 
 ```bash
-# Redis L2 demo (2 proxy + Redis)
 docker compose -f docker-compose.redis-l2.yml up -d --build
-
-# Hierarchy E2E
 docker compose -f docker-compose.hierarchy.yml up -d --build
 ```
 
@@ -137,7 +142,9 @@ sudo security add-trusted-cert -d -r trustRoot \
 curl -x http://localhost:1488 https://httpbin.org/get
 curl http://localhost:9090/health
 curl http://localhost:9090/metrics | grep bsdm_proxy
-curl http://localhost:5601/api/status   # OpenSearch Dashboards (полный стек)
+curl http://localhost:8080/health            # cache-indexer
+curl http://localhost:3000/api/health        # Grafana
+curl http://localhost:9093/-/healthy         # Alertmanager
 ```
 
 ---
@@ -149,25 +156,27 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 source $HOME/.cargo/env
 
 sudo apt-get install -y libssl-dev pkg-config cmake librdkafka-dev libclang-dev
-# zstd (для CACHE_COMPRESSION) — через crate zstd-sys, нужен cmake
 
 git clone https://github.com/onixus/bsdm-proxy.git
 cd bsdm-proxy
-cargo build --release -p bsdm-proxy --bin proxy -p cache-indexer --bin cache-indexer
+cargo build --release \
+  -p bsdm-proxy --bin proxy \
+  -p cache-indexer --bin cache-indexer \
+  -p alert-worker --bin alert-worker
 
 # NTLM / Kerberos / LDAP groups (SSO)
 cargo build --release -p bsdm-proxy --bin proxy --features auth-all
 ```
 
-Бинарники: `target/release/proxy`, `target/release/cache-indexer`
+Бинарники: `target/release/proxy`, `target/release/cache-indexer`, `target/release/alert-worker`
 
-Требуется **Rust 1.83+** (рекомендуется 1.85, см. root `Dockerfile`).
+Требуется **Rust 1.88+** (см. root `Dockerfile`).
 
 ---
 
 ## Основные переменные окружения
 
-Полный список: [Configuration](Configuration) · [bsdm-proxy.env.example](https://github.com/onixus/bsdm-proxy/blob/main/packaging/config/bsdm-proxy.env.example)
+Полный список: [Configuration](Configuration) · [bsdm-proxy.env.example](https://github.com/onixus/bsdm-proxy/blob/main/packaging/config/bsdm-proxy.env.example) · [alerting.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/alerting.md)
 
 | Переменная | Default | Описание |
 |-----------|---------|----------|
@@ -180,12 +189,9 @@ cargo build --release -p bsdm-proxy --bin proxy --features auth-all
 | `UPSTREAM_HTTP2_ENABLED` | `false` | HTTP/2 ALPN upstream |
 | `CACHE_COMPRESSION` | `off` | `zstd` / `brotli` / `off` |
 | `HIERARCHY_ENABLED` | `false` | ICP + peer fetch |
-| `PEER_DISCOVERY_ENABLED` | `false` | Multicast discovery siblings |
-| `HIERARCHY_USE_HTCP` | `false` | HTCP вместо ICP |
-| `NEGATIVE_CACHE_ENABLED` | `false` | Кеш 403/404 |
-| `AUTH_ENABLED` | `false` | Proxy auth (Basic/LDAP/NTLM/Kerberos) |
-| `ACL_API_TOKEN` | — | Bearer для `/api/acl/*` |
-| `RATE_LIMIT_ENABLED` | `false` | Rate limiting |
+| `AUTH_ENABLED` | `false` | Proxy auth |
+| `ALERT_WEBHOOK_URL` | — | SIEM webhook (alert-worker / Alertmanager) |
+| `PHISHTANK_API_KEY` | — | PhishTank `app_key` |
 | `RUST_LOG` | `info,bsdm_proxy=info` | Логирование |
 
 ---
@@ -195,32 +201,13 @@ cargo build --release -p bsdm-proxy --bin proxy --features auth-all
 | Проблема | Решение |
 |---------|----------|
 | Docker не стартует | `docker compose down -v && docker compose up -d` |
-| OpenSearch OOM | `OPENSEARCH_JAVA_OPTS=-Xms1g -Xmx1g` |
+| ClickHouse unhealthy | `curl http://localhost:8123/ping` · логи `clickhouse` |
 | Kafka timeout | `docker compose restart kafka` |
 | Proxy unhealthy | `curl http://localhost:9090/health` · `journalctl -u bsdm-proxy` |
 | MITM ошибки TLS | Проверьте CA в `/certs/` и доверие на клиенте |
 | L2 не работает | `REDIS_L2_ENABLED=true`, Redis доступен по `REDIS_URL` |
-| `x-cache-status: L2-HIT` не появляется | Перезапуск proxy сбрасыает L1; проверьте Redis ключи |
+| Alerts не уходят | Задайте `ALERT_WEBHOOK_URL`; проверьте `:9093` и profile `alerts` |
 
 ---
 
-## Примеры клиентов
-
-### Python
-
-```python
-import requests
-
-proxies = {"http": "http://localhost:1488", "https": "http://localhost:1488"}
-requests.get("https://example.com", proxies=proxies, verify="certs/ca.crt")
-```
-
-### curl с Basic Auth
-
-```bash
-curl -x http://localhost:1488 -U user:pass https://example.com/
-```
-
----
-
-[← Home](Home) · [Configuration](Configuration) · [ТТХ](Specifications) · [Release 0.3.0](Release-0.3.0)
+[← Home](Home) · [Configuration](Configuration) · [ТТХ](Specifications) · [Release 0.5.0](Release-0.5.0)

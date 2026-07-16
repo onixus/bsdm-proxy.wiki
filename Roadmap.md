@@ -4,6 +4,8 @@
 
 **Цель проекта:** альтернатива Squid с ретропоиском и ML для аномалий, фишинга и C&C.
 
+**Текущая версия:** [v0.5.0](Release-0.5.0) · M1–M4 ✅ · M5 next
+
 ---
 
 ## Обзор
@@ -11,63 +13,41 @@
 | Milestone | Версия | Фокус | Статус |
 |-----------|--------|-------|--------|
 | **M1** Foundation | v0.2.x | Ядро прокси, ACL, observability, иерархия | ✅ Done |
-| **M2** Squid parity | v0.3.x | L2, HTTP/2, ACL API, NTLM/Kerberos, hierarchy Phase 4 | ✅ Done (v0.3.0) |
-| **M3** Retro-search | v0.4.x | OpenSearch dashboards, поиск по истории | ~15% |
-| **M4** Threat analytics | v0.5.x | Rule-based алерты, C&C heuristics | ~5% |
+| **M2** Squid parity | v0.3.x | L2, HTTP/2, ACL API, NTLM/Kerberos, hierarchy Phase 4 | ✅ Done |
+| **M2.5** Data plane | v0.3.1–0.3.2 | Tiered L1, streaming MISS, P1 hot path | ✅ Done |
+| **M3** Retro-search | v0.3.1+ | ClickHouse, Search API, Grafana, k8s CHI | ✅ Done |
+| **M4** Threat analytics | **v0.5.0** | alert-worker, Shannon, beacon, Grafana/AM | ✅ Done |
 | **M5** ML security | v1.0.x | ML anomaly, phishing, C&C detection | ~0% |
 
----
-
-## M1 — Foundation ✅
-
-- Hyper forward proxy + MITM TLS
-- L1 cache, Kafka → OpenSearch
-- Prometheus + Grafana
-- Auth Basic/LDAP, ACL, categorization
-- Hierarchy Phase 3 (ICP, peer fetch)
-- Rate limiting, `ProxyService` в lib
-- Release packaging, E2E/smoke tests
+Стратегический трек (параллельно): [Lite → DX → Wasm → AI](https://github.com/onixus/bsdm-proxy/blob/main/docs/strategic-roadmap.md).
 
 ---
 
-## M2 — Squid parity ✅ (v0.3.0)
+## M4 — Threat analytics ✅ (v0.5.0)
 
-| Задача | Статус |
-|--------|--------|
-| Redis L2 cache | ✅ |
-| HTTP/2 upstream client | ✅ |
-| At-rest compression (zstd/brotli) | ✅ |
-| ACL TimeWindow + group rules | ✅ |
-| REST ACL API (`/api/acl/*`) | ✅ |
-| Negative caching / cache refresh | ✅ |
-| Hierarchy Phase 4 (discovery, digest, HTCP) | ✅ |
-| NTLM auth | ✅ |
-| Kerberos / SPNEGO | ✅ |
-| LDAP groups after SSO | ✅ |
-| Hierarchy Prometheus metrics | ✅ |
+- Schema / threat_sources + categorization Prometheus metrics
+- `alert-worker` → SIEM webhook (B19)
+- `beacon_periodic` C&C heuristic (B18)
+- Shannon / high-entropy domain heuristics
+- Grafana Unified Alerting + Prometheus Alertmanager
+- PhishTank API key wiring
+- Threat / beacon / long-domain Grafana panels
+
+Docs: [alerting.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/alerting.md)
 
 ---
 
-## M3 — Retro-search
+## M5 — ML security
 
-- Расширить схему событий (`categories` в indexer — B11)
-- Saved searches, search API, дашборды под HTTP-трафик
-
----
-
-## M4 / M5
-
-- Rule-based threat alerts, C&C beacon heuristics
-- ML pipeline, anomaly scoring
+- Feature store, anomaly / phishing / C&C ML, optional inline score
 
 ---
 
-## Блокеры B1–B25
+## Блокеры
 
 Реестр: [docs/BLOCKERS.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/BLOCKERS.md)
 
-Закрыты в M2: B22 (negative cache), B25 (REST ACL), B44 (NTLM), hierarchy Phase 4  
-Открыты: M3+ (indexer schema, dashboards, ML)
+M4 closed: B16, B18, B19, B20 ✅ · B15 (ML worker) → M5
 
 ---
 
