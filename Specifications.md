@@ -124,11 +124,11 @@ At-rest compression (`CACHE_COMPRESSION=zstd`) снижает RAM/Redis при �
 | Профиль | `CACHE_CAPACITY` | `MAX_CACHE_BODY_SIZE` | `CACHE_TTL` | `CACHE_COMPRESSION` | `REDIS_L2` |
 |---------|------------------|----------------------|-------------|---------------------|------------|
 | **Lab / dev** | 10 000 | 10 MB | 3600 | off | off |
-| **Малый prod** (≤500 users) | 50 000 | 4 MB | 3600 | zstd | опционально |
-| **Corporate medium** (5k users, 300 servers) | **100 000** | **2 MB** | **7200** | **zstd** | **on** |
+| **Малый prod** (~0.5–1.5k users) | 50 000 | 4 MB | 3600 | zstd | опционально |
+| **Corporate medium** (~5k users) | **100 000** | **2 MB** | **7200** | **zstd** | **on** |
 | **Экономия RAM** | 5 000 | 512 KB | 600 | off | off |
 
-Corporate medium — полный расчёт: [Capacity Planning](Capacity-Planning).
+Corporate medium — полный расчёт (estimate): [Capacity Planning](Capacity-Planning).
 
 ```bash
 # Corporate medium (фрагмент env)
