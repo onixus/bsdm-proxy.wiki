@@ -6,6 +6,36 @@
 
 Flexible access control system for BSDM-Proxy with multiple rule types and priority-based matching.
 
+---
+
+## 📌 HowTo L2: Как быстро разблокировать или заблокировать домен по тикету <a name="howto-l2"></a>
+
+1. **Откройте конфигурационный файл правил на сервере**:
+   ```bash
+   sudo nano /etc/bsdm-proxy/acl-rules.json
+   ```
+
+2. **Добавьте необходимое правило в массив `rules`**:
+   * *Для разблокировки ресурса сотруднику:*
+     ```json
+     {
+       "id": "allow-ticket-1234",
+       "name": "Allow partner domain for business",
+       "enabled": true,
+       "priority": 10,
+       "action": "allow",
+       "rule_type": { "Domain": "partner-site.com" }
+     }
+     ```
+
+3. **Примените правила «на лету» без перезапуска прокси**:
+   ```bash
+   curl -X POST http://127.0.0.1:9090/api/acl/reload
+   ```
+   *Готово! Правило применилось мгновенно за 0.01 секунды.*
+
+---
+
 ## Features
 
 - ✅ **Domain-based rules** - Exact and wildcard matching

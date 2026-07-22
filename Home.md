@@ -1,55 +1,64 @@
-# BSDM-Proxy Wiki & Knowledge Base
+# BSDM-Proxy Wiki & Портал Базы Знаний
 
-Welcome to the official **BSDM-Proxy** Wiki and Documentation Hub.
-
-> **BSDM-Proxy** is a high-performance corporate HTTPS forward proxy built in Rust featuring MITM TLS interception, ClickHouse retro-search analytics, ML threat detection, and transformation into a **Gartner SSE / SASE Platform**.
-
-Current Version: **0.6.0** (`v0.6`) · [GitHub Repository](https://github.com/onixus/bsdm-proxy) · [Releases](https://github.com/onixus/bsdm-proxy/releases)
+Добро пожаловать в официальный справочно-обучающий портал и базу знаний **BSDM-Proxy**!
 
 ---
 
-## 🗺️ Wiki Navigation Map
+## ⚡ Продуктовый обзор: Почему BSDM-Proxy?
 
-* **🚀 [[Getting Started & Installation|Installation-Guide]]** — Zero-compilation installer, Docker Compose, Systemd native
-* **⚡ [[Standalone Lite Mode|Lite-Mode]]** — Proxy + SQLite Search API (no Kafka / ClickHouse required)
-* **🏗️ [[Architecture Overview|Architecture-Overview]]** — Core architecture, data flows, and security model
-* **🛡️ [[ACL Policy Engine|ACL-Policy]]** — Access control rules, TimeWindow, IP & domain matching
-* **🔑 [[User Authentication|Authentication]]** — Basic, LDAP, NTLM, Kerberos mechanisms
-* **🎮 [[Control Plane API|Control-Plane-API]]** — REST & gRPC Control Plane APIs
-* **🌐 [[Domain Categorization|Domain-Categorization]]** — UT1 blacklists & domain classification
-* **🧩 [[WASM Plugins & SDK|WASM-Plugins]]** — Wasmtime runtime, SDK `bsdm-wasm-sdk`, hot-reload
-* **🔒 [[Encrypted DNS Sinkhole|DNS-Sinkhole]]** — UDP, DoH (RFC 8484) & DoT (RFC 7858) DNS gateways
-* **🔍 [[ICAP Content Inspection|ICAP-Inspection]]** — ICAP (RFC 3507) AV & URL filtering integration
-* **🤖 [[AI & LLM Semantic Cache|AI-Semantic-Cache]]** — Content-addressable AI caching with Qdrant Vector DB
-* **📊 [[ClickHouse Retro-Search|ClickHouse-RetroSearch]]** — ClickHouse DDL, event indexer & `/api/search` API
-* **🚨 [[Threat Alerting & Webhooks|Threat-Alerting]]** — `alert-worker`, C&C beacons, Shannon entropy, SIEM
-* **🧠 [[ML Security & Feature Store|ML-Security]]** — UEBA, Phishing, C&C ML, Flight Risk, Threat Score Write-Back
-* **🛠️ [[Developer Guide|Development-Guide]]** — Contributor guide, build, unit & E2E tests
-* **☸️ [[Kubernetes & Helm|Kubernetes-Deployment]]** — K8s deployment, Helm chart & ClickHouse Operator (CHI)
-* **📏 [[Capacity Planning|Capacity-Planning]]** — Hardware sizing & resource allocation
-* **⚡ [[Performance Tuning|Performance-Tuning]]** — RPS tuning, zero-copy I/O & memory buffers
-* **📊 [[Benchmarks|Benchmarks]]** — HTTP Archive Top 1k workload benchmarks
-* **📋 [[Logging & Observability|Logging-and-Metrics]]** — Structured JSON logging & Prometheus metrics
-* **🗺️ [[Master Roadmap (v0.6+ & SSE/SASE)|Roadmap]]** — Completed milestones & Q3 2026 – Q2 2027 work plan
+**BSDM-Proxy** — это высокопроизводительный корпоративный шлюз безопасности и HTTPS-прокси нового поколения, разработанный на языке **Rust**. В отличие от устаревших решений (Squid) или облачных систем (Zscaler), он сочетает в себе:
+
+* 🚀 **Молниеносную скорость (Rust-Native Performance):** Низкие задержки и обработка десятков тысяч RPS при минимальном потреблении оперативной памяти и процессорного времени.
+* 🛡️ **100% Суверенитет данных (On-Premise Data Sovereignty):** Все трафиковые данные, логи и SSL-ключи остаются строго внутри корпоративного контура вашей компании.
+* 🔍 **Ретропоиск и SOC-аналитику в ClickHouse:** Возможность за 1 секунду узнать, кто и когда посещал любой домен за последние 30–42 дня.
+* 🤖 **Искусственный Интеллект и ML-безопасность:** Автоматическое обнаружение скрытых угроз, фишинга, C&C беконов и аномалий поведения пользователей.
+* ⚡ **Горячую перезагрузку (Control Plane Hot-Reload):** Изменение правил доступа и сертификатов происходит на лету без простоя и разрыва пользовательских сессий.
 
 ---
 
-## 🧭 Role-Based Quickstart
+## 🛠️ Быстрая шпаргалка для 2-й линии поддержки (L2 Support)
 
-* **🔧 DevOps & System Administrators:**
-  1. [[Quickstart Installation|Installation-Guide]]
-  2. [[Lite Mode Deployment|Lite-Mode]]
-  3. [[Capacity Planning|Capacity-Planning]]
-  4. [[Kubernetes & Helm|Kubernetes-Deployment]]
+Если к вам обратился пользователь или пришел тикет:
 
-* **🛡️ Security Analysts & SOC:**
-  1. [[ClickHouse Retro-Search & API|ClickHouse-RetroSearch]]
-  2. [[Threat Alerting & Webhooks|Threat-Alerting]]
-  3. [[ML Security Models|ML-Security]]
-  4. [[ACL Policy Engine|ACL-Policy]]
+1. ❌ **Пользователю заблокирован доступ (403 Forbidden)?** 
+   * См. руководство [[Как за 30 секунд разрешить ресурс по тикету|ACL-Policy#howto-l2]].
+2. 🔒 **Ошибка SSL-сертификата в браузере?**
+   * См. инструкцию [[Проверка и установка корпоративного сертификата ca.crt|Troubleshooting-and-FAQ#сценарий-2-пользователь-видит-ошибку-недоверенный-сертификат--ssl-error]].
+3. 🕵️ **Нужно выгрузить историю посещений сотрудника для ИБ/HR?**
+   * См. инспекцию [[Выгрузка истории в один клик через Search API|ClickHouse-RetroSearch#5-спецификация-rest-search-api-apisearch]].
+4. ❓ **Где найти решение других проблем?**
+   * Перейдите в раздел **[[Шпаргалка L2 поддержки и Решение Проблем (Troubleshooting & FAQ)|Troubleshooting-and-FAQ]]**.
 
-* **💻 Developers & Contributors:**
-  1. [[Developer Guide|Development-Guide]]
-  2. [[Architecture Overview|Architecture-Overview]]
-  3. [[WASM Plugins & SDK|WASM-Plugins]]
-  4. [[Benchmarks|Benchmarks]]
+---
+
+## 🗺️ Карта Навигации Wiki
+
+### 🚀 Быстрый старт и Установка
+* **[[Руководство по установке без компиляции|Installation-Guide]]** — Установка готовых бинарников за 3 секунды через `install-binaries.sh` или Docker.
+* **[[Автономный Lite-режим|Lite-Mode]]** — Легкий запуск прокси с локальной базы SQLite без сложных зависимостей.
+
+### 🏗️ Архитектура и Устройство
+* **[[Обзор Архитектуры|Architecture-Overview]]** — Поток обработки трафика и безопасность.
+* **[[Многоуровневое кэширование|Hierarchical-Caching]]** — Ускорение загрузки через L1 RAM, L2 Redis и протоколы HTCP/ICP.
+* **[[Расчет Аппаратных Ресурсов|Capacity-Planning]]** — Подбор мощности серверов под объем трафика компании.
+* **[[Оптимизация Производительности|Performance-Tuning]]** — Настройка сетевых буферов и сжатия.
+
+### 🛡️ Функциональные Модули
+* **[[Правила Доступа ACL|ACL-Policy]]** — Конструктор правил фильтрации и временных окон.
+* **[[Аутентификация Пользователей|Authentication]]** — Интеграция с Active Directory, LDAP, NTLM/Kerberos.
+* **[[Control Plane API|Control-Plane-API]]** — Динамическое управление прокси через REST и gRPC.
+* **[[Категоризация Доменов|Domain-Categorization]]** — Блокировка нежелательных сайтов по базам UT1.
+* **[[WASM-Плагины и SDK|WASM-Plugins]]** — Расширение функционала пользовательскими плагинами.
+* **[[Шифрованный DNS-Шлюз|DNS-Sinkhole]]** — Защита на уровне DNS (UDP, DoH RFC 8484, DoT RFC 7858).
+* **[[ICAP Антивирусная Инспекция|ICAP-Inspection]]** — Подключение внешних сканеров трафика по ICAP.
+* **[[AI & LLM Семантический Кэш|AI-Semantic-Cache]]** — Защита и ускорение запросов к ChatGPT/Claude с Qdrant Vector DB.
+
+### 📊 Аналитика и Безопасность
+* **[[Ретропоиск в ClickHouse|ClickHouse-RetroSearch]]** — Аналитика трафика и выгрузка отчетов через Search API.
+* **[[Уведомления и SIEM|Threat-Alerting]]** — Отправка алертов об угрозах в телеграм/SIEM через `alert-worker`.
+* **[[ML-Безопасность и Модели|ML-Security]]** — Поведенческий анализ UEBA, выявление фишинга и риска увольнения.
+
+### 🛠️ Эксплуатация и Разработка
+* **[[Руководство Разработчика|Development-Guide]]** — Сборка из исходников и E2E тесты.
+* **[[Развертывание в Kubernetes|Kubernetes-Deployment]]** — Helm-чарты и ClickHouse Operator.
+* **[[Логирование и Метрики|Logging-and-Metrics]]** — Просмотр логов и дашборды Grafana.

@@ -1,37 +1,38 @@
 **[Home](Home)**
 
-**🚀 Getting Started**
-* [[Installation Guide|Installation-Guide]]
+**🛠️ L2 Поддержка & Помощь**
+* [[Шпаргалка L2 & FAQ|Troubleshooting-and-FAQ]]
+* [[Быстрый старт и Установка|Installation-Guide]]
 * [[Lite Mode (Standalone)|Lite-Mode]]
 
-**🏗️ Architecture**
-* [[Architecture Overview|Architecture-Overview]]
-* [[Hierarchical Caching|Hierarchical-Caching]]
-* [[Capacity Planning|Capacity-Planning]]
-* [[Performance Tuning|Performance-Tuning]]
-* [[Repository Structure|Codebase-Structure]]
+**🏗️ Архитектура**
+* [[Обзор Архитектуры|Architecture-Overview]]
+* [[Многоуровневое Кэширование|Hierarchical-Caching]]
+* [[Расчет Ресурсов|Capacity-Planning]]
+* [[Тюнинг Производительности|Performance-Tuning]]
+* [[Структура Проекта|Codebase-Structure]]
 
-**🛡️ Proxy Features**
-* [[ACL Policy Engine|ACL-Policy]]
-* [[User Authentication|Authentication]]
+**🛡️ Функционал Прокси**
+* [[Правила Доступа ACL|ACL-Policy]]
+* [[Аутентификация|Authentication]]
 * [[Control Plane API|Control-Plane-API]]
-* [[Domain Categorization|Domain-Categorization]]
-* [[WASM Plugins & SDK|WASM-Plugins]]
+* [[Категоризация Доменов|Domain-Categorization]]
+* [[WASM Плагины & SDK|WASM-Plugins]]
 * [[DNS Sinkhole (DoH/DoT)|DNS-Sinkhole]]
-* [[ICAP Inspection|ICAP-Inspection]]
-* [[AI & LLM Semantic Cache|AI-Semantic-Cache]]
+* [[ICAP Инспекция|ICAP-Inspection]]
+* [[AI Семантический Кэш|AI-Semantic-Cache]]
 
-**📊 Analytics & Security**
-* [[ClickHouse Retro-Search|ClickHouse-RetroSearch]]
-* [[Threat Alerting & Webhooks|Threat-Alerting]]
-* [[ML Security & Models|ML-Security]]
+**📊 Аналитика и Безопасность**
+* [[ClickHouse Ретропоиск|ClickHouse-RetroSearch]]
+* [[Алерты и SIEM|Threat-Alerting]]
+* [[ML Безопасность и Модели|ML-Security]]
 
-**🛠️ Ops & Development**
-* [[Developer Guide|Development-Guide]]
+**🛠️ Ops & Разработка**
+* [[Инструкция Разработчика|Development-Guide]]
 * [[Kubernetes & Helm|Kubernetes-Deployment]]
-* [[Benchmarks|Benchmarks]]
-* [[Logging & Observability|Logging-and-Metrics]]
+* [[Бенчмарки|Benchmarks]]
+* [[Логирование и Метрики|Logging-and-Metrics]]
 
-**🗺️ Roadmap & Project**
-* [[Master Roadmap|Roadmap]]
+**🗺️ Roadmap**
+* [[Мастер Roadmap|Roadmap]]
 * [GitHub Repository](https://github.com/onixus/bsdm-proxy)
