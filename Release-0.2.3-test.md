@@ -1,63 +1,83 @@
-# Release 0.2.3-test
+<!-- Generated from the main repository. Edit the canonical docs file, not this Wiki page. -->
 
-> **Superseded by [Release 0.5.0](Release-0.5.0)** — используйте v0.5.0 для новых развёртываний (ранее supersede: 0.3.0).
+# Release v0.2.3-test
 
-**Тип:** тестовый pre-release  
+> **Superseded by [v0.3.1](Release-0.3.1)** — для production используйте 0.3.1 (ClickHouse analytics). M2 features: [v0.3.0](Release-0.3.0).
+
+**Тип:** тестовый pre-release (M2 progress)
 **Дата:** 2026-06-29  
-**Скачать:** [v0.2.3-test](https://github.com/onixus/bsdm-proxy/releases/tag/v0.2.3-test)
+**База:** `main` после merge PR #75–#77
 
-> ⚠️ Для внутреннего тестирования. Не production без оценки рисков.
-
-Полные release notes: [docs/releases/v0.2.3-test.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/releases/v0.2.3-test.md)
-
----
+> ⚠️ Версия с суффиксом `-test` предназначена для внутреннего тестирования. Не использовать в production без оценки рисков.
 
 ## Что нового
 
-### M2
+### M2 — Squid parity (частично)
 
-| Функция | Env |
-|---------|-----|
-| Redis L2 cache | `REDIS_L2_ENABLED` |
-| HTTP/2 upstream | `UPSTREAM_HTTP2_ENABLED` |
-| At-rest compression | `CACHE_COMPRESSION=zstd\|brotli` |
+| Функция | Env / модуль | PR |
+|---------|--------------|-----|
+| **Redis L2 cache** | `REDIS_L2_ENABLED`, `docker-compose.redis-l2.yml` | #75 |
+| **HTTP/2 upstream** | `UPSTREAM_HTTP2_ENABLED`, `proxy/src/upstream.rs` | #76 |
+| **At-rest compression** | `CACHE_COMPRESSION=zstd\|brotli`, `proxy/src/cache_compress.rs` | #77 |
 
-### Включено из M1
+### M1 (завершён ранее, включён в пакет)
 
-- Rate limiting (`RATE_LIMIT_*`)
-- ACL TimeWindow + group Principal
-- Hierarchy metrics (`bsdm_proxy_hierarchy_*`)
-- `ProxyService` в lib
+- Rate limiting per IP/user (`RATE_LIMIT_*`)
+- `ProxyService` в lib (`proxy/src/proxy_service.rs`)
+- ACL TimeWindow + group Principal rules
+- Hierarchy E2E, Prometheus metrics `bsdm_proxy_hierarchy_*`
+- Документация логирования (`docs/logging.md`)
 
----
+## Переменные окружения (новые)
+
+| Переменная | Default | Описание |
+|-----------|---------|----------|
+| `REDIS_L2_ENABLED` | `false` | Redis L2 между инстансами |
+| `REDIS_URL` | `redis://127.0.0.1:6379` | URL Redis |
+| `REDIS_KEY_PREFIX` | `bsdm:http:` | Префикс ключей L2 |
+| `UPSTREAM_HTTP2_ENABLED` | `false` | ALPN h2 к upstream HTTPS |
+| `CACHE_COMPRESSION` | `off` | `zstd`, `brotli` или `off` |
+| `CACHE_COMPRESS_MIN_BYTES` | `1024` | Мин. размер тела для сжатия |
+| `CACHE_COMPRESS_ZSTD_LEVEL` | `3` | Уровень Zstd |
+
+## Сборка пакета
+
+```bash
+./scripts/build-package.sh
+# → dist/bsdm-proxy-0.2.3test-linux-<arch>.tar.gz
+```
 
 ## Установка
 
 ```bash
-wget https://github.com/onixus/bsdm-proxy/releases/download/v0.2.3-test/bsdm-proxy-0.2.3test-linux-x86_64.tar.gz
-tar xzf bsdm-proxy-0.2.3test-linux-x86_64.tar.gz
+tar xzf dist/bsdm-proxy-0.2.3test-linux-x86_64.tar.gz
 cd bsdm-proxy-0.2.3test-linux-x86_64
 sudo ./install.sh --create-user --systemd
 ```
 
----
+## Проверка после установки
 
-## Миграция с 0.2.2b
-
-1. `sudo systemctl stop bsdm-proxy`
-2. Установить новый пакет
-3. Новые env опциональны (defaults = off)
-4. `sudo systemctl start bsdm-proxy`
-
----
+```bash
+curl http://127.0.0.1:9090/health
+./bin/proxy --version  # если поддерживается; иначе cat VERSION
+cat VERSION            # 0.2.3-test
+```
 
 ## Известные ограничения
 
-- NTLM не реализован
-- REST ACL API не реализован
-- Negative caching / refresh — нет
-- Hierarchy Phase 4 — нет
+> Актуальные ограничения см. в [v0.3.1](Release-0.3.1).
 
----
+- NTLM auth не реализован (`AUTH_BACKEND=ntlm` — warn) — **реализовано в v0.3.0**
+- REST ACL API (`/api/acl/*`) не реализован — **реализовано в v0.3.0**
+- Negative caching / cache refresh (B22) — **реализовано в v0.3.0**
+- Hierarchy Phase 4 (discovery, digest, HTCP) — **реализовано в v0.3.0**
 
-[← Home](Home) · [Installation Guide](Installation-Guide)
+## Миграция с 0.2.2b
+
+1. Остановить сервис: `sudo systemctl stop bsdm-proxy`
+2. Распаковать новый пакет поверх `/opt/bsdm-proxy` или через `install.sh`
+3. Обновить `bsdm-proxy.env` — новые переменные опциональны (defaults безопасны)
+4. При включении L2: поднять Redis, `REDIS_L2_ENABLED=true`
+5. `sudo systemctl start bsdm-proxy`
+
+Старые L2-записи в Redis без `body_encoding` остаются совместимыми.

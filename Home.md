@@ -1,64 +1,85 @@
-# BSDM-Proxy Wiki & Портал Базы Знаний
+<!-- Generated from the main repository. Edit the canonical docs file, not this Wiki page. -->
 
-Добро пожаловать в официальный справочно-обучающий портал и базу знаний **BSDM-Proxy**!
+# Документация BSDM-Proxy
 
----
+Каноническая документация проекта хранится в `README.md` и каталоге `docs/`.
+GitHub Wiki является автоматически обновляемым зеркалом этих файлов.
 
-## ⚡ Продуктовый обзор: Почему BSDM-Proxy?
+Перед использованием опциональной функции проверьте
+[матрицу зрелости](Project-Status).
 
-**BSDM-Proxy** — это высокопроизводительный корпоративный шлюз безопасности и HTTPS-прокси нового поколения, разработанный на языке **Rust**. В отличие от устаревших решений (Squid) или облачных систем (Zscaler), он сочетает в себе:
+## Начало работы
 
-* 🚀 **Молниеносную скорость (Rust-Native Performance):** Низкие задержки и обработка десятков тысяч RPS при минимальном потреблении оперативной памяти и процессорного времени.
-* 🛡️ **100% Суверенитет данных (On-Premise Data Sovereignty):** Все трафиковые данные, логи и SSL-ключи остаются строго внутри корпоративного контура вашей компании.
-* 🔍 **Ретропоиск и SOC-аналитику в ClickHouse:** Возможность за 1 секунду узнать, кто и когда посещал любой домен за последние 30–42 дня.
-* 🤖 **Искусственный Интеллект и ML-безопасность:** Автоматическое обнаружение скрытых угроз, фишинга, C&C беконов и аномалий поведения пользователей.
-* ⚡ **Горячую перезагрузку (Control Plane Hot-Reload):** Изменение правил доступа и сертификатов происходит на лету без простоя и разрыва пользовательских сессий.
+| Документ | Назначение |
+|---|---|
+| [Deployment](Installation-Guide) | Docker Compose, native package и Kubernetes |
+| [Пилот на 100 пользователей](Pilot-100-Users) | 12 vCPU / 24 GiB / 200 GB, хранение до 5 суток |
+| [Lite mode](Lite-Mode) | Proxy + SQLite без Kafka/ClickHouse |
+| [Configuration](Configuration) | Основные переменные окружения |
 
----
+## Архитектура
 
-## 🛠️ Быстрая шпаргалка для 2-й линии поддержки (L2 Support)
+| Документ | Назначение |
+|---|---|
+| [Overview](Architecture-Overview) | Компоненты, request path и data flow |
+| [Capacity planning](Capacity-Planning) | Формулы, пилотный профиль и масштабирование |
+| [Performance](Performance-Tuning) | Benchmarks и production tuning |
+| [Hierarchy](Hierarchical-Caching) | L1/L2, ICP, HTCP и peer selection |
+| [Repository structure](Codebase-Structure) | Cargo workspace и инфраструктура |
 
-Если к вам обратился пользователь или пришел тикет:
+## Функции proxy
 
-1. ❌ **Пользователю заблокирован доступ (403 Forbidden)?** 
-   * См. руководство [[Как за 30 секунд разрешить ресурс по тикету|ACL-Policy#howto-l2]].
-2. 🔒 **Ошибка SSL-сертификата в браузере?**
-   * См. инструкцию [[Проверка и установка корпоративного сертификата ca.crt|Troubleshooting-and-FAQ#сценарий-2-пользователь-видит-ошибку-недоверенный-сертификат--ssl-error]].
-3. 🕵️ **Нужно выгрузить историю посещений сотрудника для ИБ/HR?**
-   * См. инспекцию [[Выгрузка истории в один клик через Search API|ClickHouse-RetroSearch#5-спецификация-rest-search-api-apisearch]].
-4. ❓ **Где найти решение других проблем?**
-   * Перейдите в раздел **[[Шпаргалка L2 поддержки и Решение Проблем (Troubleshooting & FAQ)|Troubleshooting-and-FAQ]]**.
+| Документ | Зрелость |
+|---|---|
+| [Authentication](Authentication) | Basic — основной; LDAP/NTLM/Kerberos — beta |
+| [ACL](ACL-Policy) | основной |
+| [Categorization](Domain-Categorization) | основной/beta по источнику |
+| [Control plane](Control-Plane-API) | REST — основной; gRPC — beta |
+| [Semantic cache](AI-Semantic-Cache) | beta |
+| [DNS sinkhole, DoH, DoT](DNS-Sinkhole) | beta |
+| [WASM plugins](WASM-Plugins) | experimental |
+| [ICAP](ICAP-Inspection) | experimental |
 
----
+## Аналитика и detection
 
-## 🗺️ Карта Навигации Wiki
+| Документ | Назначение |
+|---|---|
+| [ClickHouse retro-search](ClickHouse-RetroSearch) | Схема, ingest и Search API |
+| [Threat alerting](Threat-Alerting) | alert-worker и SIEM webhook |
+| [ML security](ML-Security) | Features, models и write-back |
 
-### 🚀 Быстрый старт и Установка
-* **[[Руководство по установке без компиляции|Installation-Guide]]** — Установка готовых бинарников за 3 секунды через `install-binaries.sh` или Docker.
-* **[[Автономный Lite-режим|Lite-Mode]]** — Легкий запуск прокси с локальной базы SQLite без сложных зависимостей.
+## Эксплуатация и разработка
 
-### 🏗️ Архитектура и Устройство
-* **[[Обзор Архитектуры|Architecture-Overview]]** — Поток обработки трафика и безопасность.
-* **[[Многоуровневое кэширование|Hierarchical-Caching]]** — Ускорение загрузки через L1 RAM, L2 Redis и протоколы HTCP/ICP.
-* **[[Расчет Аппаратных Ресурсов|Capacity-Planning]]** — Подбор мощности серверов под объем трафика компании.
-* **[[Оптимизация Производительности|Performance-Tuning]]** — Настройка сетевых буферов и сжатия.
+| Документ | Назначение |
+|---|---|
+| [Kubernetes](Kubernetes-Deployment) | Helm и разделение data/analytics plane |
+| [Logging and metrics](Logging-and-Metrics) | Логи, Prometheus и диагностика |
+| [Benchmarks](Benchmarks) | Методика и опубликованные результаты |
+| [Development](Development-Guide) | Build, test и release workflow |
+| [Licensing](Licensing) | Third-party licenses |
+| [Documentation maintenance](Documentation-Maintenance) | Правила обновления и Wiki sync |
 
-### 🛡️ Функциональные Модули
-* **[[Правила Доступа ACL|ACL-Policy]]** — Конструктор правил фильтрации и временных окон.
-* **[[Аутентификация Пользователей|Authentication]]** — Интеграция с Active Directory, LDAP, NTLM/Kerberos.
-* **[[Control Plane API|Control-Plane-API]]** — Динамическое управление прокси через REST и gRPC.
-* **[[Категоризация Доменов|Domain-Categorization]]** — Блокировка нежелательных сайтов по базам UT1.
-* **[[WASM-Плагины и SDK|WASM-Plugins]]** — Расширение функционала пользовательскими плагинами.
-* **[[Шифрованный DNS-Шлюз|DNS-Sinkhole]]** — Защита на уровне DNS (UDP, DoH RFC 8484, DoT RFC 7858).
-* **[[ICAP Антивирусная Инспекция|ICAP-Inspection]]** — Подключение внешних сканеров трафика по ICAP.
-* **[[AI & LLM Семантический Кэш|AI-Semantic-Cache]]** — Защита и ускорение запросов к ChatGPT/Claude с Qdrant Vector DB.
+## Архитектурные решения и история
 
-### 📊 Аналитика и Безопасность
-* **[[Ретропоиск в ClickHouse|ClickHouse-RetroSearch]]** — Аналитика трафика и выгрузка отчетов через Search API.
-* **[[Уведомления и SIEM|Threat-Alerting]]** — Отправка алертов об угрозах в телеграм/SIEM через `alert-worker`.
-* **[[ML-Безопасность и Модели|ML-Security]]** — Поведенческий анализ UEBA, выявление фишинга и риска увольнения.
+- [ADR 0001: Tiered sharded L1](https://github.com/onixus/bsdm-proxy/blob/main/docs/adr/0001-tiered-sharded-l1-cache.md)
+- [ADR 0002: ClickHouse analytics](https://github.com/onixus/bsdm-proxy/blob/main/docs/adr/0002-clickhouse-analytics.md)
+- [ADR 0003: ML feature store](https://github.com/onixus/bsdm-proxy/blob/main/docs/adr/0003-ml-worker-feature-store.md)
+- [ADR 0004: DNS sinkhole](https://github.com/onixus/bsdm-proxy/blob/main/docs/adr/0004-dns-sinkhole-sidecar.md)
+- [Roadmap](Roadmap)
+- [Release notes](https://github.com/onixus/bsdm-proxy/tree/main/docs/releases)
 
-### 🛠️ Эксплуатация и Разработка
-* **[[Руководство Разработчика|Development-Guide]]** — Сборка из исходников и E2E тесты.
-* **[[Развертывание в Kubernetes|Kubernetes-Deployment]]** — Helm-чарты и ClickHouse Operator.
-* **[[Логирование и Метрики|Logging-and-Metrics]]** — Просмотр логов и дашборды Grafana.
+Исторические release notes сохраняют версии и ограничения соответствующего
+релиза. Их не следует использовать как актуальную deployment-инструкцию.
+
+## По ролям
+
+- **Пилот / DevOps:** Pilot deployment → Configuration → Logging → Capacity.
+- **Security / SOC:** Project status → ClickHouse → Alerting → ML.
+- **Разработчик:** Architecture → Repository structure → Development.
+
+## Правила
+
+1. Код и `proxy/Cargo.toml` определяют текущую версию и доступные параметры.
+2. `project-status.md` определяет зрелость функций.
+3. Roadmap описывает планы, но не подтверждает production readiness.
+4. Изменения в Wiki вносятся через канонические файлы этого каталога.

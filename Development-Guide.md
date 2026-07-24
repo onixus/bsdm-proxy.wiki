@@ -1,3 +1,5 @@
+<!-- Generated from the main repository. Edit the canonical docs file, not this Wiki page. -->
+
 # Разработка и тестирование
 
 Руководство для разработчиков BSDM-Proxy.
@@ -20,7 +22,7 @@ sudo apt-get install -y \
 
 ## Структура workspace
 
-Полная карта репозитория: [structure.md](structure.md).
+Полная карта репозитория: [structure.md](Codebase-Structure).
 
 ```
 bsdm-proxy/
@@ -129,7 +131,7 @@ docker compose -f docker-compose.test.yml up -d --build
 - Метрика `bsdm_proxy_requests_total` появляется после первого запроса через proxy.
 - `./scripts/run-e2e-tests.sh --external` проверяет cache HIT для HTTPS — **может не пройти** без MITM; используйте in-process `./scripts/run-e2e-tests.sh`.
 
-> Proxy Alpine image includes **wget** (not curl). Healthchecks in compose files use  
+> Proxy Alpine image includes **wget** (not curl). Healthchecks in compose files use
 > `wget -q -O- http://127.0.0.1:9090/health | grep -q ok`.
 
 Покрытие: `/health`, `/ready`, `/metrics`, HTTP forward через прокси.
@@ -195,19 +197,20 @@ cargo test -p bsdm-proxy-e2e --test e2e e2e_mitm_https_with_self_signed_ca -- --
 - примерами конфигурации и systemd unit-файлами
 - `install.sh` и `SHA256SUMS`
 
-Версия берётся из `proxy/Cargo.toml` (например `0.5.0` → пакет `0.5.0`, `0.2.3-test` → `0.2.3test`).
+Версия берётся из `proxy/Cargo.toml` (например `0.6.1-1` → пакет
+`0.6.1-1`, `0.2.3-test` → `0.2.3test`).
 
 ## Docker
 
-См. [docker.md](docker.md) — сборка образов, compose-стеки, troubleshooting.
+См. [docker.md](Installation-Guide) — сборка образов, compose-стеки, troubleshooting.
 
 ## Kubernetes
 
-См. [kubernetes.md](kubernetes.md) и [k8s-architecture.md](k8s-architecture.md) — Helm chart `charts/bsdm/`, probes, HA.
+См. [kubernetes.md](Kubernetes-Deployment) и [k8s-architecture.md](Kubernetes-Deployment) — Helm chart `charts/bsdm/`, probes, HA.
 
 ## GitHub Release (CI)
 
-Workflow [release.yml](../.github/workflows/release.yml) публикует release при push тега `v*`.
+Workflow [release.yml](https://github.com/onixus/bsdm-proxy/blob/main/.github/workflows/release.yml) публикует release при push тега `v*`.
 
 ### Порядок релиза
 
@@ -218,8 +221,9 @@ Workflow [release.yml](../.github/workflows/release.yml) публикует rele
 
 ```bash
 git checkout main && git pull
-git tag -a v0.5.0 -m "BSDM-Proxy v0.5.0"
-git push origin v0.5.0
+VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' proxy/Cargo.toml | head -1)"
+git tag -a "v${VERSION}" -m "BSDM-Proxy ${VERSION}"
+git push origin "v${VERSION}"
 ```
 
 5. GitHub Actions: **Validate** → **Build** (linux x86_64 + aarch64) → **Publish GitHub Release** с tar.gz
@@ -227,7 +231,7 @@ git push origin v0.5.0
 Текст release notes берётся из `docs/releases/vX.Y.Z.md` (fallback — секция в `CHANGELOG.md`):
 
 ```bash
-./scripts/extract-release-notes.sh v0.5.0
+./scripts/extract-release-notes.sh "v${VERSION}"
 ```
 
 ### Dry-run (без публикации)
@@ -245,7 +249,7 @@ Actions → **Release** → **Run workflow** — собирает пакеты �
 
 ## Roadmap и milestones
 
-Полный план: [roadmap.md](roadmap.md)
+Полный план: [roadmap.md](Roadmap)
 
 Создать GitHub milestones / blocker issues (archived — **do not re-run**):
 
@@ -254,7 +258,7 @@ Actions → **Release** → **Run workflow** — собирает пакеты �
 ls scripts/archive/
 ```
 
-Актуальный статус блокеров: [BLOCKERS.md](BLOCKERS.md).
+Актуальный статус блокеров: [BLOCKERS.md](Project-Status).
 
 ## Issue automation
 
@@ -271,7 +275,7 @@ ls scripts/archive/
 
 **Исключение B13 (#44):** auto-close только при `Closes #44` в теле PR (полная реализация NTLM). PR с docs-only и `(B13)` в заголовке **не** закрывают #44.
 
-Шаблон PR: [.github/pull_request_template.md](../.github/pull_request_template.md).
+Шаблон PR: [.github/pull_request_template.md](https://github.com/onixus/bsdm-proxy/blob/main/.github/pull_request_template.md).
 
 ### Backfill (уже смерженные PR без Closes)
 
@@ -289,11 +293,11 @@ ls scripts/archive/
 
 | Workflow | Триггер | Шаги |
 |----------|---------|------|
-| [rust.yml](../.github/workflows/rust.yml) | push/PR → main | fmt, clippy, build, test, cargo-audit |
-| [e2e.yml](../.github/workflows/e2e.yml) | push/PR → main | smoke + e2e |
-| [close-blockers.yml](../.github/workflows/close-blockers.yml) | PR merged / manual | auto-close B1–B25 issues |
-| [pr-blocker-hint.yml](../.github/workflows/pr-blocker-hint.yml) | PR opened/edited | комментарий со ссылками на issue |
-| [release.yml](../.github/workflows/release.yml) | push tag `v*` / manual | test, build packages, GitHub Release |
+| [rust.yml](https://github.com/onixus/bsdm-proxy/blob/main/.github/workflows/rust.yml) | push/PR → main | fmt, clippy, build, test, cargo-audit |
+| [e2e.yml](https://github.com/onixus/bsdm-proxy/blob/main/.github/workflows/e2e.yml) | push/PR → main | smoke + e2e |
+| [close-blockers.yml](https://github.com/onixus/bsdm-proxy/blob/main/.github/workflows/close-blockers.yml) | PR merged / manual | auto-close B1–B25 issues |
+| [pr-blocker-hint.yml](https://github.com/onixus/bsdm-proxy/blob/main/.github/workflows/pr-blocker-hint.yml) | PR opened/edited | комментарий со ссылками на issue |
+| [release.yml](https://github.com/onixus/bsdm-proxy/blob/main/.github/workflows/release.yml) | push tag `v*` / manual | test, build packages, GitHub Release |
 
 ## Локальный запуск proxy
 
@@ -301,7 +305,7 @@ ls scripts/archive/
 export HTTP_PORT=1488
 export METRICS_PORT=9090
 export MITM_ENABLED=true
-export RUST_LOG=info,bsdm_proxy=debug   # см. docs/logging.md
+export RUST_LOG=info,bsdm_proxy=debug   # см. docs/ops-and-dev/logging.md
 
 # CA для MITM (обязательно)
 mkdir -p certs
@@ -310,7 +314,7 @@ mkdir -p certs
 cargo run -p bsdm-proxy --bin proxy
 ```
 
-Подробнее о уровнях и модулях: [logging.md](logging.md).
+Подробнее о уровнях и модулях: [logging.md](Logging-and-Metrics).
 
 Проверка:
 ```bash
@@ -334,4 +338,4 @@ CACHE_PARENTS=127.0.0.1:18080
 ICP_BIND=127.0.0.1:3130
 ```
 
-Подробнее: [hierarchical-caching.md](hierarchical-caching.md)
+Подробнее: [hierarchical-caching.md](Hierarchical-Caching)

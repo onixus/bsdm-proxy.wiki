@@ -1,3 +1,5 @@
+<!-- Generated from the main repository. Edit the canonical docs file, not this Wiki page. -->
+
 # Categorization
 
 BSDM proxy categorizes HTTP(S) traffic using a layered engine: local domain lists, optional OTX threat intel, and optional ML (stub).

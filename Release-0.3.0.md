@@ -1,84 +1,149 @@
-# Release 0.3.0
+<!-- Generated from the main repository. Edit the canonical docs file, not this Wiki page. -->
 
-> **Superseded by [Release 0.5.0](Release-0.5.0)** — используйте v0.5.0 для новых развёртываний.
+# Release v0.3.0
 
-**Тип:** stable release (Milestone M2 — Squid parity)  
-**Дата:** 2026-06-30  
-**Скачать:** [v0.3.0](https://github.com/onixus/bsdm-proxy/releases/tag/v0.3.0)
+**Тип:** stable release (Milestone M2 — Squid parity)
+**Дата:** 2026-06-30
+**База:** `main` после merge PR #81–#86
 
-Полные release notes: [docs/releases/v0.3.0.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/releases/v0.3.0.md) · [CHANGELOG](https://github.com/onixus/bsdm-proxy/blob/main/CHANGELOG.md)
-
----
+> Рекомендуемая версия для корпоративного развёртывания с иерархическим кешем и Windows-integrated auth. См. также [CHANGELOG.md](https://github.com/onixus/bsdm-proxy/blob/main/CHANGELOG.md).
 
 ## Что нового (с 0.2.3-test)
 
 ### Иерархия — Phase 4
 
-| Функция | Env |
-|---------|-----|
-| Peer discovery | `PEER_DISCOVERY_*` |
-| Cache digest (Bloom) | `HIERARCHY_DIGEST_*` |
-| HTCP (опционально) | `HIERARCHY_USE_HTCP`, `HTCP_*` |
+| Функция | Env / модуль | PR |
+|---------|--------------|-----|
+| **Peer discovery** | `PEER_DISCOVERY_*`, multicast beacons | [#84](https://github.com/onixus/bsdm-proxy/pull/84) |
+| **Cache digest** | `HIERARCHY_DIGEST_*`, Bloom filter | [#84](https://github.com/onixus/bsdm-proxy/pull/84) |
+| **HTCP** | `HIERARCHY_USE_HTCP`, `HTCP_*` (опционально вместо ICP) | [#84](https://github.com/onixus/bsdm-proxy/pull/84) |
 
 ### Аутентификация
 
-| Функция | Сборка / env |
-|---------|--------------|
-| NTLM | `--features auth-ntlm`, `NTLM_AUTH_HELPER` |
-| Kerberos / SPNEGO | `--features auth-kerberos`, `KRB5_KEYTAB` |
-| LDAP groups после SSO | `--features auth-all`, `LDAP_*` + service bind |
+| Функция | Сборка / env | PR |
+|---------|--------------|-----|
+| **NTLM** | `--features auth-ntlm`, `NTLM_AUTH_HELPER` | [#85](https://github.com/onixus/bsdm-proxy/pull/85) |
+| **Kerberos / SPNEGO** | `--features auth-kerberos`, `KRB5_KEYTAB` | [#85](https://github.com/onixus/bsdm-proxy/pull/85) |
+| **LDAP groups после SSO** | `--features auth-all`, `LDAP_*` + service bind | [#86](https://github.com/onixus/bsdm-proxy/pull/86) |
 
 ### ACL и кеш
 
-| Функция | Env |
-|---------|-----|
-| REST ACL API | `ACL_API_TOKEN`, `/api/acl/*` |
-| Negative cache | `NEGATIVE_CACHE_*` |
-| Cache revalidation | `Cache-Control`, ETag, `304` |
+| Функция | Env | PR |
+|---------|-----|-----|
+| **REST ACL API** | `ACL_API_TOKEN`, `/api/acl/*` | [#82](https://github.com/onixus/bsdm-proxy/pull/82) |
+| **Negative cache** | `NEGATIVE_CACHE_*` | [#81](https://github.com/onixus/bsdm-proxy/pull/81) |
+| **Cache revalidation** | `Cache-Control`, ETag, `304` | [#81](https://github.com/onixus/bsdm-proxy/pull/81) |
 
-### Уже в 0.2.3-test
+### Уже в 0.2.3-test (включено в пакет)
 
-Redis L2, HTTP/2 upstream, compression, rate limiting, ACL TimeWindow/group, hierarchy Phase 3.
+- Redis L2, HTTP/2 upstream, Zstd/Brotli compression
+- Rate limiting, ACL TimeWindow / group Principal
+- Hierarchy Phase 3 (ICP, parent/sibling peers)
 
----
+## Сборка
+
+```bash
+# Release binaries (default features)
+cargo build --release -p bsdm-proxy --bin proxy -p cache-indexer --bin cache-indexer
+
+# С NTLM + Kerberos + LDAP groups
+cargo build --release -p bsdm-proxy --bin proxy --features auth-all
+
+# Пакет для установки
+./scripts/build-package.sh
+# → dist/bsdm-proxy-0.3.0-linux-<arch>.tar.gz
+```
 
 ## Установка
 
 ```bash
-wget https://github.com/onixus/bsdm-proxy/releases/download/v0.3.0/bsdm-proxy-0.3.0-linux-x86_64.tar.gz
-tar xzf bsdm-proxy-0.3.0-linux-x86_64.tar.gz
+tar xzf dist/bsdm-proxy-0.3.0-linux-x86_64.tar.gz
 cd bsdm-proxy-0.3.0-linux-x86_64
 sudo ./install.sh --create-user --systemd
+sudo cp /path/to/ca.key /path/to/ca.crt /certs/   # при MITM
+sudo systemctl start bsdm-proxy
+```
+
+## Проверка
+
+```bash
+curl http://127.0.0.1:9090/health
+curl http://127.0.0.1:9090/ready
 cat VERSION   # 0.3.0
 ```
 
-Сборка с SSO:
+## Новые переменные окружения
 
-```bash
-cargo build --release -p bsdm-proxy --bin proxy --features auth-all
-```
+### Hierarchy Phase 4
 
----
+| Переменная | Default | Описание |
+|-----------|---------|----------|
+| `PEER_DISCOVERY_ENABLED` | `false` | Multicast auto-discovery siblings |
+| `PEER_DISCOVERY_MULTICAST` | `239.255.255.1:3131` | Multicast адрес |
+| `HIERARCHY_DIGEST_ENABLED` | `true` | Фильтрация ICP/HTCP по digest |
+| `HIERARCHY_DIGEST_BITS` | `65536` | Размер Bloom filter |
+| `HIERARCHY_USE_HTCP` | `false` | HTCP вместо ICP для siblings |
+| `HTCP_BIND` | `0.0.0.0:4827` | UDP bind HTCP server |
+
+### Auth (SSO)
+
+| Переменная | Описание |
+|-----------|----------|
+| `AUTH_BACKEND` | `ntlm`, `kerberos`, `ldap`, `basic` |
+| `NTLM_AUTH_HELPER` | Samba `ntlm_auth` (Squid 2.5 protocol) |
+| `KRB5_KEYTAB`, `KRB5_SERVICE_PRINCIPAL` | Kerberos service |
+| `LDAP_GROUP_ENRICHMENT` | `true` — группы после NTLM/Kerberos |
+| `LDAP_BIND_DN`, `LDAP_BIND_PASSWORD` | Service account для enrichment |
+
+### ACL API
+
+| Переменная | Описание |
+|-----------|----------|
+| `ACL_API_TOKEN` | Bearer token для `/api/acl/*` |
+
+### Negative cache
+
+| Переменная | Default | Описание |
+|-----------|---------|----------|
+| `NEGATIVE_CACHE_ENABLED` | `false` | Кешировать 403/404 |
+| `NEGATIVE_CACHE_TTL_SECONDS` | `60` | TTL negative entry |
+
+Полный список: [packaging/config/bsdm-proxy.env.example](https://github.com/onixus/bsdm-proxy/blob/main/packaging/config/bsdm-proxy.env.example).
 
 ## Миграция с 0.2.3-test
 
-1. `sudo systemctl stop bsdm-proxy`
-2. Установить пакет `0.3.0`
-3. Новые env опциональны (defaults безопасны)
-4. Для NTLM/Kerberos — пересобрать с `--features auth-all`
-5. `sudo systemctl start bsdm-proxy`
+1. Остановить сервис: `sudo systemctl stop bsdm-proxy`
+2. Собрать или скачать пакет `0.3.0`, установить через `install.sh`
+3. Обновить `bsdm-proxy.env` — новые переменные **опциональны** (defaults безопасны)
+4. Для NTLM/Kerberos: пересобрать бинарник с `--features auth-all` или нужными features
+5. Для LDAP groups после SSO: добавить `LDAP_SERVERS` + service bind (см. [authentication.md](Authentication))
+6. `sudo systemctl start bsdm-proxy`
 
----
+Обратная совместимость: L1/L2 cache wire format, ACL JSON, Kafka events — без breaking changes.
 
-## Публикация релиза (maintainers)
+## Известные ограничения
+
+- NTLM против AD: рекомендуется `NTLM_AUTH_HELPER` (нет прямого NetLogon в Rust)
+- Kerberos: корректный keytab и SPN (`HTTP/hostname@REALM`)
+- HTCP — упрощённый wire format (не полный RFC 2756)
+- Peer discovery без аутентификации multicast (lab / доверенная сеть)
+- M3 (ретропоиск) и M4/M5 (ML) — в roadmap
+
+## Связанные PR
+
+- [#81](https://github.com/onixus/bsdm-proxy/pull/81) negative cache
+- [#82](https://github.com/onixus/bsdm-proxy/pull/82) REST ACL API
+- [#84](https://github.com/onixus/bsdm-proxy/pull/84) hierarchy Phase 4
+- [#85](https://github.com/onixus/bsdm-proxy/pull/85) NTLM + Kerberos
+- [#86](https://github.com/onixus/bsdm-proxy/pull/86) LDAP group enrichment
+
+## Публикация (GitHub Release)
+
+После merge версии в `main`:
 
 ```bash
 git tag -a v0.3.0 -m "BSDM-Proxy v0.3.0"
 git push origin v0.3.0
 ```
 
-GitHub Actions **Release** workflow публикует tar.gz автоматически.
-
----
-
-[← Home](Home) · [Installation Guide](Installation-Guide) · [Configuration](Configuration)
+Workflow [release.yml](https://github.com/onixus/bsdm-proxy/blob/main/.github/workflows/release.yml) соберёт `bsdm-proxy-0.3.0-linux-*.tar.gz` и создаст [GitHub Release](https://github.com/onixus/bsdm-proxy/releases) с notes из этого файла.

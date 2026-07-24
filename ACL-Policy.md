@@ -1,40 +1,12 @@
+<!-- Generated from the main repository. Edit the canonical docs file, not this Wiki page. -->
+
 # Access Control Lists (ACL)
 
-> См. также: [оглавление документации](README.md) · [пример правил](../config/acl-rules.example.json)
+> См. также: [оглавление документации](Home) · [пример правил](https://github.com/onixus/bsdm-proxy/blob/main/config/acl-rules.example.json)
 
-> ⚠️ **Ограничения реализации:** REST ACL CRUD + persist, Cache-Tag purge, hierarchy peer reload, upstream TLS reload — ✅ (см. [control-plane.md](control-plane.md)); gRPC control plane — ещё в roadmap Phase 2.
+> ⚠️ **Ограничения реализации:** REST ACL CRUD + persist, Cache-Tag purge, hierarchy peer reload, upstream TLS reload — ✅ (см. [control-plane.md](Control-Plane-API)); gRPC control plane — ещё в roadmap Phase 2.
 
 Flexible access control system for BSDM-Proxy with multiple rule types and priority-based matching.
-
----
-
-## 📌 HowTo L2: Как быстро разблокировать или заблокировать домен по тикету <a name="howto-l2"></a>
-
-1. **Откройте конфигурационный файл правил на сервере**:
-   ```bash
-   sudo nano /etc/bsdm-proxy/acl-rules.json
-   ```
-
-2. **Добавьте необходимое правило в массив `rules`**:
-   * *Для разблокировки ресурса сотруднику:*
-     ```json
-     {
-       "id": "allow-ticket-1234",
-       "name": "Allow partner domain for business",
-       "enabled": true,
-       "priority": 10,
-       "action": "allow",
-       "rule_type": { "Domain": "partner-site.com" }
-     }
-     ```
-
-3. **Примените правила «на лету» без перезапуска прокси**:
-   ```bash
-   curl -X POST http://127.0.0.1:9090/api/acl/reload
-   ```
-   *Готово! Правило применилось мгновенно за 0.01 секунды.*
-
----
 
 ## Features
 
@@ -484,7 +456,7 @@ The API is available when `ACL_ENABLED=true` on the metrics port (`METRICS_PORT`
 
 **Persistence:** mutations update the in-memory engine; call `POST /api/acl/persist` to write `ACL_RULES_PATH`. A subsequent `POST /api/acl/reload` (or `ACL_AUTO_RELOAD`) replaces in-memory rules from the file.
 
-Full control plane (stats + purge): [control-plane.md](control-plane.md).
+Full control plane (stats + purge): [control-plane.md](Control-Plane-API).
 
 ### Policy decision cache
 
@@ -500,6 +472,6 @@ ACL mutations and reload flush the cache. Metric: `bsdm_proxy_policy_cache_hit_t
 ---
 
 **See also:**
-- [Control plane](control-plane.md)
-- [Categorization](categorization.md)
-- [Authentication](authentication.md)
+- [Control plane](Control-Plane-API)
+- [Categorization](Domain-Categorization)
+- [Authentication](Authentication)

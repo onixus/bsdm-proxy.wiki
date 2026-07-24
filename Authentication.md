@@ -1,6 +1,8 @@
+<!-- Generated from the main repository. Edit the canonical docs file, not this Wiki page. -->
+
 # Authentication
 
-> См. также: [оглавление документации](README.md) · [конфигурация в README](../README.md#конфигурация)
+> См. также: [оглавление документации](Home) · [конфигурация в README](Home#конфигурация)
 
 BSDM-Proxy supports proxy authentication backends for access control.
 

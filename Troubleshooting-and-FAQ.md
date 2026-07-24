@@ -1,114 +1,144 @@
-# 🛠️ Шпаргалка L2 поддержки и Решение Проблем (Troubleshooting & FAQ)
+<!-- Generated from the main repository. Edit the canonical docs file, not this Wiki page. -->
 
-Данное руководство создано специально для **инженеров 2-й линии ИТ-поддержки** и дежурных системных администраторов. Здесь собраны пошаговые инструкции (HowTo) по быстрому разбору обращений пользователей, проверке состояния системы и решению частых инцидентов.
+# Troubleshooting
 
----
+## Proxy не стартует
 
-## 📌 Шпаргалка быстрых команд для L2
-
-| Задача | Команда / Ссылка | Описание |
-|--------|------------------|----------|
-| **Проверить статус прокси** | `curl http://127.0.0.1:9090/health` | Должен возвращать `{"status":"ok"}` |
-| **Посмотреть логи прокси** | `journalctl -u bsdm-proxy -f -n 100` | Реальные логи работы в секунду |
-| **Горячая перезагрузка ACL** | `curl -X POST http://127.0.0.1:9090/api/acl/reload` | Применяет `acl-rules.json` без разрыва соединений |
-| **Найти запросы пользователя** | `curl 'http://127.0.0.1:8080/api/search?username=ИМЯ'` | История переходов сотрудника за 30 дней |
-| **Статистика кэширования** | `curl http://127.0.0.1:9090/api/stats` | Процент попаданий в кэш (HIT rate) |
-
----
-
-## 🚨 Сценарий 1: Пользователь жалуется на ошибку «403 Forbidden / Доступ ограничен»
-
-### Что происходит?
-Прокси-сервер заблокировал запрос пользователя на основе правил безопасности ACL или списков категорий UT1 (например, соцсети, торренты, фишинг).
-
-### Инструкция для L2 (HowTo):
-1. **Выясните логин или IP-адрес пользователя** и домен, на который он пытается зайти.
-2. **Проверьте историю блокировки через Search API**:
-   ```bash
-   curl -s 'http://127.0.0.1:8080/api/search?domain=example.com&limit=5' | jq .
-   ```
-   В ответе найдите поле `"acl_action": "block"`.
-
-3. **Если запрашиваемый ресурс нужен для работы (Разблокировка по тикету)**:
-   * Откройте файл правил `/etc/bsdm-proxy/acl-rules.json`.
-   * Добавьте домен или IP пользователя в раздел `allow`:
-     ```json
-     {
-       "action": "allow",
-       "domains": ["example.com"]
-     }
-     ```
-   * **Примените изменения "на лету" без перезапуска прокси**:
-     ```bash
-     curl -X POST http://127.0.0.1:9090/api/acl/reload
-     ```
-   * Попросите пользователя обновить страницу в браузере.
-
----
-
-## 🔐 Сценарий 2: Пользователь видит ошибку «Недоверенный сертификат / SSL Error»
-
-### Что происходит?
-Для защиты корпоративной сети BSDM-Proxy выполняет безопасную MITM TLS-инспекцию. Чтобы браузер пользователя доверял прокси, на его ПК должен быть установлен корпоративный корневой сертификат `ca.crt`.
-
-### Инструкция для L2 (HowTo):
-1. **Проверьте наличие корневого сертификата на сервере**:
-   Файл лежит в `/certs/ca.crt`.
-2. **Установка на Windows (автоматически или вручную)**:
-   * Обычно распространяется через Active Directory Group Policy (GPO).
-   * При ручной установке: дважды кликните на `ca.crt` → *Установить сертификат* → *Локальный компьютер* → Поместить в **«Доверенные корневые центры сертификации»**.
-3. **Установка на macOS**:
-   * Перетащите `ca.crt` в приложение *Key Chain Access (Связка ключей)* → выберите системную связку → откройте сертификат → установите **«Всегда доверять» (Always Trust)**.
-
----
-
-## 🐢 Сценарий 3: Пользователь жалуется на медленную загрузку сайтов или ошибку 502/504
-
-### Что происходит?
-Проблема может быть на стороне внешнего целевого сайта, канала провайдера или проблемы с доступностью upstream-сервера.
-
-### Инструкция для L2 (HowTo):
-1. **Проверьте нагрузку и статус здоровья BSDM-Proxy**:
-   ```bash
-   curl http://127.0.0.1:9090/health
-   ```
-   Благодаря нативному движку на **Rust**, BSDM-Proxy выдерживает десятки тысяч RPS при минимальном потреблении RAM и CPU.
-
-2. **Проверьте прямую доступность целевого сайта с прокси-сервера**:
-   ```bash
-   curl -I https://target-site.com
-   ```
-   Если сайт не отвечает или отдает 502/504 без прокси — проблема на стороне внешнего ресурса.
-
-3. **Проверьте эффективность кэширования**:
-   BSDM-Proxy кэширует частые HTTP-запросы в оперативной памяти (L1) и Redis (L2), ускоряя загрузку в 3–5 раз:
-   ```bash
-   curl -s http://127.0.0.1:9090/metrics | grep bsdm_proxy_cache_hits_total
-   ```
-
----
-
-## 🔍 Сценарий 4: Отдел безопасности (SOC/HR) просит выгрузить историю посещений сотрудника
-
-### Инструкция для L2 (HowTo):
-Вы можете мгновенно выгрузить удобный CSV-отчет с историями переходов сотрудника за выбранный период:
+Проверьте:
 
 ```bash
-# Выгрузка всех запросов пользователя ivan_ivanov за 30 дней в файл traffic_report.csv
-curl -s 'http://127.0.0.1:8080/api/search?username=ivan_ivanov&format=csv&days=30' -o traffic_report.csv
+docker compose ps
+docker compose logs --tail=200 proxy
 ```
 
-Файл `traffic_report.csv` можно сразу открыть в Excel и передать инициатору запроса.
+Частая причина при `MITM_ENABLED=true` — отсутствие `certs/ca.key` и
+`certs/ca.crt`:
 
----
+```bash
+./scripts/gen-ca.sh
+```
 
-## ❓ FAQ — Часто Задаваемые Вопросы
+Для проверки без MITM задайте `MITM_ENABLED=false`.
 
-#### Q: Нужно ли перезапускать весь прокси-сервер при изменении настроек?
-**A:** Нет! BSDM-Proxy поддерживает **Control Plane Hot-Reload**. Правила ACL, списки иерархии и TLS-сертификаты перезагружаются на лету через REST API или gRPC без потери активных пользовательских сессий.
+## Клиент не доверяет HTTPS
 
-#### Q: Какое преимущество дает BSDM-Proxy перед старыми прокси (Squid)?
-**A:** BSDM-Proxy написан на безопасном и сверхбыстром языке **Rust**, не падает при утечках памяти, тратит в 3-4 раза меньше ресурсов сервера, работает с ретропоиском в **ClickHouse** и автоматически выявляет аномалии при помощи **ML-моделей**.
+Установите `certs/ca.crt` в trust store клиента. Передавайте именно сертификат,
+не private key.
 
-#### Q: Где хранятся данные о посещениях пользователей?
-**A:** 100% данных хранятся строго в корпоративном контуре компании (**100% On-Premise Data Sovereignty**). Никакие логи или ключи не передаются во внешние облака.
+Проверка:
+
+```bash
+curl --cacert certs/ca.crt \
+  -x http://127.0.0.1:1488 \
+  https://httpbin.org/get
+```
+
+## Нет cache HIT для HTTPS
+
+HTTPS cache требует MITM. При `MITM_ENABLED=false` CONNECT создаёт opaque tunnel,
+поэтому proxy не видит HTTP response.
+
+Проверьте response header `X-Cache-Status` и metrics:
+
+```bash
+curl http://127.0.0.1:9090/metrics | grep bsdm_proxy_cache
+```
+
+Upstream `Cache-Control`, method, status и `MAX_CACHE_BODY_SIZE` также могут
+запретить сохранение.
+
+## cache-indexer не стартует
+
+Indexer с `INDEX_STORE=clickhouse` проверяет доступность ClickHouse и таблицы при
+старте:
+
+```bash
+docker compose logs --tail=200 cache-indexer
+curl http://127.0.0.1:8123/ping
+curl 'http://127.0.0.1:8123/?query=SHOW+TABLES+FROM+bsdm'
+```
+
+Примените:
+
+```bash
+clickhouse-client --multiquery < scripts/clickhouse/http_cache.sql
+clickhouse-client --multiquery < scripts/clickhouse/ml_features.sql
+```
+
+До включения DLP/CASB analytics синхронизируйте event mapper и ClickHouse schema.
+
+## Kafka lag растёт
+
+Проверьте:
+
+- доступность Kafka из proxy и indexer;
+- `KAFKA_BROKERS`, topic и consumer group;
+- ошибки batch insert ClickHouse;
+- ClickHouse disk space и merge backlog.
+
+Не увеличивайте `KAFKA_SAMPLE_RATE` вслепую: `0` означает все события, `N` —
+примерно одно из N.
+
+## ClickHouse занимает слишком много диска
+
+Проверьте TTL и parts:
+
+```sql
+SHOW CREATE TABLE bsdm.http_cache;
+
+SELECT
+    table,
+    sum(bytes_on_disk) AS bytes,
+    count() AS parts
+FROM system.parts
+WHERE active AND database = 'bsdm'
+GROUP BY table
+ORDER BY bytes DESC;
+```
+
+Пилотный TTL: [Пилот на 100 пользователей](Pilot-100-Users).
+
+## Redis растёт без ограничения
+
+Задайте:
+
+```text
+maxmemory 2gb
+maxmemory-policy allkeys-lfu
+```
+
+После изменения проверьте eviction rate и cache hit ratio.
+
+## DNS sinkhole не запускает DoH/DoT
+
+DoH/DoT требуют:
+
+- `DNS_SINKHOLE_TLS_CERT`;
+- `DNS_SINKHOLE_TLS_KEY`;
+- свободные bind ports;
+- корректный `DNS_SINKHOLE_ZONE_PATH`.
+
+Без TLS-файлов процесс продолжит UDP path, но зашифрованные listeners не будут
+готовы.
+
+## ML работает только для одной модели
+
+`ML_MODEL` выбирается на процесс. Запускайте отдельный `ml-worker` для каждой
+одновременно требуемой модели и назначайте уникальные metrics ports.
+
+## Проверка конфигурации
+
+Сравните deployment environment с:
+
+- `packaging/config/*.env.example`;
+- [Configuration](Configuration);
+- фактическими переменными в исходном коде.
+
+Admin Console может показывать поля, которые ещё не поддерживаются runtime.
+
+## Ссылки
+
+- [Deployment](Installation-Guide)
+- [Project status](Project-Status)
+- [Logging](Logging-and-Metrics)
+- [Capacity planning](Capacity-Planning)

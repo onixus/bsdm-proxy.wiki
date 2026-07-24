@@ -1,0 +1,56 @@
+<!-- Generated from the main repository. Edit the canonical docs file, not this Wiki page. -->
+
+# Release v0.3.2
+
+> **Superseded by [v0.5.0](Release-0.5.0)** for threat analytics / alerting. Still valid for M2.5 perf baseline.
+
+Milestone **M2.5 perf P1** — hot-path optimizations and offline categorization.
+
+## Highlights
+
+- **Fast cache path** (`PERF_FAST_CACHE_HIT`) — serve cache hits before ACL/categorization ([#100](https://github.com/onixus/bsdm-proxy/issues/100))
+- **Bounded Kafka queue** — non-blocking event enqueue, drop + metric when full ([#106](https://github.com/onixus/bsdm-proxy/issues/106))
+- **Offline categorization** — UT1/custom DB on hot path; URLhaus/PhishTank async ([#104](https://github.com/onixus/bsdm-proxy/issues/104))
+- **ACL regex precompile** — no per-match regex `Mutex` ([#109](https://github.com/onixus/bsdm-proxy/issues/109))
+
+## Upgrade
+
+```bash
+git pull
+cargo build --release -p bsdm-proxy --bin proxy
+# or download release asset:
+# dist/bsdm-proxy-0.3.2-linux-x86_64.tar.gz
+```
+
+No breaking config changes. New optional env:
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `KAFKA_QUEUE_CAPACITY` | `8192` | In-memory Kafka event queue size |
+| `PERF_FAST_CACHE_HIT` | `false` | Bench: skip policy on cache HIT |
+
+## Bench profile
+
+```bash
+PERF_FAST_CACHE_HIT=true WORKER_COUNT=4 METRICS_SAMPLE_RATE=100 \
+  HTTP_PRESERVE_HEADER_CASE=false ./target/release/proxy
+```
+
+See [docs/performance.md](Performance-Tuning). **Do not enable `PERF_FAST_CACHE_HIT` in production with ACL enabled.**
+
+## Categorization
+
+Online threat feeds (URLhaus, PhishTank) no longer block the request path. First request to an unknown URL may be allowed until async enrichment fills the category cache.
+
+Cache MISS responses include `x-cache-status: MISS-STREAMING` (default streaming path) or `MISS` before the object is stored in L1.
+
+See [docs/categorization.md](Domain-Categorization).
+
+## Release tag
+
+```bash
+git tag -a v0.3.2 -m "BSDM-Proxy v0.3.2"
+git push origin v0.3.2
+```
+
+Workflow [release.yml](https://github.com/onixus/bsdm-proxy/blob/main/.github/workflows/release.yml) publishes `bsdm-proxy-0.3.2-linux-*.tar.gz`.

@@ -1,3 +1,5 @@
+<!-- Generated from the main repository. Edit the canonical docs file, not this Wiki page. -->
+
 # Логирование
 
 BSDM-Proxy и cache-indexer используют [tracing](https://docs.rs/tracing) + [tracing-subscriber](https://docs.rs/tracing-subscriber). Уровень и область логов задаются переменной окружения **`RUST_LOG`** ([`EnvFilter`](https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html)).
@@ -18,7 +20,7 @@ BSDM-Proxy и cache-indexer используют [tracing](https://docs.rs/traci
 | `proxy` | `info,bsdm_proxy=debug` | Удобно для локальной разработки (`cargo run`) |
 | `cache-indexer` | `info,cache_indexer=info` | Сообщения indexer на уровне `info` |
 
-В production задавайте `RUST_LOG` явно через env-файл или systemd — см. [packaging/config/bsdm-proxy.env.example](../packaging/config/bsdm-proxy.env.example).
+В production задавайте `RUST_LOG` явно через env-файл или systemd — см. [packaging/config/bsdm-proxy.env.example](https://github.com/onixus/bsdm-proxy/blob/main/packaging/config/bsdm-proxy.env.example).
 
 ### Рекомендуемые профили
 
@@ -62,15 +64,15 @@ RUST_LOG=info,bsdm_proxy::icp=debug,bsdm_proxy::hierarchy=debug
 
 | Файл | `RUST_LOG` |
 |------|------------|
-| [packaging/config/bsdm-proxy.env.example](../packaging/config/bsdm-proxy.env.example) | `info,bsdm_proxy=info` |
-| [packaging/config/cache-indexer.env.example](../packaging/config/cache-indexer.env.example) | `info,cache_indexer=info` |
-| [docker-compose.yml](../docker-compose.yml) | `info,bsdm_proxy=debug` / `info,cache_indexer=debug` |
-| [docker-compose.hierarchy.yml](../docker-compose.hierarchy.yml) | `info,bsdm_proxy=info` |
-| [docker-compose.test.yml](../docker-compose.test.yml) | `warn` |
-| [proxy/src/main.rs](../proxy/src/main.rs) | init + fallback |
-| [cache-indexer/src/main.rs](../cache-indexer/src/main.rs) | init + fallback |
+| [packaging/config/bsdm-proxy.env.example](https://github.com/onixus/bsdm-proxy/blob/main/packaging/config/bsdm-proxy.env.example) | `info,bsdm_proxy=info` |
+| [packaging/config/cache-indexer.env.example](https://github.com/onixus/bsdm-proxy/blob/main/packaging/config/cache-indexer.env.example) | `info,cache_indexer=info` |
+| [docker-compose.yml](https://github.com/onixus/bsdm-proxy/blob/main/docker-compose.yml) | `info,bsdm_proxy=debug` / `info,cache_indexer=debug` |
+| [docker-compose.hierarchy.yml](https://github.com/onixus/bsdm-proxy/blob/main/docker-compose.hierarchy.yml) | `info,bsdm_proxy=info` |
+| [docker-compose.test.yml](https://github.com/onixus/bsdm-proxy/blob/main/docker-compose.test.yml) | `warn` |
+| [proxy/src/main.rs](https://github.com/onixus/bsdm-proxy/blob/main/proxy/src/main.rs) | init + fallback |
+| [cache-indexer/src/main.rs](https://github.com/onixus/bsdm-proxy/blob/main/cache-indexer/src/main.rs) | init + fallback |
 
-systemd подхватывает env из `/etc/bsdm-proxy/bsdm-proxy.env` и `cache-indexer.env` ([packaging/systemd/](../packaging/systemd/)).
+systemd подхватывает env из `/etc/bsdm-proxy/bsdm-proxy.env` и `cache-indexer.env` ([packaging/systemd/](https://github.com/onixus/bsdm-proxy/tree/main/packaging/systemd)).
 
 ## Что логируется
 
@@ -115,7 +117,7 @@ RUST_LOG=info,bsdm_proxy=debug cargo run -p bsdm-proxy --bin proxy
 
 ## Связанные документы
 
-- [development.md](development.md) — локальный запуск и отладка
-- [authentication.md](authentication.md) — логи LDAP/auth
-- [acl.md](acl.md) — логи ACL
-- [packaging/README.md](../packaging/README.md) — установка и env-файлы
+- [development.md](Development-Guide) — локальный запуск и отладка
+- [authentication.md](Authentication) — логи LDAP/auth
+- [acl.md](ACL-Policy) — логи ACL
+- [packaging/README.md](https://github.com/onixus/bsdm-proxy/blob/main/packaging/README.md) — установка и env-файлы

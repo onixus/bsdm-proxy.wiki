@@ -1,8 +1,10 @@
+<!-- Generated from the main repository. Edit the canonical docs file, not this Wiki page. -->
+
 # ICAP adapter (P3)
 
 Optional **ICAP** (RFC 3507) client for enterprise AV / URL filtering sidecars — Squid `adaptation_access` equivalent. Async sidecar pattern; not inline DLP.
 
-Issue: [#99](https://github.com/onixus/bsdm-proxy/issues/99) · Roadmap: [roadmap.md](roadmap.md).
+Issue: [#99](https://github.com/onixus/bsdm-proxy/issues/99) · Roadmap: [roadmap.md](Roadmap).
 
 ## Status (PoC)
 

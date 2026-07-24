@@ -1,38 +1,42 @@
-**[Home](Home)**
+# BSDM-Proxy
 
-**🛠️ L2 Поддержка & Помощь**
-* [[Шпаргалка L2 & FAQ|Troubleshooting-and-FAQ]]
-* [[Быстрый старт и Установка|Installation-Guide]]
-* [[Lite Mode (Standalone)|Lite-Mode]]
+* [Home](Home)
+* [Project status](Project-Status)
+* [Pilot: 100 users](Pilot-100-Users)
 
-**🏗️ Архитектура**
-* [[Обзор Архитектуры|Architecture-Overview]]
-* [[Многоуровневое Кэширование|Hierarchical-Caching]]
-* [[Расчет Ресурсов|Capacity-Planning]]
-* [[Тюнинг Производительности|Performance-Tuning]]
-* [[Структура Проекта|Codebase-Structure]]
+## Getting started
+* [Installation](Installation-Guide)
+* [Lite mode](Lite-Mode)
+* [Troubleshooting](Troubleshooting-and-FAQ)
+* [Configuration](Configuration)
 
-**🛡️ Функционал Прокси**
-* [[Правила Доступа ACL|ACL-Policy]]
-* [[Аутентификация|Authentication]]
-* [[Control Plane API|Control-Plane-API]]
-* [[Категоризация Доменов|Domain-Categorization]]
-* [[WASM Плагины & SDK|WASM-Plugins]]
-* [[DNS Sinkhole (DoH/DoT)|DNS-Sinkhole]]
-* [[ICAP Инспекция|ICAP-Inspection]]
-* [[AI Семантический Кэш|AI-Semantic-Cache]]
+## Architecture
+* [Overview](Architecture-Overview)
+* [Capacity planning](Capacity-Planning)
+* [Performance](Performance-Tuning)
+* [Hierarchy](Hierarchical-Caching)
+* [Codebase structure](Codebase-Structure)
 
-**📊 Аналитика и Безопасность**
-* [[ClickHouse Ретропоиск|ClickHouse-RetroSearch]]
-* [[Алерты и SIEM|Threat-Alerting]]
-* [[ML Безопасность и Модели|ML-Security]]
+## Security and policy
+* [Authentication](Authentication)
+* [ACL](ACL-Policy)
+* [Categorization](Domain-Categorization)
+* [Control plane](Control-Plane-API)
+* [DNS / DoH / DoT](DNS-Sinkhole)
+* [Semantic cache](AI-Semantic-Cache)
+* [WASM](WASM-Plugins)
+* [ICAP](ICAP-Inspection)
 
-**🛠️ Ops & Разработка**
-* [[Инструкция Разработчика|Development-Guide]]
-* [[Kubernetes & Helm|Kubernetes-Deployment]]
-* [[Бенчмарки|Benchmarks]]
-* [[Логирование и Метрики|Logging-and-Metrics]]
+## Analytics
+* [ClickHouse](ClickHouse-RetroSearch)
+* [Threat alerting](Threat-Alerting)
+* [ML security](ML-Security)
 
-**🗺️ Roadmap**
-* [[Мастер Roadmap|Roadmap]]
-* [GitHub Repository](https://github.com/onixus/bsdm-proxy)
+## Operations
+* [Kubernetes](Kubernetes-Deployment)
+* [Logging and metrics](Logging-and-Metrics)
+* [Benchmarks](Benchmarks)
+* [Development](Development-Guide)
+* [Licensing](Licensing)
+* [Docs maintenance](Documentation-Maintenance)
+* [Roadmap](Roadmap)
