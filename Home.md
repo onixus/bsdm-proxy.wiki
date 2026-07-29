@@ -36,6 +36,7 @@ GitHub Wiki является автоматически обновляемым �
 | [ACL](ACL-Policy) | основной |
 | [Categorization](Domain-Categorization) | основной/beta по источнику |
 | [Control plane](Control-Plane-API) | REST — основной; gRPC — beta |
+| [Certificate Pinning exceptions](https://github.com/onixus/bsdm-proxy/blob/main/docs/features/certificate-pinning.md) | Управляемый bypass-реестр, reload и аудит |
 | [Semantic cache](AI-Semantic-Cache) | beta |
 | [DNS sinkhole, DoH, DoT](DNS-Sinkhole) | основной |
 | [WASM plugins](WASM-Plugins) | experimental |
