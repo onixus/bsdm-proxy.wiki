@@ -1,10 +1,16 @@
 <!-- Generated from the main repository. Edit the canonical docs file, not this Wiki page. -->
 
-# Control plane API (DX Phase 2)
+# Control plane API (REST & gRPC)
 
-REST endpoints on the proxy metrics port (`METRICS_PORT`, default `9090`). No Grafana required for Lite ops.
+REST endpoints on the proxy metrics port (`METRICS_PORT`, default `9090`), gRPC mesh service (`CONTROL_GRPC_BIND`), and Native UI Routing for embedded web consoles. No Grafana required for Lite ops.
 
-See also: [roadmap.md](Roadmap) (Control Plane Phase) · [acl.md](ACL-Policy).
+See also: [roadmap.md](Roadmap) · [acl.md](ACL-Policy) · [Agent Contract](Agent-Contract).
+
+## Native UI Routing
+
+Proxy embeds static UI routing directly into the binary:
+- **Admin Console**: Available at `http://127.0.0.1:9090/admin/` (or via reverse proxy).
+- **Trust-UI**: Available at `http://127.0.0.1:9090/trust/` (end-user posture & policy portal).
 
 ## Auth
 

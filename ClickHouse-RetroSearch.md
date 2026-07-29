@@ -10,7 +10,7 @@
 
 Документ описывает архитектуру ClickHouse, схему данных `bsdm.http_cache`, индексатор `cache-indexer` и REST-интерфейс `/api/search`.
 
-> См. также: [ADR 0002: ClickHouse Analytics](https://github.com/onixus/bsdm-proxy/blob/main/docs/adr/0002-clickhouse-analytics.md) · [alerting.md](Threat-Alerting) · [ml-security.md](ML-Security)
+> См. также: [ADR 0002: ClickHouse Analytics](ADR-0002-ClickHouse-Analytics) · [alerting.md](Threat-Alerting) · [ml-security.md](ML-Security)
 
 ---
 

@@ -22,6 +22,7 @@ GitHub Wiki является автоматически обновляемым �
 | Документ | Назначение |
 |---|---|
 | [Overview](Architecture-Overview) | Компоненты, request path и data flow |
+| [Agent contract](Agent-Contract) | Спецификация взаимодействия локального агента v0.1 |
 | [Capacity planning](Capacity-Planning) | Формулы, пилотный профиль и масштабирование |
 | [Performance](Performance-Tuning) | Benchmarks и production tuning |
 | [Hierarchy](Hierarchical-Caching) | L1/L2, ICP, HTCP и peer selection |
@@ -31,12 +32,12 @@ GitHub Wiki является автоматически обновляемым �
 
 | Документ | Зрелость |
 |---|---|
-| [Authentication](Authentication) | Basic — основной; LDAP/NTLM/Kerberos — beta |
+| [Authentication](Authentication) | Basic/OIDC — основной; LDAP/NTLM/Kerberos — beta |
 | [ACL](ACL-Policy) | основной |
 | [Categorization](Domain-Categorization) | основной/beta по источнику |
 | [Control plane](Control-Plane-API) | REST — основной; gRPC — beta |
 | [Semantic cache](AI-Semantic-Cache) | beta |
-| [DNS sinkhole, DoH, DoT](DNS-Sinkhole) | beta |
+| [DNS sinkhole, DoH, DoT](DNS-Sinkhole) | основной |
 | [WASM plugins](WASM-Plugins) | experimental |
 | [ICAP](ICAP-Inspection) | experimental |
 
@@ -61,12 +62,13 @@ GitHub Wiki является автоматически обновляемым �
 
 ## Архитектурные решения и история
 
-- [ADR 0001: Tiered sharded L1](https://github.com/onixus/bsdm-proxy/blob/main/docs/adr/0001-tiered-sharded-l1-cache.md)
-- [ADR 0002: ClickHouse analytics](https://github.com/onixus/bsdm-proxy/blob/main/docs/adr/0002-clickhouse-analytics.md)
-- [ADR 0003: ML feature store](https://github.com/onixus/bsdm-proxy/blob/main/docs/adr/0003-ml-worker-feature-store.md)
-- [ADR 0004: DNS sinkhole](https://github.com/onixus/bsdm-proxy/blob/main/docs/adr/0004-dns-sinkhole-sidecar.md)
+- [ADR 0001: Tiered sharded L1](ADR-0001-Tiered-Sharded-L1-Cache)
+- [ADR 0002: ClickHouse analytics](ADR-0002-ClickHouse-Analytics)
+- [ADR 0003: ML feature store](ADR-0003-ML-Worker-Feature-Store)
+- [ADR 0004: DNS sinkhole](ADR-0004-DNS-Sinkhole-Sidecar)
+- [ADR 0005: Local policy agent](ADR-0005-Local-Policy-Agent-vs-Tunnel-First)
 - [Roadmap](Roadmap)
-- [Release notes](https://github.com/onixus/bsdm-proxy/tree/main/docs/releases)
+- [Release notes (v0.8.0)](Release-0.8.0)
 
 Исторические release notes сохраняют версии и ограничения соответствующего
 релиза. Их не следует использовать как актуальную deployment-инструкцию.

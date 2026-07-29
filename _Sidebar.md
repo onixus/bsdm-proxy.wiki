@@ -10,12 +10,20 @@
 * [Troubleshooting](Troubleshooting-and-FAQ)
 * [Configuration](Configuration)
 
-## Architecture
+## Architecture & Design
 * [Overview](Architecture-Overview)
+* [Agent contract](Agent-Contract)
 * [Capacity planning](Capacity-Planning)
 * [Performance](Performance-Tuning)
 * [Hierarchy](Hierarchical-Caching)
 * [Codebase structure](Codebase-Structure)
+
+## ADRs
+* [ADR 0001: Tiered sharded L1](ADR-0001-Tiered-Sharded-L1-Cache)
+* [ADR 0002: ClickHouse analytics](ADR-0002-ClickHouse-Analytics)
+* [ADR 0003: ML feature store](ADR-0003-ML-Worker-Feature-Store)
+* [ADR 0004: DNS sinkhole](ADR-0004-DNS-Sinkhole-Sidecar)
+* [ADR 0005: Local policy agent](ADR-0005-Local-Policy-Agent-vs-Tunnel-First)
 
 ## Security and policy
 * [Authentication](Authentication)
@@ -37,6 +45,9 @@
 * [Logging and metrics](Logging-and-Metrics)
 * [Benchmarks](Benchmarks)
 * [Development](Development-Guide)
+* [CA lifecycle](CA-Lifecycle)
+* [Load test MITM](Load-Test-Selective-MITM)
 * [Licensing](Licensing)
 * [Docs maintenance](Documentation-Maintenance)
 * [Roadmap](Roadmap)
+* [Release v0.8.0](Release-0.8.0)

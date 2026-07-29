@@ -188,7 +188,7 @@ flowchart LR
 | **ClickHouse** (Operator / managed) | Table `bsdm.http_cache`; TTL задаётся DDL |
 | Prometheus + Grafana | Proxy metrics + CH SQL dashboards |
 
-**OpenSearch не требуется** — analytics path только ClickHouse ([ADR 0002](https://github.com/onixus/bsdm-proxy/blob/main/docs/adr/0002-clickhouse-analytics.md), epic [#125](https://github.com/onixus/bsdm-proxy/issues/125)).
+**OpenSearch не требуется** — analytics path только ClickHouse ([ADR 0002](ADR-0002-ClickHouse-Analytics), epic [#125](https://github.com/onixus/bsdm-proxy/issues/125)).
 
 Proxy **не должен** блокироваться на Kafka (bounded queue, drop-new).
 

@@ -2,7 +2,7 @@
 
 # M5 — ML security
 
-Async threat scoring on ClickHouse. Design: [ADR 0003](https://github.com/onixus/bsdm-proxy/blob/main/docs/adr/0003-ml-worker-feature-store.md) · Roadmap: [M5](Roadmap#m5--ml-security-v10x).
+Async threat scoring on ClickHouse. Design: [ADR 0003](ADR-0003-ML-Worker-Feature-Store) · Roadmap: [M5](Roadmap#m5--ml-security-v10x).
 
 > Proxy hot path stays free of ML inference. Rule alerts remain in [`alert-worker`](Threat-Alerting).
 

@@ -80,7 +80,7 @@ docker compose up -d --build
 4. Исторические данные OpenSearch **не** мигрируются автоматически — re-index из Kafka retention или cold export
 5. Grafana: dashboard **BSDM HTTP Traffic (ClickHouse)** вместо OpenSearch Dashboards
 
-Подробнее: [clickhouse-analytics.md](ClickHouse-RetroSearch) · [ADR 0002](https://github.com/onixus/bsdm-proxy/blob/main/docs/adr/0002-clickhouse-analytics.md)
+Подробнее: [clickhouse-analytics.md](ClickHouse-RetroSearch) · [ADR 0002](ADR-0002-ClickHouse-Analytics)
 
 ### Native package
 
