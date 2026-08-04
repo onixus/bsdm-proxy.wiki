@@ -294,7 +294,7 @@ ls scripts/archive/
 | Workflow | Trigger | Description |
 |----------|---------|-------------|
 | [ci.yml](https://github.com/onixus/bsdm-proxy/blob/main/.github/workflows/ci.yml) | push/PR → main | fmt, clippy, build, tests (unit + e2e + smoke), cargo-audit |
-| [trust-ui.yml](https://github.com/onixus/bsdm-proxy/blob/main/.github/workflows/trust-ui.yml) | push/PR → main | npm build & typecheck for trust-ui |
+| [trust-ui.yml](https://github.com/onixus/bsdm-proxy/blob/main/.github/workflows/trust-ui.yml) | push/PR → main | build-check experimental/deprecated Trust-UI reference |
 | [admin-console.yml](https://github.com/onixus/bsdm-proxy/blob/main/.github/workflows/admin-console.yml) | push/PR → main | npm lint & build for admin-console |
 | [load-test.yml](https://github.com/onixus/bsdm-proxy/blob/main/.github/workflows/load-test.yml) | push/PR → main | wrk high-intensity load test |
 | [release.yml](https://github.com/onixus/bsdm-proxy/blob/main/.github/workflows/release.yml) | push tag `v*` / manual | test, build packages, GitHub Release |
