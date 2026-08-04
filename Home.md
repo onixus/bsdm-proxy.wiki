@@ -13,7 +13,8 @@ GitHub Wiki является автоматически обновляемым �
 | Документ | Назначение |
 |---|---|
 | [Deployment](Installation-Guide) | Docker Compose, native package и Kubernetes |
-| [Пилот на 100 пользователей](Pilot-100-Users) | 12 vCPU / 24 GiB / 200 GB, хранение до 5 суток |
+| [Пилот Hybrid (100 users)](Pilot-100-Users) | Selective MITM compose + acceptance checklist (#270) |
+| [Hybrid load-test profile](Load-Test-Selective-MITM) | 100-user SNI/MITM/DNS probe + results archive (#269) |
 | [Lite mode](Lite-Mode) | Proxy + SQLite без Kafka/ClickHouse |
 | [Configuration](Configuration) | Основные переменные окружения |
 
