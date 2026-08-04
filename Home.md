@@ -75,6 +75,7 @@ GitHub Wiki является автоматически обновляемым �
 - [ADR 0005: Local policy agent](ADR-0005-Local-Policy-Agent-vs-Tunnel-First)
 - [ADR 0006: One supported operator console](https://github.com/onixus/bsdm-proxy/blob/main/docs/adr/0006-single-operator-console.md)
 - [Roadmap](Roadmap)
+- [Release notes (v0.9.1)](https://github.com/onixus/bsdm-proxy/blob/main/docs/releases/v0.9.1.md)
 - [Release notes (v0.9.0)](https://github.com/onixus/bsdm-proxy/blob/main/docs/releases/v0.9.0.md)
 - [Release notes (v0.8.0)](Release-0.8.0)
 
