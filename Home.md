@@ -16,6 +16,7 @@ GitHub Wiki является автоматически обновляемым �
 | [Пилот Hybrid (100 users)](Pilot-100-Users) | Selective MITM compose + acceptance checklist (#270) |
 | [Hybrid load-test profile](Load-Test-Selective-MITM) | 100-user SNI/MITM/DNS probe + results archive (#269) |
 | [Control plane security](https://github.com/onixus/bsdm-proxy/blob/main/docs/ops-and-dev/control-plane-security.md) | Tokens, bind, network policy for pilot (#271) |
+| [Backup & restore](https://github.com/onixus/bsdm-proxy/blob/main/docs/ops-and-dev/backup-restore.md) | ClickHouse dumps + CA archive rollback drill |
 | [Lite mode](Lite-Mode) | Proxy + SQLite без Kafka/ClickHouse |
 | [Configuration](Configuration) | Основные переменные окружения |
 
