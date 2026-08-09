@@ -2,7 +2,7 @@
 
 # Roadmap BSDM-Proxy (Hybrid + Agent Architecture)
 
-Текущая версия workspace: **`0.9.10`**.
+Текущая версия workspace: **`0.9.11`**.
 
 Roadmap определяет порядок работ в рамках стратегии **Hybrid Policy (DNS -> SNI -> Selective MITM)** и переход к **On-Device Local Policy Agent**. Фактическая зрелость функционала фиксируется в [матрице статуса](Project-Status).
 
@@ -36,7 +36,7 @@ Roadmap определяет порядок работ в рамках стра�
 - [x] Включение MITM строго через политики (запрет глобальных флагов принудительного MITM в продакшене).
 - [x] Профиль нагрузочного тестирования пилота: Selective MITM + DNS + Auth (100 пользователей) — `scripts/run-hybrid-load-test.sh`, [docs](Load-Test-Selective-MITM), CI hybrid job (#269).
 - [x] Pilot compose + acceptance criteria (Hybrid defaults, no experimental day-1) — `docker-compose.pilot.yml`, [pilot-deployment.md](Pilot-100-Users) (#270).
-- [x] Проверка резервного копирования и восстановления ClickHouse / ротации CA — [backup-restore.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/ops-and-dev/backup-restore.md), `scripts/drill-backup-restore.sh`, `scripts/backup-clickhouse.sh` / `restore-clickhouse.sh`, CA archive rollback.
+- [x] Проверка резервного копирования и восстановления ClickHouse / ротации CA — [backup-restore.md](Backup-and-Restore), `scripts/drill-backup-restore.sh`, `scripts/backup-clickhouse.sh` / `restore-clickhouse.sh`, CA archive rollback.
 
 ---
 
@@ -51,7 +51,7 @@ Roadmap определяет порядок работ в рамках стра�
 - [x] Data-plane TLS OCSP stapling (MITM + control mTLS server leaves).
 - [x] Multi-node shared device registry + CRL (Redis write-through).
 - [x] Multi-OS pilot installers + system-proxy hooks (`packaging/agent`, agent-spike CLI).
-- [x] MDM/GPO **silent fleet packaging scaffolding** — silent installers, Intune Win32 scripts, GPO ADMX, macOS pkgbuild + mobileconfig example, fleet drop script (`packaging/agent/fleet/`, [pilot-agent-fleet.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/getting-started/pilot-agent-fleet.md)).
+- [x] MDM/GPO **silent fleet packaging scaffolding** — silent installers, Intune Win32 scripts, GPO ADMX, macOS pkgbuild + mobileconfig example, fleet drop script (`packaging/agent/fleet/`, [pilot-agent-fleet.md](Pilot-Agent-Fleet)).
 - [ ] **Notarized / Authenticode-signed store distribution** — customer signing pipeline only (out of lab; no Apple/Microsoft certs in CI).
 
 ---

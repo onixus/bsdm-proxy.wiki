@@ -2,7 +2,7 @@
 
 # Authentication
 
-> См. также: [оглавление документации](Home) · [конфигурация в README](Home#конфигурация)
+> См. также: [оглавление документации](Documentation-Index) · [конфигурация в README](Documentation-Index#конфигурация)
 
 BSDM-Proxy supports proxy authentication backends for access control.
 
@@ -16,7 +16,7 @@ BSDM-Proxy supports proxy authentication backends for access control.
 | **Kerberos** | ✅ Beta | `auth-kerberos` | `Negotiate` / SPNEGO (multi-round) |
 | **OIDC** | ⚠ Experimental reverse-proxy only | default image | Browser OIDC for IAP — **not** forward-proxy `AUTH_BACKEND` |
 
-Pilot runbook (users file, smoke, load-test): [pilot-auth.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/getting-started/pilot-auth.md).
+Pilot runbook (users file, smoke, load-test): [pilot-auth.md](Pilot-Authentication).
 
 Build with SSO backends:
 
@@ -195,12 +195,12 @@ Build with `--features auth-all` (or `auth-ntlm,auth-ldap`).
 `OIDC_CLIENT_ID` / `OIDC_ISSUER_URL` / … configure the **experimental reverse-proxy
 IAP** path, not `AUTH_BACKEND` for the forward SWG data plane. Frozen for pilot
 day-1; see [project-status.md](Project-Status) and
-[pilot-auth.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/getting-started/pilot-auth.md).
+[pilot-auth.md](Pilot-Authentication).
 
 ## Roadmap
 
 - [x] NTLM auth — [#44](https://github.com/onixus/bsdm-proxy/issues/44)
 - [x] Kerberos / SPNEGO with keytab
 - [x] LDAP group lookup after NTLM/Kerberos principal resolution
-- [x] Pilot Basic path + users file + smoke ([pilot-auth.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/getting-started/pilot-auth.md))
+- [x] Pilot Basic path + users file + smoke ([pilot-auth.md](Pilot-Authentication))
 - [ ] Auth Prometheus metrics (`bsdm_proxy_auth_*`)

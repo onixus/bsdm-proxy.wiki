@@ -5,7 +5,7 @@
 Этот документ — единая точка правды о текущем состоянии BSDM-Proxy. Он описывает
 реализованный код, а не целевые возможности из roadmap.
 
-Текущая версия Cargo workspace: **`0.9.10`**. Версию нужно сверять с
+Текущая версия Cargo workspace: **`0.9.11`**. Версию нужно сверять с
 `proxy/Cargo.toml` и остальными workspace-крейтами.
 
 ## Уровни зрелости
@@ -30,7 +30,7 @@
 | Аутентификация | LDAP, NTLM, Kerberos | Beta | Требуют соответствующей Cargo feature и интеграционного стенда. |
 | Аналитика | Kafka → cache-indexer → ClickHouse, Search API | Основной | Search also same-origin via control plane (`SEARCH_UPSTREAM_URL`). TTL ClickHouse; `dlp_violation` / `casb_alert` in schema. |
 | Detection | alert-worker | Beta | Запросы правил выполняются периодически; нужен контроль ClickHouse latency. |
-| ML | UEBA, phishing, beacon, threat-score write-back | Beta | Один процесс `ml-worker` = одна модель. Пилот: UEBA `ueba_zscore_v0` + write-back ([pilot-ml.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/getting-started/pilot-ml.md)); proxy `THREAT_SCORE_*` opt-in, block off. |
+| ML | UEBA, phishing, beacon, threat-score write-back | Beta | Один процесс `ml-worker` = одна модель. Пилот: UEBA `ueba_zscore_v0` + write-back ([pilot-ml.md](Pilot-ML)); proxy `THREAT_SCORE_*` opt-in, block off. |
 | DNS | DNS Sinkhole + RPZ (Core component) | Основной | DoH/DoT gateways; control-plane **RPZ API** (`/api/dns/rpz/*`) + zone reload. |
 | AI cache | Exact LLM POST cache, local/Qdrant near-hit | Beta | Поддерживает векторный бэкенд Qdrant (`SEMANTIC_VECTOR_BACKEND=qdrant`) и квотирование по API ключам. |
 | Extensions | WASM request hook | Experimental (Frozen) | Заморожено. PoC hook с fuel limits. |
@@ -43,7 +43,7 @@
 | Admin UI | Admin Console (Hybrid core) | Основной | Primary nav: Dashboard, Logs, Analytics, Policies, RPZ, **Devices**, Users, Settings. SPA baked into proxy image (`/admin/`). Live/demo provenance, error/empty states, mutation token gate. Search CORS for localhost split. |
 | Admin UI | Admin Console experimental routes | Experimental (Frozen) | Deep-links `/wasm`, `/cluster`, `/ai-cache`, `/amneziawg` only — frozen banner, not in primary nav. |
 | UI reference | Standalone Trust-UI | Experimental (Deprecated) | Не запускается по умолчанию; сохранён только как reference для будущего Agent posture. |
-| Agent (Phase C) | Local policy agent spike | Beta (lab) | Enroll, CSR, events, push (long-poll/SSE/**WS**/gRPC), mTLS, CRL, lab OCSP JSON + **RFC 6960 DER OCSP**, data-plane **OCSP stapling**, **multi-node Redis**, multi-OS installers + system proxy, **fleet silent/MDM scaffolding** (Intune/GPO/Jamf, unsigned), Admin `/devices`. Notarized/signed store packages = customer pipeline. [pilot-agent.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/getting-started/pilot-agent.md) · [pilot-agent-fleet.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/getting-started/pilot-agent-fleet.md). |
+| Agent (Phase C) | Local policy agent spike | Beta (lab) | Enroll, CSR, events, push (long-poll/SSE/**WS**/gRPC), mTLS, CRL, lab OCSP JSON + **RFC 6960 DER OCSP**, data-plane **OCSP stapling**, **multi-node Redis**, multi-OS installers + system proxy, **fleet silent/MDM scaffolding** (Intune/GPO/Jamf, unsigned), Admin `/devices`. Notarized/signed store packages = customer pipeline. [pilot-agent.md](Pilot-Agent) · [pilot-agent-fleet.md](Pilot-Agent-Fleet). |
 
 ## Известные ограничения
 

@@ -1,53 +1,47 @@
+<!-- Generated from the main repository. Edit the canonical docs file, not this Wiki page. -->
+
 # BSDM-Proxy
 
-* [Home](Home)
-* [Project status](Project-Status)
-* [Pilot: 100 users](Pilot-100-Users)
+* [Главная](Home)
+* [Статус проекта](Project-Status)
+* [Полный индекс](Documentation-Index)
 
-## Getting started
-* [Installation](Installation-Guide)
-* [Lite mode](Lite-Mode)
+## Пилот
+* [Начало работы](Getting-Started)
+* [100 пользователей](Pilot-100-Users)
+* [Установка](Installation-Guide)
 * [Troubleshooting](Troubleshooting-and-FAQ)
-* [Configuration](Configuration)
 
-## Architecture & Design
-* [Overview](Architecture-Overview)
-* [Agent contract](Agent-Contract)
+## Архитектура
+* [Обзор раздела](Architecture-and-Design)
+* [Архитектура](Architecture-Overview)
 * [Capacity planning](Capacity-Planning)
-* [Performance](Performance-Tuning)
-* [Hierarchy](Hierarchical-Caching)
-* [Codebase structure](Codebase-Structure)
+* [Agent contract](Agent-Contract)
+* [ADR index](ADR-Index)
 
-## ADRs
-* [ADR 0001: Tiered sharded L1](ADR-0001-Tiered-Sharded-L1-Cache)
-* [ADR 0002: ClickHouse analytics](ADR-0002-ClickHouse-Analytics)
-* [ADR 0003: ML feature store](ADR-0003-ML-Worker-Feature-Store)
-* [ADR 0004: DNS sinkhole](ADR-0004-DNS-Sinkhole-Sidecar)
-* [ADR 0005: Local policy agent](ADR-0005-Local-Policy-Agent-vs-Tunnel-First)
-
-## Security and policy
+## Безопасность
+* [Обзор раздела](Security-and-Policy)
 * [Authentication](Authentication)
 * [ACL](ACL-Policy)
-* [Categorization](Domain-Categorization)
-* [Control plane](Control-Plane-API)
-* [DNS / DoH / DoT](DNS-Sinkhole)
-* [Semantic cache](AI-Semantic-Cache)
-* [WASM](WASM-Plugins)
-* [ICAP](ICAP-Inspection)
+* [Certificate pinning](Certificate-Pinning-Exceptions)
+* [Control plane security](Control-Plane-Security)
 
-## Analytics
+## Аналитика
+* [Обзор раздела](Analytics-and-Detection)
 * [ClickHouse](ClickHouse-RetroSearch)
 * [Threat alerting](Threat-Alerting)
 * [ML security](ML-Security)
 
-## Operations
-* [Kubernetes](Kubernetes-Deployment)
-* [Logging and metrics](Logging-and-Metrics)
-* [Benchmarks](Benchmarks)
-* [Development](Development-Guide)
+## Эксплуатация
+* [Обзор раздела](Operations)
+* [Configuration](Configuration)
+* [Logging & metrics](Logging-and-Metrics)
+* [Backup & restore](Backup-and-Restore)
 * [CA lifecycle](CA-Lifecycle)
-* [Load test MITM](Load-Test-Selective-MITM)
-* [Licensing](Licensing)
-* [Docs maintenance](Documentation-Maintenance)
+* [Kubernetes](Kubernetes-Deployment)
+
+## Проект
 * [Roadmap](Roadmap)
-* [Release v0.8.0](Release-0.8.0)
+* [Релизы](Release-History)
+* [Разработка](Development-Guide)
+* [Поддержка Wiki](Documentation-Maintenance)

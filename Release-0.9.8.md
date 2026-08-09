@@ -1,0 +1,59 @@
+<!-- Generated from the main repository. Edit the canonical docs file, not this Wiki page. -->
+
+# Release v0.9.8
+
+**Тип:** patch release (v0.9.8)  
+**Дата:** 2026-08-05  
+**База:** `main` (after v0.9.7)
+
+> Phase C agent **lab productization**: WebSocket policy push, TLS OCSP
+> stapling, multi-node Redis devices/CRL, multi-OS pilot install + system
+> proxy. Full notes: [CHANGELOG.md](https://github.com/onixus/bsdm-proxy/blob/main/CHANGELOG.md).
+
+## Highlights (с v0.9.7)
+
+| Surface | Purpose |
+|---|---|
+| `GET /api/v1/agent/policy/ws` | WebSocket policy push (JSON frames) |
+| `TLS_OCSP_STAPLING` | OCSP staple on MITM + control mTLS leaves |
+| `AGENT_DEVICES_REDIS_URL` | Multi-node device registry + CRL |
+| `packaging/agent/*` | Linux / macOS / Windows pilot installers |
+| `bsdm-agent --set-system-proxy` | OS HTTP(S) proxy → data plane |
+
+Also retained from earlier 0.9.x: enroll/CSR, long-poll/SSE, gRPC Watch,
+CRL/JSON+DER OCSP, Admin `/devices`, `agent_api` extract.
+
+Guide: [pilot-agent.md](Pilot-Agent) ·
+[packaging/agent/README.md](https://github.com/onixus/bsdm-proxy/blob/main/packaging/agent/README.md) ·
+[agent-contract.md](Agent-Contract).
+
+## Upgrade from 0.9.7
+
+No breaking API changes. Optional enablement:
+
+```bash
+# Multi-node agent store
+export AGENT_DEVICES_REDIS_URL=redis://redis:6379/0
+
+# OS proxy (on the endpoint)
+bsdm-agent --set-system-proxy
+
+# WebSocket policy (agent-spike)
+export AGENT_POLICY_WS=1
+```
+
+## Phase C lab status (#273)
+
+Lab Agent Contract path is **substantially complete**. Residual product work
+(out of this patch): MDM/GPO silent fleet install, notarized/signed store
+packages.
+
+**Note:** the `v0.9.8` commit failed Linux clippy in CI (`system_proxy`
+needless_return). Fixed in **v0.9.9** — prefer that tag for green CI.
+
+## Release tag
+
+```bash
+git tag -a v0.9.8 -m "BSDM-Proxy v0.9.8"
+git push origin v0.9.8
+```

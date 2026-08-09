@@ -2,7 +2,7 @@
 
 # Access Control Lists (ACL)
 
-> См. также: [оглавление документации](Home) · [пример правил](https://github.com/onixus/bsdm-proxy/blob/main/config/acl-rules.example.json) · [Agent Contract](Agent-Contract)
+> См. также: [оглавление документации](Documentation-Index) · [пример правил](https://github.com/onixus/bsdm-proxy/blob/main/config/acl-rules.example.json) · [Agent Contract](Agent-Contract)
 
 > ✅ **Статус реализации:** REST ACL CRUD + persist, Cache-Tag purge, hierarchy peer reload, upstream TLS reload и gRPC control mesh (`grpc` feature, см. [control-plane.md](Control-Plane-API)).
 

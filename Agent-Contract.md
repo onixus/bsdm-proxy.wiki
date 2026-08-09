@@ -20,7 +20,7 @@ policy and heartbeat endpoints.
   `POST /api/v1/agent/heartbeat`, `POST /api/v1/agent/events` (+ lab recent),
   `GET /api/v1/devices`, revoke.
 - Spike client: enroll (`--mtls` for CSR), policy, evaluate, events, heartbeat
-  ([pilot-agent.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/getting-started/pilot-agent.md)).
+  ([pilot-agent.md](Pilot-Agent)).
 - Optional transport: `CONTROL_MTLS_ENABLED` HTTPS port requiring client cert.
 - Policy push: long-poll `/policy/watch`, SSE `/policy/stream`, operator
   `POST /policy/push` (+ pinning reload notify).

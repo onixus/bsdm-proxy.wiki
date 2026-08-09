@@ -1,0 +1,16 @@
+<!-- Generated from the main repository. Edit the canonical docs file, not this Wiki page. -->
+
+# Архитектура и дизайн
+
+Фактическая архитектура, capacity planning и контракты компонентов.
+
+| Страница | Назначение |
+|---|---|
+| [Архитектура](Architecture-Overview) | Компоненты, request path и data flow. |
+| [Agent Contract](Agent-Contract) | Контракт взаимодействия локального агента. |
+| [Capacity planning](Capacity-Planning) | Формулы, пилотный профиль и масштабирование. |
+| [Performance tuning](Performance-Tuning) | Bench-профили и production tuning. |
+| [Hierarchical caching](Hierarchical-Caching) | L1/L2, ICP/HTCP и peer selection. |
+| [Структура репозитория](Codebase-Structure) | Cargo workspace и инфраструктурные каталоги. |
+
+Перед эксплуатацией сверяйте зрелость функций с [Project status](Project-Status).

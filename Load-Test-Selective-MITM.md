@@ -5,7 +5,7 @@
 Reproducible Hybrid pilot profile for ~100 concurrent users.
 
 **Related:** [Pilot deployment](Pilot-100-Users) ·
-[Pilot DNS](https://github.com/onixus/bsdm-proxy/blob/main/docs/getting-started/pilot-dns.md) ·
+[Pilot DNS](Pilot-DNS-Sinkhole) ·
 [`scripts/run-hybrid-load-test.sh`](https://github.com/onixus/bsdm-proxy/blob/main/scripts/run-hybrid-load-test.sh) ·
 results under [`load-test-results/`](https://github.com/onixus/bsdm-proxy/tree/main/docs/ops-and-dev/load-test-results).
 
@@ -27,7 +27,7 @@ This is a **pilot capacity probe**, not a vendor-grade SLA certification.
 |---|---|---|
 | **80%** | SNI / non-MITM HTTPS (or HTTP fallback) | `SNI_URL` (default `https://httpbin.org/get`) |
 | **15%** | Selective MITM candidate | `MITM_URL` (default `https://httpbin.org/anything/phishing`) |
-| **5%** | DNS sinkhole (UDP :5353) | `dig @DNS_HOST -p DNS_PORT DNS_QNAME` — smoke: [pilot-dns.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/getting-started/pilot-dns.md) |
+| **5%** | DNS sinkhole (UDP :5353) | `dig @DNS_HOST -p DNS_PORT DNS_QNAME` — smoke: [pilot-dns.md](Pilot-DNS-Sinkhole) |
 
 Percentages are client-side dice rolls (`PCT_SNI` / `PCT_MITM` / `PCT_DNS`).  
 Actual **policy** mix is read from Prometheus counters:
@@ -154,7 +154,7 @@ docs/ops-and-dev/load-test-results/<UTC-timestamp>.md
 docs/ops-and-dev/load-test-results/latest.md
 ```
 
-See [load-test-results/README.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/ops-and-dev/load-test-results/README.md).
+See [load-test-results/README.md](Load-Test-Results).
 
 ---
 

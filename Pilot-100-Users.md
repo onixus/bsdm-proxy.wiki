@@ -33,7 +33,7 @@ Issue tracking: **#270** (этот документ + compose), **#269** (load-t
 | L1 cache + spill | **Да** |
 | Kafka → cache-indexer → ClickHouse → Search API | **Да** (base compose) |
 | Prometheus / Grafana | **Да** |
-| DNS sinkhole (UDP) | **Да (day-1)** — сервис `dns-sinkhole` в base compose; host **:5353** (на macOS часто **:15353** — mDNS занимает 5353; см. [pilot-dns.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/getting-started/pilot-dns.md)) |
+| DNS sinkhole (UDP) | **Да (day-1)** — сервис `dns-sinkhole` в base compose; host **:5353** (на macOS часто **:15353** — mDNS занимает 5353; см. [pilot-dns.md](Pilot-DNS-Sinkhole)) |
 | Admin Console `/admin/` | **Да** — SPA встроена в proxy image (`ADMIN_CONSOLE_DIR=/opt/bsdm/admin-console`), URL `http://localhost:9090/admin/` |
 
 ## Что **не** входит (по умолчанию выключено)
@@ -80,18 +80,18 @@ curl -X POST http://127.0.0.1:9090/api/security/dlp \
 - [ ] Experimental profiles **не** указаны в команде запуска
 - [ ] Заданы `CONTROL_API_TOKEN`, `ACL_API_TOKEN`, `SEARCH_API_TOKEN` (не дефолтные пустые в проде)
 - [ ] `CONTROL_API_ALLOW_INSECURE` / `SEARCH_API_ALLOW_INSECURE` **не** `true` на пилоте
-- [ ] Control/metrics не торчат в internet (firewall / `METRICS_BIND` / private network) — см. [control-plane-security.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/ops-and-dev/control-plane-security.md)
+- [ ] Control/metrics не торчат в internet (firewall / `METRICS_BIND` / private network) — см. [control-plane-security.md](Control-Plane-Security)
 - [ ] `DLP_ENABLED=false` (default) — no post-start DLP wipe required
 - [ ] ACL persist: `ACL_RULES_PATH` указывает на **writable** path (каталог, не single-file `:ro` mount — иначе `*.tmp` Permission denied). Рекомендация: volume `/etc/bsdm-proxy` или `/var/lib/bsdm-proxy/acl-rules.json`
 - [ ] `CONFIG_ENV_PATH` (Settings → Apply) — writable path, не cwd `/` в контейнере
 - [ ] Admin Settings → **Reload from node** before Apply; Apply is a **delta** (won't dump form defaults over pilot paths). ACL file rewrite from Filtering checkboxes is **opt-in** — manage rules under **Policies**
-- [ ] Backup/restore drill once: `./scripts/drill-backup-restore.sh` (or CA-only with `SKIP_CLICKHOUSE=1`) — [backup-restore.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/ops-and-dev/backup-restore.md)
-- [ ] If auth is on: `BASIC_AUTH_USERS_FILE` mounted + `./scripts/run-auth-pilot-smoke.sh` green — [pilot-auth.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/getting-started/pilot-auth.md)
-- [ ] DNS: `./scripts/run-dns-pilot-smoke.sh` green (blocked.test / badsite.test / example.com) — [pilot-dns.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/getting-started/pilot-dns.md)
+- [ ] Backup/restore drill once: `./scripts/drill-backup-restore.sh` (or CA-only with `SKIP_CLICKHOUSE=1`) — [backup-restore.md](Backup-and-Restore)
+- [ ] If auth is on: `BASIC_AUTH_USERS_FILE` mounted + `./scripts/run-auth-pilot-smoke.sh` green — [pilot-auth.md](Pilot-Authentication)
+- [ ] DNS: `./scripts/run-dns-pilot-smoke.sh` green (blocked.test / badsite.test / example.com) — [pilot-dns.md](Pilot-DNS-Sinkhole)
 - [ ] Admin Console: primary nav only Hybrid pages; frozen routes show Frozen banner; mutations blocked without token (Settings → Console API)
-- [ ] Observability: Dashboard decision_source bar + Logs filter; optional alert-worker pilot pack ([pilot-alerts.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/getting-started/pilot-alerts.md))
-- [ ] Optional Phase C lab: `./scripts/run-agent-pilot-smoke.sh` green — [pilot-agent.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/getting-started/pilot-agent.md)
-- [ ] Optional day-2+ ML: `--profile ml` + `./scripts/run-ml-pilot-smoke.sh` — [pilot-ml.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/getting-started/pilot-ml.md)
+- [ ] Observability: Dashboard decision_source bar + Logs filter; optional alert-worker pilot pack ([pilot-alerts.md](Pilot-Alerts))
+- [ ] Optional Phase C lab: `./scripts/run-agent-pilot-smoke.sh` green — [pilot-agent.md](Pilot-Agent)
+- [ ] Optional day-2+ ML: `--profile ml` + `./scripts/run-ml-pilot-smoke.sh` — [pilot-ml.md](Pilot-ML)
 
 ### B. Hybrid path
 
@@ -116,7 +116,7 @@ curl -X POST http://127.0.0.1:9090/api/security/dlp \
 ### E. Out of scope explicit
 
 - [ ] ICAP / AWG / eBPF / WASM **не** включены
-- [ ] Agent UI / production multi-OS agent **не** требуется для pass (lab spike optional — [pilot-agent.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/getting-started/pilot-agent.md))
+- [ ] Agent UI / production multi-OS agent **не** требуется для pass (lab spike optional — [pilot-agent.md](Pilot-Agent))
 
 ---
 

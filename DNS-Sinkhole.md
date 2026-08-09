@@ -97,7 +97,7 @@ docker compose -f docker-compose.yml -f docker-compose.pilot.yml up -d --build d
 ./scripts/run-dns-pilot-smoke.sh
 ```
 
-Pilot day-1 runbook: [pilot-dns.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/getting-started/pilot-dns.md).
+Pilot day-1 runbook: [pilot-dns.md](Pilot-DNS-Sinkhole).
 
 ## Relation to proxy
 

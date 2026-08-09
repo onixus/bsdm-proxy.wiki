@@ -1,0 +1,53 @@
+<!-- Generated from the main repository. Edit the canonical docs file, not this Wiki page. -->
+
+# Release v0.9.7
+
+**Тип:** patch release (v0.9.7)  
+**Дата:** 2026-08-04  
+**База:** `main` (after v0.9.6)
+
+> Agent **RFC 6960 DER OCSP** and **gRPC policy** product path. Full notes:
+> [CHANGELOG.md](https://github.com/onixus/bsdm-proxy/blob/main/CHANGELOG.md).
+
+## Highlights (с v0.9.6)
+
+| Surface | Purpose |
+|---|---|
+| `POST /api/v1/agent/ocsp` | RFC 6960 DER OCSP (CA-signed ECDSA/RSA) |
+| `GET /api/v1/agent/ocsp?b64=` | Base64 GET form of OCSP request |
+| gRPC `GetAgentPolicy` | Pull current policy document |
+| gRPC `PushAgentPolicy` | Operator rebuild + notify |
+| gRPC `WatchAgentPolicy` | Server stream of policy publishes |
+
+JSON lab OCSP (`/ocsp/status`) and HTTP long-poll/SSE policy remain available.
+
+Guide: [pilot-agent.md](Pilot-Agent) ·
+[agent-contract.md](Agent-Contract) ·
+[control-plane-security.md](Control-Plane-Security).
+
+## Upgrade from 0.9.6
+
+No breaking changes.
+
+```bash
+# DER OCSP (public — no Bearer)
+curl -sS -X POST -H 'Content-Type: application/ocsp-request' \
+  --data-binary @ocsp-req.der \
+  http://127.0.0.1:9090/api/v1/agent/ocsp -o ocsp-resp.der
+
+# gRPC (build --features grpc)
+export CONTROL_GRPC_ENABLED=true
+export CONTROL_GRPC_BIND=127.0.0.1:50051
+```
+
+## Still reserved (#273)
+
+Lab productization after this tag is in **0.9.8** (WS push, OCSP stapling,
+multi-node Redis, multi-OS pilot install). Residual: MDM fleet packaging.
+
+## Release tag
+
+```bash
+git tag -a v0.9.7 -m "BSDM-Proxy v0.9.7"
+git push origin v0.9.7
+```

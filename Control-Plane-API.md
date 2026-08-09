@@ -14,12 +14,12 @@ Proxy serves one supported operator UI directly from the control origin:
 - `/` and legacy `/trust` paths return a permanent redirect to `/admin/`.
 
 Standalone Trust-UI is an experimental legacy reference and is not part of the
-default deployment. See [ADR 0006](https://github.com/onixus/bsdm-proxy/blob/main/docs/adr/0006-single-operator-console.md).
+default deployment. See [ADR 0006](ADR-0006-Single-Operator-Console).
 
 The Admin Console runs in read-only safety mode until an API token is attached
 for the current browser tab. This UI guard is defense in depth and does not
 replace backend tokens or network isolation. See
-[Admin Console security model](https://github.com/onixus/bsdm-proxy/blob/main/docs/features/admin-console-security.md).
+[Admin Console security model](Admin-Console-Security).
 
 ## Auth
 
@@ -39,7 +39,7 @@ non-public `/api/*` return **401**.
 intentionally unauthenticated for local monitoring. Health/ready stay open.
 
 Network policy, pilot checklist, and Search API rules:
-[control-plane-security.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/ops-and-dev/control-plane-security.md).
+[control-plane-security.md](Control-Plane-Security).
 
 ```bash
 curl -H "Authorization: Bearer $CONTROL_API_TOKEN" ...
@@ -198,7 +198,7 @@ The authenticated Control API exposes the live managed exception registry:
 
 Reload requires a JSON body containing non-empty `actor` and `reason` values.
 `PINNING_EXCEPTIONS_PATH` must be configured. See
-[Certificate Pinning Exceptions](https://github.com/onixus/bsdm-proxy/blob/main/docs/features/certificate-pinning.md) for the schema and safe
+[Certificate Pinning Exceptions](Certificate-Pinning-Exceptions) for the schema and safe
 change procedure.
 
 ## Upstream TLS (hot reload)

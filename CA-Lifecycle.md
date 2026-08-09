@@ -93,7 +93,7 @@ SKIP_CLICKHOUSE=1 ./scripts/drill-backup-restore.sh
 ```
 
 Analytics backup/restore (ClickHouse Native dumps) is documented in
-[backup-restore.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/ops-and-dev/backup-restore.md).
+[backup-restore.md](Backup-and-Restore).
 
 The drill creates a temporary initial CA, prepares and validates a new CA,
 confirms that a world-readable key is rejected, activates the new pair, verifies

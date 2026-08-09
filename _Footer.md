@@ -1,1 +1,3 @@
-Canonical source: [repository documentation](https://github.com/onixus/bsdm-proxy/tree/main/docs). Generated pages should not be edited directly.
+<!-- Generated from the main repository. Edit the canonical docs file, not this Wiki page. -->
+
+BSDM-Proxy `0.9.11` · [Canonical docs](https://github.com/onixus/bsdm-proxy/tree/main/docs) · [Wiki home](https://github.com/onixus/bsdm-proxy/wiki) · Generated pages should not be edited directly.

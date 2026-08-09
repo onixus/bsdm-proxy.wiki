@@ -30,7 +30,7 @@ Proxy (opt-in `THREAT_SCORE_ENABLED=true`) polls `/api/threat-scores` in backgro
 
 ## Quick start
 
-Pilot one-model path (UEBA, smoke, honesty): [pilot-ml.md](https://github.com/onixus/bsdm-proxy/blob/main/docs/getting-started/pilot-ml.md)
+Pilot one-model path (UEBA, smoke, honesty): [pilot-ml.md](Pilot-ML)
 · env pack [`config/pilot-ml.env.example`](https://github.com/onixus/bsdm-proxy/blob/main/config/pilot-ml.env.example).
 
 ```bash

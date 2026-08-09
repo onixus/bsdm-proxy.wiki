@@ -70,7 +70,7 @@ DEPLOYMENT_PROFILE=development POLICY_MODE=full-mitm ALLOW_FULL_MITM=true \
 `CACHE_CAPACITY` не умножается на `CACHE_SHARDS`.
 
 Безопасная процедура управления pinning-исключениями описана в
-[Certificate Pinning Exceptions](https://github.com/onixus/bsdm-proxy/blob/main/docs/features/certificate-pinning.md).
+[Certificate Pinning Exceptions](Certificate-Pinning-Exceptions).
 
 ## Redis L2
 
