@@ -2,7 +2,7 @@
 
 # История релизов
 
-Текущая версия workspace: **`0.9.11`**.
+Текущая версия workspace: **`0.9.12`**.
 
 > Release notes описывают состояние конкретного релиза. Для текущего
 > deployment используйте [Getting started](Getting-Started) и
@@ -10,6 +10,7 @@
 
 | Релиз | Назначение |
 |---|---|
+| [Release v0.9.12](Release-0.9.12) | Исторические release notes; не использовать как текущий runbook. |
 | [Release v0.9.11](Release-0.9.11) | Исторические release notes; не использовать как текущий runbook. |
 | [Release v0.9.10](Release-0.9.10) | Исторические release notes; не использовать как текущий runbook. |
 | [Release v0.9.9](Release-0.9.9) | Исторические release notes; не использовать как текущий runbook. |
