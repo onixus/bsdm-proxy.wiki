@@ -2,7 +2,7 @@
 
 # Access Control Lists (ACL)
 
-> См. также: [оглавление документации](Documentation-Index) · [пример правил](https://github.com/onixus/bsdm-proxy/blob/main/config/acl-rules.example.json) · [Agent Contract](Agent-Contract)
+> См. также: [оглавление документации](Documentation-Index) · [Policies в консоли](ACL-Admin-Console) · [пример правил](https://github.com/onixus/bsdm-proxy/blob/main/config/acl-rules.example.json) · [Agent Contract](Agent-Contract)
 
 > ✅ **Статус реализации:** REST ACL CRUD + persist, Cache-Tag purge, hierarchy peer reload, upstream TLS reload и gRPC control mesh (`grpc` feature, см. [control-plane.md](Control-Plane-API)).
 
@@ -108,10 +108,11 @@ Startup logs `TLS policy startup: … policy_mode=…`. Runtime: control API exp
 }
 ```
 
-**Supported categories:**
+**Supported categories:** ACL id, не имя папки UT1. `social_networks` → `social`, `filehosting` остаётся `filehosting`. Полный разбор консоли и каталога: [acl-console.md](ACL-Admin-Console).
+
 - `adult`, `gambling`, `violence`, `weapons`, `drugs`
 - `malware`, `phishing`, `spyware`
-- `hacking`, `redirector`, `tracker`
+- `hacking`, `redirector`, `tracker`, `social`, `filehosting`
 - Custom categories from categorization engine
 
 ### 5. Time-based Rules

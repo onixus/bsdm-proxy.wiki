@@ -10,7 +10,7 @@
 
 | Артефакт | Назначение |
 |---|---|
-| [`docker-compose.pilot.yml`](https://github.com/onixus/bsdm-proxy/blob/main/docker-compose.pilot.yml) | Hybrid defaults + resource caps + 5-day retention |
+| [`deploy/compose/docker-compose.pilot.yml`](https://github.com/onixus/bsdm-proxy/blob/main/deploy/compose/docker-compose.pilot.yml) | Hybrid defaults + resource caps + 5-day retention |
 | [Load-test profile](Load-Test-Selective-MITM) | 100-user Hybrid нагрузка (#269) |
 | [CA lifecycle](CA-Lifecycle) | Выпуск / ротация MITM CA |
 | [Project status](Project-Status) | Зрелость функций |
@@ -31,6 +31,7 @@ Issue tracking: **#270** (этот документ + compose), **#269** (load-t
 | Auth (Basic/LDAP/…) | **Опционально** (`AUTH_ENABLED`) |
 | Categorization / UT1 | **Опционально** (включать после подготовки feeds) |
 | L1 cache + spill | **Да** |
+| Redis L2 (`redis:7.4`, `REDIS_L2_ENABLED`) | **Да** (pilot overlay; `maxmemory 512mb`, `allkeys-lfu`) |
 | Kafka → cache-indexer → ClickHouse → Search API | **Да** (base compose) |
 | Prometheus / Grafana | **Да** |
 | DNS sinkhole (UDP) | **Да (day-1)** — сервис `dns-sinkhole` в base compose; host **:5353** (на macOS часто **:15353** — mDNS занимает 5353; см. [pilot-dns.md](Pilot-DNS-Sinkhole)) |
@@ -72,7 +73,8 @@ curl -X POST http://127.0.0.1:9090/api/security/dlp \
 
 ### A. Stand-up
 
-- [ ] `docker compose -f docker-compose.yml -f docker-compose.pilot.yml up -d --build` поднимает proxy, kafka, clickhouse, cache-indexer, prometheus, grafana, dns-sinkhole
+- [ ] `docker compose -f docker-compose.yml -f deploy/compose/docker-compose.pilot.yml up -d --build` поднимает proxy, redis, kafka, clickhouse, cache-indexer, prometheus, grafana, dns-sinkhole
+- [ ] Redis healthy (`redis-cli -h 127.0.0.1 ping` inside the `redis` service) and proxy log `Redis L2 cache enabled`
 - [ ] `GET :9090/health` и `GET :9090/ready` → ok
 - [ ] `GET :9090/admin/` → Admin Console SPA (встроена в image)
 - [ ] `GET :8080/health` (indexer) → ok; Search API: `GET :8080/api/search?limit=1` с `Authorization: Bearer $SEARCH_API_TOKEN`
@@ -159,7 +161,7 @@ curl -X POST http://127.0.0.1:9090/api/security/dlp \
 
 ## Compose override
 
-[`docker-compose.pilot.yml`](https://github.com/onixus/bsdm-proxy/blob/main/docker-compose.pilot.yml) задаёт:
+[`deploy/compose/docker-compose.pilot.yml`](https://github.com/onixus/bsdm-proxy/blob/main/deploy/compose/docker-compose.pilot.yml) задаёт:
 
 - Hybrid: `POLICY_MODE=selective-mitm`, `MITM_CATEGORIES`, production profile
 - ACL on by default; auth/categorization off until configured
@@ -181,7 +183,7 @@ export SEARCH_API_TOKEN="$(openssl rand -hex 16)"
 ./scripts/gen-ca.sh
 docker compose \
   -f docker-compose.yml \
-  -f docker-compose.pilot.yml \
+  -f deploy/compose/docker-compose.pilot.yml \
   up -d --build
 ```
 
@@ -235,7 +237,7 @@ volume. Для уже инициализированного ClickHouse прим
 ## Запуск и smoke
 
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.pilot.yml ps
+docker compose -f docker-compose.yml -f deploy/compose/docker-compose.pilot.yml ps
 
 curl -fsS http://127.0.0.1:9090/health
 curl -fsS http://127.0.0.1:9090/ready
@@ -258,7 +260,7 @@ export ALERT_WEBHOOK_URL='https://siem.example.invalid/bsdm'
 export ML_MODEL='ueba_zscore_v0'
 docker compose \
   -f docker-compose.yml \
-  -f docker-compose.pilot.yml \
+  -f deploy/compose/docker-compose.pilot.yml \
   --profile alerts --profile ml \
   up -d --build
 ```

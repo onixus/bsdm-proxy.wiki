@@ -67,8 +67,8 @@ RUST_LOG=info,bsdm_proxy::icp=debug,bsdm_proxy::hierarchy=debug
 | [packaging/config/bsdm-proxy.env.example](https://github.com/onixus/bsdm-proxy/blob/main/packaging/config/bsdm-proxy.env.example) | `info,bsdm_proxy=info` |
 | [packaging/config/cache-indexer.env.example](https://github.com/onixus/bsdm-proxy/blob/main/packaging/config/cache-indexer.env.example) | `info,cache_indexer=info` |
 | [docker-compose.yml](https://github.com/onixus/bsdm-proxy/blob/main/docker-compose.yml) | `info,bsdm_proxy=debug` / `info,cache_indexer=debug` |
-| [docker-compose.hierarchy.yml](https://github.com/onixus/bsdm-proxy/blob/main/docker-compose.hierarchy.yml) | `info,bsdm_proxy=info` |
-| [docker-compose.test.yml](https://github.com/onixus/bsdm-proxy/blob/main/docker-compose.test.yml) | `warn` |
+| [deploy/compose/docker-compose.hierarchy.yml](https://github.com/onixus/bsdm-proxy/blob/main/deploy/compose/docker-compose.hierarchy.yml) | `info,bsdm_proxy=info` |
+| [deploy/compose/docker-compose.test.yml](https://github.com/onixus/bsdm-proxy/blob/main/deploy/compose/docker-compose.test.yml) | `warn` |
 | [proxy/src/main.rs](https://github.com/onixus/bsdm-proxy/blob/main/proxy/src/main.rs) | init + fallback |
 | [cache-indexer/src/main.rs](https://github.com/onixus/bsdm-proxy/blob/main/cache-indexer/src/main.rs) | init + fallback |
 

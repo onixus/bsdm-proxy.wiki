@@ -44,6 +44,7 @@
 |---|---|
 | [Authentication](Authentication) | Basic/OIDC — основной; LDAP/NTLM/Kerberos — beta |
 | [ACL](ACL-Policy) | основной |
+| [ACL в Admin Console](ACL-Admin-Console) | Policies: категории vs домены |
 | [Categorization](Domain-Categorization) | основной/beta по источнику |
 | [Control plane](Control-Plane-API) | REST — основной; gRPC — beta |
 | [Certificate Pinning exceptions](Certificate-Pinning-Exceptions) | Управляемый bypass-реестр, reload и аудит |

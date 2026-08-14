@@ -16,5 +16,13 @@
 | [Semantic cache](AI-Semantic-Cache) | Exact и vector near-hit cache. |
 | [WASM plugins](WASM-Plugins) | Замороженный experimental extension path. |
 | [ICAP inspection](ICAP-Inspection) | Замороженный REQMOD/RESPMOD adapter. |
+| [Политики в Admin Console](ACL-Admin-Console) | Живой CRUD ACL на порту метрик. |
+| [TI architecture](Threat-Intelligence-Architecture) | Архитектура модуля threat intelligence: ingestion и enforcement. |
+| [TI integration](Threat-Intelligence-Integration) | Встраивание IOC-фидов в pipeline фильтрации. |
+| [DNS RPZ platform (plan)](DNS-RPZ-Platform-Plan) | Проектный план платформы DNS-блокировок по IOC-фидам. |
+| [RPZ deployment (plan)](RPZ-Deployment-Plan) | План развёртывания DNS RPZ-блокировок. |
+| [TI collector agent (spec)](Threat-Intelligence-Collector-Agent) | Спецификация агента сбора и нормализации phishing IOC. |
+| [TI agent backlog](Threat-Intelligence-Agent-Backlog) | Бэклог автоматизации TI-пайплайна; не статус готовности. |
+| [TI roadmap](Threat-Intelligence-Roadmap) | Планы развития TI-контура; не подтверждение готовности. |
 
 Перед эксплуатацией сверяйте зрелость функций с [Project status](Project-Status).
