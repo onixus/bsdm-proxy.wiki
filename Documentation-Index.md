@@ -51,6 +51,7 @@
 | [Admin Console security](Admin-Console-Security) | Trust boundaries и mutation token gate |
 | [Semantic cache](AI-Semantic-Cache) | beta |
 | [DNS sinkhole, DoH, DoT](DNS-Sinkhole) | основной |
+| [Threat intel collector](Threat-Intelligence-Collector) | experimental |
 | [WASM plugins](WASM-Plugins) | experimental |
 | [ICAP](ICAP-Inspection) | experimental |
 

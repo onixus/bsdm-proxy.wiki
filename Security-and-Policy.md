@@ -10,6 +10,7 @@
 | [ACL](ACL-Policy) | Правила доступа, reload и persist. |
 | [Categorization](Domain-Categorization) | UT1, локальные и online threat feeds. |
 | [Certificate pinning](Certificate-Pinning-Exceptions) | Управляемые MITM bypass-исключения. |
+| [TI collector](Threat-Intelligence-Collector) | Сбор IOC-фидов: плагины источников, расписание, метрики. |
 | [Control plane API](Control-Plane-API) | REST/gRPC endpoints и auth model. |
 | [Admin Console security](Admin-Console-Security) | Trust boundaries и mutation token gate. |
 | [DNS sinkhole](DNS-Sinkhole) | RPZ filtering, UDP, DoH и DoT. |
