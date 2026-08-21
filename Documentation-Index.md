@@ -88,7 +88,7 @@
 - [ADR 0005: Local policy agent](ADR-0005-Local-Policy-Agent-vs-Tunnel-First)
 - [ADR 0006: One supported operator console](ADR-0006-Single-Operator-Console)
 - [Roadmap](Roadmap)
-- [Latest release notes (v0.9.11)](Release-0.9.11)
+- [Latest release notes (v0.9.13)](Release-0.9.13)
 - [Release history](https://github.com/onixus/bsdm-proxy/tree/main/docs/releases)
 
 Исторические release notes сохраняют версии и ограничения соответствующего
