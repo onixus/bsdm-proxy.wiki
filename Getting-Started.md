@@ -14,6 +14,8 @@
 | [Pilot ML](Pilot-ML) | Одна ML-модель, write-back и smoke test. |
 | [Pilot agent](Pilot-Agent) | Phase C agent spike и lab-приёмка. |
 | [Agent fleet](Pilot-Agent-Fleet) | MDM/GPO/Jamf packaging scaffolding. |
+| [BSDM Connect Client](Bsdm-Connect-Client) | Альтернативный клиент на Rust для AmneziaWG и BSDM. |
+| [Split Routing & Agent UI](Agent-UI-and-Split-Routing) | Локальное разграничение маршрутов по доменам, PAC и мобильный UI. |
 | [Lite mode](Lite-Mode) | Proxy и SQLite без Kafka/ClickHouse. |
 | [Troubleshooting](Troubleshooting-and-FAQ) | Типовые ошибки запуска и диагностика. |
 

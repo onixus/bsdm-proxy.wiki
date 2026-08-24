@@ -21,6 +21,8 @@
 | [Pilot ML](Pilot-ML) | Одна модель, write-back и smoke test |
 | [Pilot agent](Pilot-Agent) | Phase C lab spike и приёмка |
 | [Agent fleet](Pilot-Agent-Fleet) | MDM/GPO/Jamf packaging scaffolding |
+| [BSDM Connect Client](Bsdm-Connect-Client) | Альтернативный клиент на Rust для AmneziaWG и BSDM |
+| [Split Routing & Agent UI](Agent-UI-and-Split-Routing) | Разграничение маршрутов по доменам, PAC и мобильный UI |
 | [Hybrid load-test profile](Load-Test-Selective-MITM) | 100-user SNI/MITM/DNS probe + results archive (#269) |
 | [Control plane security](Control-Plane-Security) | Tokens, bind, network policy for pilot (#271) |
 | [Backup & restore](Backup-and-Restore) | ClickHouse dumps + CA archive rollback drill |
