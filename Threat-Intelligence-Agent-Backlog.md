@@ -35,12 +35,14 @@ Sources:
 
 ## TASK-TI-002 IOC Storage
 
+**Status: implemented** — `threat_intel::storage::SqliteStorage`, SQLite persistence with indexes, TTL expiration and run history.
+
 Implement database layer.
 
 Support:
 
-- PostgreSQL
-- SQLite
+- SQLite (bundled WAL)
+- PostgreSQL (planned)
 
 Entities:
 
@@ -51,6 +53,8 @@ Entities:
 ---
 
 ## TASK-TI-003 IOC Normalization
+
+**Status: implemented** — `threat_intel::normalizer`, canonical URL formatting, FQDN extraction, Punycode handling, and bogon IP filtering.
 
 Implement:
 
@@ -66,6 +70,8 @@ Implement:
 
 ## TASK-TI-010 Confidence Scoring
 
+**Status: implemented** — `threat_intel::scorer`, weighted calculation with multi-source correlation bonus, tag bonuses, and freshness decay.
+
 Implement scoring engine:
 
 - source reputation
@@ -79,6 +85,8 @@ Implement scoring engine:
 
 ## TASK-TI-020 ACL Integration
 
+**Status: implemented** — `threat_intel::rpz::export_proxy_acl_feed`, structured JSON threat lists for Proxy policy engine.
+
 Integrate IOC decisions into BSDM Proxy policies.
 
 Support:
@@ -90,6 +98,8 @@ Support:
 ---
 
 ## TASK-TI-021 DNS RPZ Generator
+
+**Status: implemented** — `threat_intel::rpz::write_rpz_file`, automated standards-compliant DNS RPZ zone compilation for `dns-sinkhole`.
 
 Implement:
 
@@ -104,6 +114,8 @@ Implement:
 
 ## TASK-TI-030 SIEM Integration
 
+**Status: implemented** — `threat_intel::siem`, event formatting for CEF (ArcSight/QRadar/Sentinel), ECS JSON (Elastic), and Syslog RFC 5424.
+
 Support:
 
 - events
@@ -113,6 +125,8 @@ Support:
 ---
 
 ## TASK-TI-031 SOAR Integration
+
+**Status: implemented** — `threat_intel::soar`, automated response API (`/api/v1/soar/block`, `/api/v1/soar/unblock`, `/api/v1/soar/investigate`) with real-time containment and audit.
 
 Support automated response:
 
@@ -125,6 +139,8 @@ Support automated response:
 # Phase 5 - AI Enhancement
 
 ## TASK-TI-040 ML Reputation Model
+
+**Status: implemented** — `threat_intel::ml_reputation`, visual homoglyph / Unicode confusable normalization, Damerau-Levenshtein brand distance, keyword stacking and subdomain deception detection (`/api/v1/ml/reputation`).
 
 Implement:
 
