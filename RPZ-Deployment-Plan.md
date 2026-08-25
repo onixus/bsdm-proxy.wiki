@@ -2,9 +2,19 @@
 
 # RPZ Deployment Plan
 
+> **Shadow Mode is the current posture.** BSDM-Proxy performs threat
+> *monitoring* from these feeds; enforcement is in development and is off by
+> default (`TI_ENFORCEMENT_MODE=shadow`). Everything described below as blocking
+> or enforcement is the target design and may only be enabled per installation
+> under the transition criteria in
+> [ADR 0008](Adr-0008-Threat-Intel-Shadow-Mode).
+
 ## Purpose
 
 Deploy DNS Response Policy Zone blocking based on BSDM Proxy Threat Intelligence.
+Publishing a generated zone **is** the enforcement step: it is not part of the
+default deployment and requires the ADR 0008 transition criteria plus a signed
+go/no-go record ([pilot-go-no-go-template.md](Ops-And-Dev-Pilot-Go-No-Go-Template)).
 
 ## Components
 

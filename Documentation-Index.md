@@ -53,7 +53,7 @@
 | [Admin Console security](Admin-Console-Security) | Trust boundaries и mutation token gate |
 | [Semantic cache](AI-Semantic-Cache) | beta |
 | [DNS sinkhole, DoH, DoT](DNS-Sinkhole) | основной |
-| [Threat intel collector](Threat-Intelligence-Collector) | experimental |
+| [Threat intel collector](Threat-Intelligence-Collector) | beta — мониторинг в Shadow Mode, без блокировки |
 | [WASM plugins](WASM-Plugins) | experimental |
 | [ICAP](ICAP-Inspection) | experimental |
 
@@ -72,6 +72,7 @@
 | [Kubernetes](Kubernetes-Deployment) | Helm и разделение data/analytics plane |
 | [Control plane security](Control-Plane-Security) | Tokens, bind и network policy |
 | [Backup & restore](Backup-and-Restore) | ClickHouse и MITM CA rollback drill |
+| [Pilot go / no-go](Ops-And-Dev-Pilot-Go-No-Go-Template) | Шаблон решения по итогам 4-й недели пилота |
 | [CA lifecycle](CA-Lifecycle) | Выпуск, ротация и отзыв CA |
 | [Hybrid load test](Load-Test-Selective-MITM) | Selective MITM, DNS и auth workload |
 | [Load-test results](Load-Test-Results) | Хранение и интерпретация отчётов |
@@ -89,6 +90,8 @@
 - [ADR 0004: DNS sinkhole](ADR-0004-DNS-Sinkhole-Sidecar)
 - [ADR 0005: Local policy agent](ADR-0005-Local-Policy-Agent-vs-Tunnel-First)
 - [ADR 0006: One supported operator console](ADR-0006-Single-Operator-Console)
+- [ADR 0007: Safe selective MITM & circuit breaker](Adr-0007-Mitm-Circuit-Breaker)
+- [ADR 0008: Threat Intelligence Shadow Mode](Adr-0008-Threat-Intel-Shadow-Mode)
 - [Roadmap](Roadmap)
 - [Latest release notes (v0.9.13)](Release-0.9.13)
 - [Release history](https://github.com/onixus/bsdm-proxy/tree/main/docs/releases)

@@ -2,6 +2,13 @@
 
 # DNS RPZ Threat Intelligence Platform
 
+> **Shadow Mode is the current posture.** BSDM-Proxy performs threat
+> *monitoring* from these feeds; enforcement is in development and is off by
+> default (`TI_ENFORCEMENT_MODE=shadow`). Everything described below as blocking
+> or enforcement is the target design and may only be enabled per installation
+> under the transition criteria in
+> [ADR 0008](Adr-0008-Threat-Intel-Shadow-Mode).
+
 ## Purpose
 
 Automatic DNS blocking platform based on Threat Intelligence IOC feeds.

@@ -17,5 +17,6 @@
 | [Kubernetes](Kubernetes-Deployment) | Helm и разделение data/analytics plane. |
 | [Разработка](Development-Guide) | Build, test и release workflow. |
 | [Лицензирование](Licensing) | Third-party components и audit notes. |
+| [Pilot go / no-go decision record (template)](Ops-And-Dev-Pilot-Go-No-Go-Template) | Автоматически включённый документ; добавьте курируемое описание в PAGES. |
 
 Перед эксплуатацией сверяйте зрелость функций с [Project status](Project-Status).

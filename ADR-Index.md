@@ -13,5 +13,6 @@
 | [ADR 0005: Local policy agent](ADR-0005-Local-Policy-Agent-vs-Tunnel-First) | Agent vs tunnel-first architecture. |
 | [ADR 0006: Single operator console](ADR-0006-Single-Operator-Console) | Единая поддерживаемая консоль оператора. |
 | [ADR 0007: Safe Selective MITM & Circuit Breaker for Certificate Pinning](Adr-0007-Mitm-Circuit-Breaker) | Автоматически включённый документ; добавьте курируемое описание в PAGES. |
+| [ADR 0008: Threat Intelligence Shadow Mode before enforcement](Adr-0008-Threat-Intel-Shadow-Mode) | Автоматически включённый документ; добавьте курируемое описание в PAGES. |
 
 Перед эксплуатацией сверяйте зрелость функций с [Project status](Project-Status).
