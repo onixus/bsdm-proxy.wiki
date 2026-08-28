@@ -12,7 +12,7 @@
 | [ADR 0004: DNS sidecar](ADR-0004-DNS-Sinkhole-Sidecar) | Отдельный DNS first hop. |
 | [ADR 0005: Local policy agent](ADR-0005-Local-Policy-Agent-vs-Tunnel-First) | Agent vs tunnel-first architecture. |
 | [ADR 0006: Single operator console](ADR-0006-Single-Operator-Console) | Единая поддерживаемая консоль оператора. |
-| [ADR 0007: Safe Selective MITM & Circuit Breaker for Certificate Pinning](Adr-0007-Mitm-Circuit-Breaker) | Автоматически включённый документ; добавьте курируемое описание в PAGES. |
-| [ADR 0008: Threat Intelligence Shadow Mode before enforcement](Adr-0008-Threat-Intel-Shadow-Mode) | Автоматически включённый документ; добавьте курируемое описание в PAGES. |
+| [ADR 0007: MITM circuit breaker](ADR-0007-MITM-Circuit-Breaker) | Безопасный selective MITM, circuit breaker и bypass при pinning. |
+| [ADR 0008: TI Shadow Mode](ADR-0008-Threat-Intel-Shadow-Mode) | Threat Intelligence по умолчанию только наблюдает (shadow mode). |
 
 Перед эксплуатацией сверяйте зрелость функций с [Project status](Project-Status).

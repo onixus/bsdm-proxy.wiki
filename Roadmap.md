@@ -14,7 +14,7 @@ Roadmap определяет порядок работ в рамках стра�
 2. **SNI (ClientHello) — контроль до расшифровки**: применение правил (Allow/Deny/Redirect) без терминирования TLS.
 3. **Selective MITM — селективная расшифровка**: расшифровка HTTPS применяется исключительно для целевых категорий высокого риска (`MITM_CATEGORIES`).
 4. **Local Agent — фильтрация на устройствах**: исполнение правил на эндпоинтах пользователя (On-Device SWG) вместо централизованного туннелирования.
-5. **Threat Intelligence — мониторинг угроз в режиме Shadow**: автоматический сбор и актуализация IOC-индикаторов (фишинг, вредоносное ПО). Enforcement для DNS RPZ и прокси-политик — в разработке и выключен по умолчанию (`TI_ENFORCEMENT_MODE=shadow`, [ADR 0008](Adr-0008-Threat-Intel-Shadow-Mode)).
+5. **Threat Intelligence — мониторинг угроз в режиме Shadow**: автоматический сбор и актуализация IOC-индикаторов (фишинг, вредоносное ПО). Enforcement для DNS RPZ и прокси-политик — в разработке и выключен по умолчанию (`TI_ENFORCEMENT_MODE=shadow`, [ADR 0008](ADR-0008-Threat-Intel-Shadow-Mode)).
 
 ---
 
@@ -68,7 +68,7 @@ Roadmap определяет порядок работ в рамках стра�
 
 > Все артефакты ниже реализованы как **генерация и наблюдение**. Применение их для
 > блокировки трафика выключено по умолчанию и допускается только по критериям
-> перехода из [ADR 0008](Adr-0008-Threat-Intel-Shadow-Mode).
+> перехода из [ADR 0008](ADR-0008-Threat-Intel-Shadow-Mode).
 
 - [x] **Threat intelligence feed collector** (`threat-intel`, TASK-TI-001) — сбор OpenPhish, PhishStats, Phishing.Database и URLhaus по расписанию, retry/backoff, дедупликация, метрики на `:8093/metrics`, JSONL-снапшоты + `report.json`, Compose profile и Helm toggle ([threat-intel-collector.md](Threat-Intelligence-Collector)).
 - [x] **IOC storage & SQLite persistence** (TASK-TI-002) — структурированное хранение индикаторов (`SqliteStorage`, `indicators`, `sources`, `collection_history`), дедупликация, TTL-экспирация и индексы.

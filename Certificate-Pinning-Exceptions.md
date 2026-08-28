@@ -75,7 +75,7 @@ audit record cannot be persisted, the live registry is not replaced.
 
 ## MITM circuit breaker: detection and operator reset
 
-The circuit breaker ([ADR 0007](Adr-0007-Mitm-Circuit-Breaker),
+The circuit breaker ([ADR 0007](ADR-0007-MITM-Circuit-Breaker),
 `proxy/src/mitm_breaker.rs`) trips automatically when the TLS failure rate for a
 domain crosses the configured threshold, and keeps that domain on blind
 `CONNECT` until an operator resets it (with the default

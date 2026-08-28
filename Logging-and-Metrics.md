@@ -126,7 +126,7 @@ bsdm_proxy_policy_decision_source_total{source="pinning-bypass"} 14
 
 ### Threat Intelligence: Shadow Mode
 
-TI работает в режиме наблюдения ([ADR 0008](Adr-0008-Threat-Intel-Shadow-Mode)):
+TI работает в режиме наблюдения ([ADR 0008](ADR-0008-Threat-Intel-Shadow-Mode)):
 совпадение трафика с IOC **не** меняет allow/deny решение, а помечает событие.
 
 | Сигнал | Где |

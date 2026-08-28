@@ -53,7 +53,7 @@ DEPLOYMENT_PROFILE=development POLICY_MODE=full-mitm ALLOW_FULL_MITM=true \
 ## MITM circuit breaker
 
 Автоматический перевод домена на blind `CONNECT` при росте доли ошибок TLS
-(`proxy/src/mitm_breaker.rs`, [ADR 0007](Adr-0007-Mitm-Circuit-Breaker)).
+(`proxy/src/mitm_breaker.rs`, [ADR 0007](ADR-0007-MITM-Circuit-Breaker)).
 
 | Переменная | Default | Назначение |
 |---|---:|---|
@@ -93,7 +93,7 @@ DEPLOYMENT_PROFILE=development POLICY_MODE=full-mitm ALLOW_FULL_MITM=true \
 ## Threat intel shadow matching (proxy)
 
 Наблюдение за совпадениями трафика с IOC без блокировки (`proxy/src/ti_shadow.rs`,
-[ADR 0008](Adr-0008-Threat-Intel-Shadow-Mode)). Proxy читает **только**
+[ADR 0008](ADR-0008-Threat-Intel-Shadow-Mode)). Proxy читает **только**
 shadow-выгрузку коллектора и никогда не меняет allow/deny решение.
 
 | Переменная | Default | Назначение |
@@ -397,7 +397,7 @@ fallback-зону — иначе неверный `DNS_SINKHOLE_ZONE_PATH` ти�
 
 > **Shadow Mode по умолчанию.** Модуль ведёт мониторинг угроз; блокировка по фидам
 > требует явного `TI_ENFORCEMENT_MODE=enforce` и критериев перехода из
-> [ADR 0008](Adr-0008-Threat-Intel-Shadow-Mode).
+> [ADR 0008](ADR-0008-Threat-Intel-Shadow-Mode).
 
 | Переменная | Default |
 |---|---|
@@ -427,7 +427,7 @@ fallback-зону — иначе неверный `DNS_SINKHOLE_ZONE_PATH` ти�
 
 Полный пример: `packaging/config/threat-intel.env.example`. Подробнее:
 [Threat intel collector](Threat-Intelligence-Collector) ·
-[ADR 0008](Adr-0008-Threat-Intel-Shadow-Mode).
+[ADR 0008](ADR-0008-Threat-Intel-Shadow-Mode).
 
 ### Admin/SOAR API коллектора: доступ и аудит
 
@@ -519,9 +519,7 @@ Reverse/OIDC считается experimental и не является production
 
 ### DLP/CASB
 
-Отдельного `DLP_ENABLED` сейчас нет. Patterns и LLM domains управляются через
-experimental control API. Пилот без DLP требует явного выключателя или пустого
-набора паттернов.
+Native сигнатурный DLP управляется параметром `DLP_ENABLED` (по умолчанию `false` / unset — встроенные паттерны не загружаются и сканирование тела отключено). Для включения задайте `DLP_ENABLED=true`. Паттерны и LLM-домены также управляются в runtime через experimental control API (`POST /api/security/dlp`, передача `[]` очищает паттерны). Состояние в памяти не персистится между перезапусками.
 
 ### gRPC control plane
 

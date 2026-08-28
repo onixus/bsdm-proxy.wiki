@@ -6,7 +6,7 @@
 > feeds are observed, not enforced: `TI_ENFORCEMENT_MODE=shadow` is the default
 > posture and blocking on feed content requires an explicit `enforce` decision
 > under the transition criteria of
-> [ADR 0008](Adr-0008-Threat-Intel-Shadow-Mode).
+> [ADR 0008](ADR-0008-Threat-Intel-Shadow-Mode).
 
 The `threat-intel` worker ingests phishing/malware IOC feeds on a schedule,
 normalizes and scores indicators, persists them into SQLite with TTL management (`TI_SQLITE_PATH`),

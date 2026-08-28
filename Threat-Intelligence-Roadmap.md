@@ -5,7 +5,7 @@
 > **Shadow Mode is the current default posture.** BSDM-Proxy performs threat
 > *monitoring* from these feeds; direct automated blocking requires explicit
 > operator configuration (`TI_ENFORCEMENT_MODE=enforce`) under the transition criteria in
-> [ADR 0008](Adr-0008-Threat-Intel-Shadow-Mode).
+> [ADR 0008](ADR-0008-Threat-Intel-Shadow-Mode).
 
 ## Phase 1 - MVP & Ingestion
 

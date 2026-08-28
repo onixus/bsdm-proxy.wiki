@@ -15,8 +15,8 @@ room. Empty or "not measured" cells count as **fail**.
 [Load-test results](Load-Test-Results) ·
 [Backup & restore](Backup-and-Restore) ·
 [CA lifecycle](CA-Lifecycle) ·
-[ADR 0007: MITM circuit breaker](Adr-0007-Mitm-Circuit-Breaker) ·
-[ADR 0008: TI Shadow Mode](Adr-0008-Threat-Intel-Shadow-Mode) ·
+[ADR 0007: MITM circuit breaker](ADR-0007-MITM-Circuit-Breaker) ·
+[ADR 0008: TI Shadow Mode](ADR-0008-Threat-Intel-Shadow-Mode) ·
 [Project status](Project-Status)
 
 ---
@@ -87,7 +87,7 @@ List every incident with date, impact, root cause and fix status in section 6.
 ### 2.4 Threat Intelligence false positives (shadow)
 
 TI runs in **Shadow Mode** during the pilot — it observes and does not block
-([ADR 0008](Adr-0008-Threat-Intel-Shadow-Mode)). The purpose of this block
+([ADR 0008](ADR-0008-Threat-Intel-Shadow-Mode)). The purpose of this block
 is to decide whether enforcement may ever be considered, **not** to gate the
 pilot on blocking quality.
 
@@ -165,7 +165,7 @@ Do not improvise. Use the existing runbooks in this order:
    sinkhole (`:5353`); confirm direct egress works.
 2. **Stop enforcement components** before touching data: proxy, then
    `dns-sinkhole`. TI needs no action if it stayed in shadow
-   ([ADR 0008](Adr-0008-Threat-Intel-Shadow-Mode) rollback section);
+   ([ADR 0008](ADR-0008-Threat-Intel-Shadow-Mode) rollback section);
    if enforcement was ever enabled, set `TI_ENFORCEMENT_MODE=shadow` and restore
    the previous zone serial.
 3. **CA**: if the incident involved TLS interception or a rotation, follow
