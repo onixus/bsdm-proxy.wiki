@@ -17,6 +17,7 @@
 | [Kubernetes](Kubernetes-Deployment) | Helm и разделение data/analytics plane. |
 | [Разработка](Development-Guide) | Build, test и release workflow. |
 | [Лицензирование](Licensing) | Third-party components и audit notes. |
+| [Pilot Drills Runbook & Execution Record (Issue #329)](Ops-And-Dev-Pilot-Drills-Runbook) | Автоматически включённый документ; добавьте курируемое описание в PAGES. |
 | [Pilot go / no-go decision record (template)](Ops-And-Dev-Pilot-Go-No-Go-Template) | Автоматически включённый документ; добавьте курируемое описание в PAGES. |
 
 Перед эксплуатацией сверяйте зрелость функций с [Project status](Project-Status).
