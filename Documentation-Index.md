@@ -93,7 +93,7 @@
 - [ADR 0007: Safe selective MITM & circuit breaker](ADR-0007-MITM-Circuit-Breaker)
 - [ADR 0008: Threat Intelligence Shadow Mode](ADR-0008-Threat-Intel-Shadow-Mode)
 - [Roadmap](Roadmap)
-- [Latest release notes (v0.9.13)](Release-0.9.13)
+- [Latest release notes (v0.9.14)](Release-0.9.14)
 - [Release history](https://github.com/onixus/bsdm-proxy/tree/main/docs/releases)
 
 Исторические release notes сохраняют версии и ограничения соответствующего
