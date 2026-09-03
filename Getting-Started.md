@@ -18,5 +18,6 @@
 | [Split Routing & Agent UI](Agent-UI-and-Split-Routing) | Локальное разграничение маршрутов по доменам, PAC и мобильный UI. |
 | [Lite mode](Lite-Mode) | Proxy и SQLite без Kafka/ClickHouse. |
 | [Troubleshooting](Troubleshooting-and-FAQ) | Типовые ошибки запуска и диагностика. |
+| [Пилот: Threat Intelligence в режиме Shadow (Hybrid Profile)](Getting-Started-Pilot-Threat-Intel) | Автоматически включённый документ; добавьте курируемое описание в PAGES. |
 
 Перед эксплуатацией сверяйте зрелость функций с [Project status](Project-Status).
