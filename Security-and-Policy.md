@@ -25,5 +25,6 @@
 | [TI collector agent (spec)](Threat-Intelligence-Collector-Agent) | Спецификация агента сбора и нормализации phishing IOC. |
 | [TI agent backlog](Threat-Intelligence-Agent-Backlog) | Бэклог автоматизации TI-пайплайна; не статус готовности. |
 | [TI roadmap](Threat-Intelligence-Roadmap) | Планы развития TI-контура; не подтверждение готовности. |
+| [eBPF / XDP kernel packet filter (lab)](Features-Ebpf-Xdp) | Автоматически включённый документ; добавьте курируемое описание в PAGES. |
 
 Перед эксплуатацией сверяйте зрелость функций с [Project status](Project-Status).

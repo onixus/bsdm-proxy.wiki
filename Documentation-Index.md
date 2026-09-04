@@ -54,8 +54,9 @@
 | [Semantic cache](AI-Semantic-Cache) | beta |
 | [DNS sinkhole, DoH, DoT](DNS-Sinkhole) | основной |
 | [Threat intel collector](Threat-Intelligence-Collector) | beta — мониторинг в Shadow Mode, без блокировки |
-| [WASM plugins](WASM-Plugins) | experimental |
-| [ICAP](ICAP-Inspection) | experimental |
+| [WASM plugins](WASM-Plugins) | experimental (frozen) — Scope Freeze, не security boundary |
+| [ICAP](ICAP-Inspection) | experimental (frozen) — Scope Freeze, не security boundary |
+| [eBPF / XDP kernel filter](Features-Ebpf-Xdp) | beta (lab) — Day-1 пилота: OFF, не security boundary |
 
 ## Аналитика и detection
 

@@ -1,10 +1,18 @@
 <!-- Generated from the main repository. Edit the canonical docs file, not this Wiki page. -->
 
-# Wasm plugins (Strategic Phase 3)
+# Wasm plugins
+
+> **ЗАМОРОЖЕНО (Scope Freeze). Experimental — не security boundary.**
+>
+> Модуль заморожен в текущем виде для исключения фичер-крипа
+> ([roadmap.md § Замороженные модули](Roadmap#замороженные-модули-scope-freeze)):
+> в Day-1 скоуп пилота не входит, фича-флаг `wasm` выключен по умолчанию,
+> развитие не ведётся. Страница описывает PoC «как есть» и годится только
+> для lab-оценки. Зрелость — [project-status.md](Project-Status).
 
 Optional **Wasmtime** request hooks so policy/transform logic can ship as `.wasm` / `.wat` modules without rebuilding the proxy.
 
-Issue: [#188](https://github.com/onixus/bsdm-proxy/issues/188) · Roadmap: [roadmap.md](Roadmap) (WASM Phase).
+Issue: [#188](https://github.com/onixus/bsdm-proxy/issues/188) · Статус: [roadmap.md § Замороженные модули](Roadmap#замороженные-модули-scope-freeze).
 
 ## Status (PoC)
 

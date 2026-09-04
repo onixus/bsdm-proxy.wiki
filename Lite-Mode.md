@@ -1,10 +1,10 @@
 <!-- Generated from the main repository. Edit the canonical docs file, not this Wiki page. -->
 
-# Lite mode (Strategic Phase 1)
+# Lite mode
 
 Standalone caching HTTPS proxy with optional SQLite Search API — **no Kafka or ClickHouse**.
 
-See [roadmap.md](Roadmap) (Lite Mode).
+Зрелость профиля — [project-status.md](Project-Status).
 
 ## One-command start
 

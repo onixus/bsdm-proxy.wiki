@@ -1,10 +1,10 @@
 <!-- Generated from the main repository. Edit the canonical docs file, not this Wiki page. -->
 
-# Semantic / LLM cache (Phase 4)
+# Semantic / LLM cache
 
 Content-addressable caching for LLM-style `POST` APIs, plus optional near-hit via a pluggable similarity index (local memory or **Qdrant**).
 
-See [roadmap.md](Roadmap) (AI Traffic Phase) · issue [#189](https://github.com/onixus/bsdm-proxy/issues/189).
+Зрелость: **Beta** — см. [project-status.md](Project-Status) · issue [#189](https://github.com/onixus/bsdm-proxy/issues/189).
 
 ## Enable
 

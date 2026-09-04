@@ -1,10 +1,16 @@
 <!-- Generated from the main repository. Edit the canonical docs file, not this Wiki page. -->
 
-# DNS sinkhole / DNS security (P3)
+# DNS sinkhole / DNS security
 
-Optional **DNS-layer** filtering (Cisco Umbrella–style first hop). Separate on-ramp from the explicit forward proxy.
+**DNS-layer** filtering (Cisco Umbrella–style first hop) — первичный рубеж
+Hybrid Policy (DNS -> SNI -> Selective MITM). Отдельный on-ramp относительно
+explicit forward proxy.
 
-Issue: [#108](https://github.com/onixus/bsdm-proxy/issues/108) · Roadmap: [roadmap.md](Roadmap) · ADR: [adr/0004-dns-sinkhole-sidecar.md](ADR-0004-DNS-Sinkhole-Sidecar)
+Зрелость: **Основной**. С Фазы A входит в базовый `docker-compose.yml` как
+Core-компонент поставки, а не опциональный sidecar
+([project-status.md](Project-Status), [roadmap.md](Roadmap)).
+
+Issue: [#108](https://github.com/onixus/bsdm-proxy/issues/108) · ADR: [adr/0004-dns-sinkhole-sidecar.md](ADR-0004-DNS-Sinkhole-Sidecar)
 
 ## Scope decision
 
