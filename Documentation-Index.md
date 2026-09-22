@@ -36,6 +36,7 @@
 | [Overview](Architecture-Overview) | Компоненты, request path и data flow |
 | [Agent contract](Agent-Contract) | Спецификация взаимодействия локального агента v0.1 |
 | [Capacity planning](Capacity-Planning) | Формулы, пилотный профиль и масштабирование |
+| [Ресурсный профиль модулей](Module-Resource-Profile) | CPU, RAM и диск по каждому модулю: измерения и расчёты |
 | [Performance](Performance-Tuning) | Benchmarks и production tuning |
 | [Hierarchy](Hierarchical-Caching) | L1/L2, ICP, HTCP и peer selection |
 | [Repository structure](Codebase-Structure) | Cargo workspace и инфраструктура |
