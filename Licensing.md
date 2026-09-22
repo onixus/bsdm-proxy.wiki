@@ -3,7 +3,7 @@
 # Лицензирование и third-party компоненты
 
 Обзор лицензий переиспользуемого ПО. Данные валидированы для актуального
-workspace BSDM-Proxy `0.9.14`.
+workspace BSDM-Proxy `0.9.15`.
 
 > См. также: [NOTICE](https://github.com/onixus/bsdm-proxy/blob/main/NOTICE) · [LICENSE](https://github.com/onixus/bsdm-proxy/blob/main/LICENSE)
 
