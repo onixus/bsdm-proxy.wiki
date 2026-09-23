@@ -52,6 +52,7 @@
 | [Control plane](Control-Plane-API) | REST — основной; gRPC — beta |
 | [Certificate Pinning exceptions](Certificate-Pinning-Exceptions) | Управляемый bypass-реестр, reload и аудит |
 | [Admin Console security](Admin-Console-Security) | Trust boundaries и mutation token gate |
+| [PAC / WPAD server](Features-Pac-Server) | beta — отдельный listener и hot reload bypass-файла |
 | [Semantic cache](AI-Semantic-Cache) | beta |
 | [DNS sinkhole, DoH, DoT](DNS-Sinkhole) | основной |
 | [Threat intel collector](Threat-Intelligence-Collector) | beta — мониторинг в Shadow Mode, без блокировки |
