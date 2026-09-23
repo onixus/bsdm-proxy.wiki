@@ -13,5 +13,6 @@
 | [Performance tuning](Performance-Tuning) | Bench-профили и production tuning. |
 | [Hierarchical caching](Hierarchical-Caching) | L1/L2, ICP/HTCP и peer selection. |
 | [Структура репозитория](Codebase-Structure) | Cargo workspace и инфраструктурные каталоги. |
+| [Event pipeline: bounded asynchronous delivery](Architecture-Event-Pipeline) | Автоматически включённый документ; добавьте курируемое описание в PAGES. |
 
 Перед эксплуатацией сверяйте зрелость функций с [Project status](Project-Status).
