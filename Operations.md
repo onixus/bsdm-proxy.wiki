@@ -19,5 +19,8 @@
 | [Лицензирование](Licensing) | Third-party components и audit notes. |
 | [Pilot Drills Runbook & Execution Record (Issue #329)](Ops-And-Dev-Pilot-Drills-Runbook) | Автоматически включённый документ; добавьте курируемое описание в PAGES. |
 | [Pilot go / no-go decision record (template)](Ops-And-Dev-Pilot-Go-No-Go-Template) | Автоматически включённый документ; добавьте курируемое описание в PAGES. |
+| [Production readiness checklist (go-live v1.0)](Ops-And-Dev-Production-Readiness-Checklist) | Автоматически включённый документ; добавьте курируемое описание в PAGES. |
+| [Runbook: инциденты production](Ops-And-Dev-Runbook) | Автоматически включённый документ; добавьте курируемое описание в PAGES. |
+| [Upgrade guide: 0.9.x → 1.0](Ops-And-Dev-Upgrade-Guide) | Автоматически включённый документ; добавьте курируемое описание в PAGES. |
 
 Перед эксплуатацией сверяйте зрелость функций с [Project status](Project-Status).

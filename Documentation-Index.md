@@ -13,6 +13,7 @@
 
 | Документ | Назначение |
 |---|---|
+| [**Production deployment (v1.0 GA)**](Getting-Started-Production-Deployment) | GA-скоуп, сайзинг, CA, секреты, мониторинг, бэкапы, обновление; Compose prod / Helm / systemd |
 | [Deployment](Installation-Guide) | Docker Compose, native package и Kubernetes |
 | [Пилот Hybrid (100 users)](Pilot-100-Users) | Selective MITM compose + acceptance checklist (#270) |
 | [Pilot authentication](Pilot-Authentication) | Basic users file, smoke, OIDC out-of-scope note |
@@ -72,6 +73,9 @@
 
 | Документ | Назначение |
 |---|---|
+| [Production readiness checklist](Ops-And-Dev-Production-Readiness-Checklist) | Go-live v1.0: требование → проверка → доказательство |
+| [Runbook инцидентов](Ops-And-Dev-Runbook) | Proxy down, MITM breaker, компрометация CA, DNS, аналитика, откат релиза |
+| [Upgrade guide 0.9.x → 1.0](Ops-And-Dev-Upgrade-Guide) | Изменения, требующие действий, и процедура миграции |
 | [Kubernetes](Kubernetes-Deployment) | Helm и разделение data/analytics plane |
 | [Control plane security](Control-Plane-Security) | Tokens, bind и network policy |
 | [Backup & restore](Backup-and-Restore) | ClickHouse и MITM CA rollback drill |
@@ -96,7 +100,7 @@
 - [ADR 0007: Safe selective MITM & circuit breaker](ADR-0007-MITM-Circuit-Breaker)
 - [ADR 0008: Threat Intelligence Shadow Mode](ADR-0008-Threat-Intel-Shadow-Mode)
 - [Roadmap](Roadmap)
-- [Latest release notes (v0.9.15)](Release-0.9.15)
+- [Latest release notes (v1.0.0-rc.1)](Release-1.0.0-rc.1)
 - [Release history](https://github.com/onixus/bsdm-proxy/tree/main/docs/releases)
 
 Исторические release notes сохраняют версии и ограничения соответствующего
@@ -104,6 +108,7 @@
 
 ## По ролям
 
+- **Production / DevOps:** Production deployment → Readiness checklist → Runbook → Upgrade guide.
 - **Пилот / DevOps:** Pilot deployment → Configuration → Logging → Capacity.
 - **Security / SOC:** Project status → ClickHouse → Alerting → ML.
 - **Разработчик:** Architecture → Repository structure → Development.
