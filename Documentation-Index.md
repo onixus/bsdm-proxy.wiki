@@ -39,6 +39,7 @@
 | [Capacity planning](Capacity-Planning) | Формулы, пилотный профиль и масштабирование |
 | [Ресурсный профиль модулей](Module-Resource-Profile) | CPU, RAM и диск по каждому модулю: измерения и расчёты |
 | [Performance](Performance-Tuning) | Benchmarks и production tuning |
+| [Event pipeline](Architecture-Event-Pipeline) | Bounded async Kafka/HTTP delivery, overload и ordering |
 | [Hierarchy](Hierarchical-Caching) | L1/L2, ICP, HTCP и peer selection |
 | [Repository structure](Codebase-Structure) | Cargo workspace и инфраструктура |
 
@@ -46,17 +47,17 @@
 
 | Документ | Зрелость |
 |---|---|
-| [Authentication](Authentication) | Basic/OIDC — основной; LDAP/NTLM/Kerberos — beta |
+| [Authentication](Authentication) | Basic — основной; LDAP/NTLM/Kerberos — beta; reverse-proxy OIDC — frozen |
 | [ACL](ACL-Policy) | основной |
 | [ACL в Admin Console](ACL-Admin-Console) | Policies: категории vs домены |
 | [Categorization](Domain-Categorization) | основной/beta по источнику |
 | [Control plane](Control-Plane-API) | REST — основной; gRPC — beta |
 | [Certificate Pinning exceptions](Certificate-Pinning-Exceptions) | Управляемый bypass-реестр, reload и аудит |
 | [Admin Console security](Admin-Console-Security) | Trust boundaries и mutation token gate |
-| [PAC / WPAD server](Features-Pac-Server) | beta — отдельный listener и hot reload bypass-файла |
+| [PAC / WPAD server](Features-Pac-Server) | GA-скоуп v1.0 — отдельный listener, opt-in и hot reload bypass-файла |
 | [Semantic cache](AI-Semantic-Cache) | beta |
-| [DNS sinkhole, DoH, DoT](DNS-Sinkhole) | основной |
-| [Threat intel collector](Threat-Intelligence-Collector) | beta — мониторинг в Shadow Mode, без блокировки |
+| [DNS sinkhole, DoH, DoT](DNS-Sinkhole) | UDP/RPZ — основной; DoH/DoT — beta |
+| [Threat intel collector](Threat-Intelligence-Collector) | beta — Shadow по умолчанию; opt-in enforcement по ADR 0008 |
 | [WASM plugins](WASM-Plugins) | experimental (frozen) — Scope Freeze, не security boundary |
 | [ICAP](ICAP-Inspection) | experimental (frozen) — Scope Freeze, не security boundary |
 | [eBPF / XDP kernel filter](Features-Ebpf-Xdp) | beta (lab) — Day-1 пилота: OFF, не security boundary |

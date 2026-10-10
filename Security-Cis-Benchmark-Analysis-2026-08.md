@@ -2,6 +2,10 @@
 
 # Анализ конфигураций по CIS Benchmarks (2026-08-27)
 
+> **ИСТОРИЧЕСКИЙ ДОКУМЕНТ:** срез 2026-08-27, не текущая аттестация.
+> Статус реализации — [project-status](Project-Status), проверка целевого
+> окружения — [production readiness checklist](Ops-And-Dev-Production-Readiness-Checklist).
+
 Статический аудит конфигураций репозитория по применимым CIS Benchmarks:
 
 | Бенчмарк | Область | Файлы |
